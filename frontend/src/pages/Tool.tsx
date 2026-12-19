@@ -1,3 +1,4 @@
+import ArcaCatalog from "../components/ArcaCatalog";
 import { useState, useEffect } from "react";
 import { UploadCloud, FileCode2 } from "lucide-react";
 import { sample, analyze } from "../services/api";
@@ -54,6 +55,7 @@ export default function Tool({
           ? "Selecciona los dos documentos en el orden que deseas comparar."
           : "Revisa la estructura, los datos y los importes del comprobante."}
       </p>
+      {!pair && <ArcaCatalog />}
       <div className={"grid gap-4 my-6 " + (pair ? "md:grid-cols-2" : "")}>
         {files.map((file, i) => (
           <label

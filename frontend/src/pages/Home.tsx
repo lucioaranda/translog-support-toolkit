@@ -18,6 +18,16 @@ const cases = [
   ],
   ["cl", "Chile", "SII", "Factura electrónica DTE", "chile"],
   ["uy", "Uruguay", "DGI", "Comprobante fiscal electrónico", "uruguay"],
+  ["ar", "Argentina", "ARCA", "Lote con autorización parcial", "arca-lote"],
+  [
+    "ar",
+    "Argentina",
+    "ARCA",
+    "Factura y nota de crédito parcial",
+    "arca-factura",
+    "arca-nota",
+  ],
+  ["ar", "Argentina", "ARCA", "Nota MiPyME con inconsistencias", "arca-fce"],
 ];
 export default function Home({
   go,
@@ -57,7 +67,7 @@ export default function Home({
       </div>
       <section className="examples">
         {cases.map(([code, country, system, title, ...files]) => (
-          <button key={code} onClick={() => go(files.length, files)}>
+          <button key={title} onClick={() => go(files.length, files)}>
             <span className="flex items-center gap-3">
               <img width="29" src={"/" + code + ".svg"} />
               {country}

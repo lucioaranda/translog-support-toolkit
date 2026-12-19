@@ -1,3 +1,9 @@
+import {
+  outcomes,
+  Diagnostics,
+  issueColumns,
+  issueValues,
+} from "./ArcaDetails";
 import { useState } from "react";
 import { csv } from "../services/api";
 import type { Result, Report, Row } from "../interfaces/report";
@@ -96,7 +102,7 @@ function Table({ rows }: { rows: Row[] }) {
                         ? ""
                         : r.status === "Igual"
                           ? "good"
-                          : r.status === "Vacío"
+                          : ["Vacío", "Revisar"].includes(r.status)
                             ? "warn"
                             : "bad"
                     }
@@ -120,7 +126,23 @@ export default function Results({ result }: { result: Result }) {
   const { original, compared, rows } = result;
   const reports = compared ? [original, compared] : [original];
   const issues = reports.flatMap((r, i) =>
-    r.issues.map((x) => [i ? "Comparado" : "Original", x.level, x.message]),
+    r.issues.map((x) => issueValues(x, i)),
+  );
+  const states = reports.flatMap((r, i) =>
+    outcomes(r).map((o) => ({ ...o, file: i ? "Comparado" : "Original" })),
+  );
+  const statusRows = reports.flatMap(
+    (r, i) =>
+      r.arca?.vouchers
+        .filter((v) => v.fields.Resultado)
+        .map((v) => [
+          i ? "Comparado" : "Original",
+          "Resultado",
+          v.fields.Resultado,
+          "ARCA · XML",
+          "Autorización",
+          v.number,
+        ]) ?? [],
   );
   const diff = rows?.filter((r) => r.status !== "Igual") ?? [];
   const errors = issues.filter((x) => x[1] === "Error");
@@ -133,19 +155,29 @@ export default function Results({ result }: { result: Result }) {
     " advertencias" +
     (rows ? " · " + diff.length + " diferencias" : "");
   const messages = [
-    ...issues.filter((x) => x[1] !== "Información").map((x) => x.join(" · ")),
+    ...states.map((s) => s.file + " · " + s.text),
+    ...statusRows.map((x) => x.join(" · ")),
+    ...issues.map((x) => x.filter(Boolean).join(" · ")),
     ...diff.map((r) => values(r).join(" · ")),
   ];
   return (
     <>
       <h3 className="mt-8">Resumen técnico</h3>
       <p>{summary}</p>
+      {states.map((s, i) => (
+        <p className={s.level + " break-words"} key={i}>
+          {compared && s.file + " · "}
+          {s.text}
+        </p>
+      ))}
       <div className="actions">
         <button
           onClick={() =>
             csv([
-              ["Archivo", "Nivel", "Mensaje"],
+              issueColumns,
               ...issues,
+              ...states.map((s) => [s.file, "Resultado", s.text]),
+              ...statusRows,
               ...reports.flatMap((r, i) =>
                 Object.entries(r.data).map(([k, v]) => [
                   i ? "Comparado" : "Original",
@@ -173,26 +205,30 @@ export default function Results({ result }: { result: Result }) {
         >
           Copiar resumen y errores
         </button>
-        {copied}
+        <span role="status">{copied}</span>
       </div>
-      <section>
-        {issues.map(([name, level, message], i) => (
-          <div className="issue" key={i}>
-            <b
-              className={
-                level === "Error"
-                  ? "bad"
-                  : level === "Información"
-                    ? "info"
-                    : "warn"
-              }
-            >
-              {name} · {level}
-            </b>{" "}
-            {message}
-          </div>
-        ))}
-      </section>
+      {reports.some((r) => r.arca) ? (
+        <Diagnostics reports={reports} />
+      ) : (
+        <section>
+          {issues.map(([name, level, message], i) => (
+            <div className="issue" key={i}>
+              <b
+                className={
+                  level === "Error"
+                    ? "bad"
+                    : level === "Información"
+                      ? "info"
+                      : "warn"
+                }
+              >
+                {name} · {level}
+              </b>{" "}
+              {message}
+            </div>
+          ))}
+        </section>
+      )}
       {rows && <Table rows={rows} />}
       {reports.map((r, i) => (
         <div key={i}>

@@ -1,18 +1,55 @@
-public class Argentina() : Profile("Argentina · ARCA", "FECAESolicitar FECAEDetRequest FECAEDetResponse FECAEResponse FECAESolicitarResponse CondicionIVAReceptorId CbteDesde FECompConsultarResponse", "CbteTipo|RazonSocial|Cuit CUIT|NombreReceptor|DocNro|CbteFch|MonId|MonCotiz|ImpIVA|ImpTotal")
+using static ArcaXml;
+public class Argentina(ArcaCatalog catalog) : ICountryAnalyzer
 {
-    public override void Inspect(XElement root, Report report)
+    public string Country => "Argentina · ARCA";
+    public bool Matches(XElement root) => root.Nodes("FECAESolicitar", "FECAEDetRequest", "FECAEDetResponse", "FEDetResponse", "FECAEResponse", "FECAESolicitarResponse", "CondicionIVAReceptorId", "CbteDesde", "FECompConsultarResponse", "FECAESolicitarResult", "FeCabResp", "FeCAEReq", "FECAEARegInformativoResponse").Any()
+    || root.DescendantsAndSelf().Any(n => n.Name.NamespaceName.Contains("ar.gov.afip.dif.FEV1") || n.Name.LocalName is "Err" or "Obs" or "Evt" or "Events" or "Errors" or "Observaciones" && (n.Child("Code") != null || n.Child("Msg") != null));
+    public void Inspect(XElement root, Report report)
     {
-        base.Inspect(root, report);
-        var items = root.Nodes("FECAEDetRequest", "FECAEDetResponse", "ResultGet").ToArray();
-        if (items.Length == 0) items = [root];
+        var ar = report.Arca = new([], []);
+        var contexts = new Dictionary<XElement, ArcaVoucher>();
+        foreach (var h in root.Nodes("FeCabResp", "FECAECabResponse", "FECAESolicitarResult", "FECAESolicitarResponse", "FECAEResponse"))
+            if (h.Field("Resultado") != "") ar.Results.Add(h.Field("Resultado"));
+        var items = root.Nodes("FECAEDetRequest", "FECAEDetResponse", "FEDetResponse", "ResultGet").ToArray();
+        if (items.Length == 0 && (root.Child("CbteDesde") != null || root.Child("CondicionIVAReceptorId") != null)) items = [root];
         int i = 0;
         foreach (var item in items)
         {
+            var req = item.Name.LocalName == "FECAEDetRequest";
+            if (item.Ancestors().Any(contexts.ContainsKey)) throw new InvalidDataException("Los detalles ARCA no pueden anidarse.");
+            var scope = item.AncestorsAndSelf().FirstOrDefault(x => x.Name.LocalName is "FeCAEReq" or "FECAESolicitarResult" or "FECAESolicitar" or "FECAESolicitarResponse" or "FECAEResponse" or "FECompConsultarResult") ?? root;
+            var header = scope.Child(req ? "FeCabReq" : "FeCabResp") ?? scope;
+            var fields = item.SelectFields("CbteTipo PtoVta Cuit CbteDesde CbteHasta CbteNro CbteFch DocTipo DocNro CondicionIVAReceptorId MonId MonCotiz ImpNeto ImpIVA ImpTrib ImpTotal ImpOpEx ImpTotConc Resultado CAE CAEFchVto CodAutorizacion FchVto EmisionTipo");
+            foreach (var key in new[] { "CbteTipo", "PtoVta", "Cuit" })
+                if (header.Field(key) != "") fields.TryAdd(key, header.Field(key));
+            var auth = (scope.Name.LocalName == "FeCAEReq" ? scope.Parent : scope)?.Child("Auth");
+            if (auth.Field("Cuit") != "") fields.TryAdd("Cuit", auth.Field("Cuit"));
+            if (fields.Values.Any(x => x.Length > 128)) throw new InvalidDataException("Campo escalar ARCA demasiado extenso.");
+            var type = catalog.Type(Numeric(fields.GetValueOrDefault("CbteTipo", "")), Date(item.Field("CbteFch")));
+            var vat = catalog.Vat;
+            string[] allowed = type == null ? [] : vat.Allowed[type.Group].Select(v => $"{v} · {vat.Names[v]}").ToArray();
+            var number = item.Field("CbteDesde");
+            if (number == "") number = item.Field("CbteNro");
             i++;
-            var id = item.Number() is { Length: > 0 } num ? num : $"posición {i}";
-            if ((item.Name.LocalName == "FECAEDetRequest" || item.Nodes("CondicionIVAReceptorId").Any() || item.Nodes("FECAESolicitar").Any()) && item.Get("CondicionIVAReceptorId") == "")
-                report.Issues.Add(new("Error", $"Comprobante {id}: falta la condición de IVA del receptor (CondicionIVAReceptorId). Revisar la configuración fiscal del cliente."));
-            Arithmetic.Check(item, report, id, "ImpTotal", "ImpNeto ImpIVA ImpTrib ImpOpEx ImpTotConc");
+            var v = new ArcaVoucher(number == "" ? $"posición {i}" : number, PathOf(item) + $"[{i}]", fields, type, vat.Names.GetValueOrDefault(Numeric(item.Field("CondicionIVAReceptorId"))), allowed, []);
+            contexts[item] = v; ar.Vouchers.Add(v);
+            var doc = new ArcaDocument(catalog, report, item, v);
+            AssociatedDocumentsValidator.Check(doc, req);
+            if (req)
+            {
+                foreach (var field in item.Elements().Where(x => !x.HasElements && string.IsNullOrWhiteSpace(x.Value) && x.Name.LocalName is not ("CondicionIVAReceptorId" or "CbtesAsoc" or "PeriodoAsoc") && !x.Name.LocalName.StartsWith("Imp")))
+                    doc.Add("Advertencia", "Estructura", field.Name.LocalName, "Campo vacío: " + field.Name.LocalName);
+
+                VatConditionValidator.Check(doc);
+                ArcaArithmeticValidator.Check(doc);
+            }
         }
+        if (ar.Results.Count == 0 && !contexts.ContainsKey(root) && root.Field("Resultado") != "") ar.Results.Add(root.Field("Resultado"));
+        if (ar.Vouchers.FirstOrDefault() is { } first)
+        {
+            foreach (var (k, label) in new Dictionary<string, string> { { "CbteTipo", "Tipo" }, { "Cuit", "ID emisor" }, { "DocNro", "ID receptor" }, { "CbteFch", "Fecha" }, { "MonId", "Moneda" }, { "MonCotiz", "Tipo de cambio" }, { "ImpIVA", "Impuestos" }, { "ImpTotal", "Total" } })
+                if (first.Fields.TryGetValue(k, out var val)) report.Data[label] = val;
+        }
+        ArcaResponseValidator.Check(root, report, catalog, contexts);
     }
 }

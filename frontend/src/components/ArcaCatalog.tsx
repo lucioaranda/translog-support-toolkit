@@ -1,0 +1,98 @@
+import { useEffect, useState } from "react";
+import { BookOpen, Search } from "lucide-react";
+import type { CatalogItem } from "../interfaces/report";
+import { searchCatalog } from "../services/api";
+export function Reference({ source }: { source?: string }) {
+  if (!source) return null;
+  const [title, url] = source.split(" · https://");
+  return (
+    <a
+      className="info underline"
+      rel="noreferrer"
+      target="_blank"
+      href={"https://" + url}
+    >
+      {title} · pág. {url.split("#page=")[1]}
+    </a>
+  );
+}
+function SearchPanel() {
+  const [q, set] = useState("");
+  const [items, show] = useState<CatalogItem[]>([]);
+  const [status, notify] = useState("Buscando…");
+  const [limit, more] = useState(10);
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const data = await searchCatalog(q, controller.signal);
+        if (!controller.signal.aborted) {
+          show(data);
+          notify(data.length ? "" : "Sin coincidencias");
+          more(10);
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          show([]);
+          notify("Catálogo no disponible. Verifica la conexión con la API.");
+        }
+      }
+    }, 200);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [q]);
+  return (
+    <section className="catalog">
+      <label className="flex gap-3 items-center">
+        <Search size={18} />
+        <input
+          autoFocus
+          maxLength={120}
+          aria-label="Buscar código ARCA"
+          placeholder="Código, descripción, categoría o campo XML"
+          value={q}
+          onChange={(e) => set(e.target.value)}
+        />
+      </label>
+      <p aria-live="polite">{status || items.length + " entradas · WSFEv1"}</p>
+      {items.slice(0, limit).map(({ entry: e, guide: g, source }, i) => (
+        <details key={q + i} className="finding" open={items.length === 1}>
+          <summary>
+            <b className={e.level === "Error" ? "bad" : "info"}>
+              {e.code} · {e.level}
+            </b>{" "}
+            · {e.scope} · {e.category}
+            <div>{e.description}</div>
+          </summary>
+          <p>{e.fields}</p>
+          <p>Posible causa · {g.cause}</p>
+          <p>{g.recommendation}</p>
+          <Reference source={source} />
+        </details>
+      ))}
+      {items.length > limit && (
+        <button className="info" onClick={() => more(limit + 10)}>
+          Mostrar más
+        </button>
+      )}
+    </section>
+  );
+}
+export default function ArcaCatalog() {
+  const [open, set] = useState(false);
+  return (
+    <>
+      <button
+        className="catalogButton"
+        aria-expanded={open}
+        onClick={() => set(!open)}
+      >
+        <BookOpen size={18} />{" "}
+        {open ? "Cerrar catálogo" : "Consultar códigos de ARCA"}
+      </button>
+      {open && <SearchPanel />}
+    </>
+  );
+}

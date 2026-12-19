@@ -35,6 +35,7 @@ public static class Comparator
             var match = cdc != "" && references.Contains(cdc);
             Add("CDC asociado", cdc, match ? cdc : string.Join(", ", references), match ? "CDC vinculado correctamente." : "Verificar el CDC asociado de la nota de crédito frente a DE/@Id de la factura.");
         }
+        if (ar) ArcaComparator.AddRows(a.Report, b.Report, rows);
         foreach (var key in left.Keys.Union(right.Keys)) Add(key, left.GetValueOrDefault(key), right.GetValueOrDefault(key));
         return new(a.Report, b.Report, rows.OrderBy(r => r.Status == "Igual").ToList());
     }
@@ -59,7 +60,7 @@ public static class Comparator
                 Visit(child, path + "/" + Name(child.Name) + (index == 1 ? "" : $"[{index}]"));
             }
         }
-        var details = ar ? root.Nodes("FECAEDetRequest", "FECAEDetResponse", "ResultGet").ToArray() : [];
+        var details = ar ? root.Nodes("FECAEDetRequest", "FECAEDetResponse", "FEDetResponse", "ResultGet").ToArray() : [];
         if (details.Length == 0) Visit(root, Name(root.Name));
         else
         {

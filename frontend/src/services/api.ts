@@ -1,4 +1,4 @@
-import type { Result } from "../interfaces/report";
+import type { Result, CatalogItem } from "../interfaces/report";
 export async function analyze(files: File[]): Promise<Result> {
   const body = new FormData();
   files.forEach((file, i) => body.append(i ? "compared" : "original", file));
@@ -28,7 +28,7 @@ export function csv(rows: string[][]) {
         .map(
           (value) =>
             '"' +
-            (/^[\s]*[=+@-]/.test(value) ? "'" : "") +
+            (/^[\s\p{Cc}\p{Cf}]*[=+@＝＋＠－-]/u.test(value) ? "'" : "") +
             value.replaceAll('"', '""') +
             '"',
         )
@@ -42,4 +42,14 @@ export function csv(rows: string[][]) {
   a.download = "translog.csv";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+export async function searchCatalog(
+  q: string,
+  signal: AbortSignal,
+): Promise<CatalogItem[]> {
+  const res = await fetch("/api/arca/errors?q=" + encodeURIComponent(q), {
+    signal,
+  });
+  if (!res.ok) throw Error("No se pudo consultar el catálogo.");
+  return res.json();
 }

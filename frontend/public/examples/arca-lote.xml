@@ -1,0 +1,17 @@
+<FECAESolicitarResponse xmlns="http://ar.gov.afip.dif.FEV1/">
+  <FECAESolicitarResult>
+    <FeCabResp><PtoVta>4</PtoVta><CbteTipo>6</CbteTipo><CantReg>2</CantReg><Resultado>P</Resultado></FeCabResp>
+    <FeDetResp>
+      <FECAEDetResponse>
+        <CbteDesde>81</CbteDesde><CbteHasta>81</CbteHasta><CbteFch>20260812</CbteFch>
+        <Resultado>A</Resultado><CAE>00000000000000</CAE><CAEFchVto>20260822</CAEFchVto>
+        <Observaciones><Obs><Code>10245</Code><Msg>Ejemplo ficticio de observación por condición de IVA.</Msg></Obs></Observaciones>
+      </FECAEDetResponse>
+      <FECAEDetResponse>
+        <CbteDesde>82</CbteDesde><CbteHasta>82</CbteHasta><CbteFch>20260812</CbteFch>
+        <Resultado>R</Resultado><Observaciones><Obs><Code>10243</Code><Msg>Ejemplo ficticio de incompatibilidad con la clase.</Msg></Obs></Observaciones>
+      </FECAEDetResponse>
+    </FeDetResp>
+    <Events><Evt><Code>99999</Code><Msg>Evento ficticio de mantenimiento.</Msg></Evt></Events>
+  </FECAESolicitarResult>
+</FECAESolicitarResponse>

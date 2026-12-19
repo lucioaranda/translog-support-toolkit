@@ -1,0 +1,218 @@
+{
+  "1": {
+    "name": "FACTURA A",
+    "group": "A",
+    "kind": "Factura",
+    "fce": false
+  },
+  "2": {
+    "name": "NOTA DE DEBITO A",
+    "group": "A",
+    "kind": "Nota",
+    "fce": false
+  },
+  "3": {
+    "name": "NOTA DE CREDITO A",
+    "group": "A",
+    "kind": "Nota",
+    "fce": false
+  },
+  "4": {
+    "name": "RECIBO A",
+    "group": "A",
+    "kind": "Otro",
+    "fce": false
+  },
+  "5": {
+    "name": "NOTAS DE VENTA AL CONTADO A",
+    "group": "A",
+    "kind": "Otro",
+    "fce": false
+  },
+  "34": {
+    "name": "COMPROBANTES A DEL ANEXO I, APARTADO A,  INCISO F)  R.G. N°  1415",
+    "group": "A",
+    "kind": "Otro",
+    "fce": false
+  },
+  "39": {
+    "name": "OTROS COMPROBANTES A QUE CUMPLEN CON LA R G  N° 1415",
+    "group": "A",
+    "kind": "Otro",
+    "fce": false
+  },
+  "60": {
+    "name": "CUENTAS DE VENTA Y LIQUIDO PRODUCTO A",
+    "group": "A",
+    "kind": "Otro",
+    "fce": false
+  },
+  "63": {
+    "name": "LIQUIDACIONES A",
+    "group": "A",
+    "kind": "Otro",
+    "fce": false
+  },
+  "201": {
+    "name": "FACTURA DE CRÉDITO ELECTRÓNICA MiPyMEs (FCE) A",
+    "group": "A",
+    "kind": "Factura",
+    "fce": true
+  },
+  "202": {
+    "name": "NOTA DE DEBITO ELECTRÓNICA MiPyMEs (FCE) A",
+    "group": "A",
+    "kind": "Nota",
+    "fce": true
+  },
+  "203": {
+    "name": "NOTA DE CREDITO ELECTRÓNICA MiPyMEs (FCE) A",
+    "group": "A",
+    "kind": "Nota",
+    "fce": true
+  },
+  "6": {
+    "name": "FACTURA B",
+    "group": "B",
+    "kind": "Factura",
+    "fce": false
+  },
+  "7": {
+    "name": "NOTA DE DEBITO B",
+    "group": "B",
+    "kind": "Nota",
+    "fce": false
+  },
+  "8": {
+    "name": "NOTA DE CREDITO B",
+    "group": "B",
+    "kind": "Nota",
+    "fce": false
+  },
+  "9": {
+    "name": "RECIBO B",
+    "group": "B",
+    "kind": "Otro",
+    "fce": false
+  },
+  "10": {
+    "name": "NOTAS DE VENTA AL CONTADO B",
+    "group": "B",
+    "kind": "Otro",
+    "fce": false
+  },
+  "35": {
+    "name": "COMPROBANTES B  DEL ANEXO I, APARTADO A, INC. F), R.G. N° 1415",
+    "group": "B",
+    "kind": "Otro",
+    "fce": false
+  },
+  "40": {
+    "name": "OTROS COMPROBANTES B QUE CUMPLAN CON LA R.G. N° 1415",
+    "group": "B",
+    "kind": "Otro",
+    "fce": false
+  },
+  "64": {
+    "name": "LIQUIDACIONES B",
+    "group": "B",
+    "kind": "Otro",
+    "fce": false
+  },
+  "61": {
+    "name": "CUENTAS DE VENTA Y LIQUIDO PRODUCTO B",
+    "group": "B",
+    "kind": "Otro",
+    "fce": false
+  },
+  "206": {
+    "name": "FACTURA DE CRÉDITO ELECTRÓNICA MiPyMEs (FCE) B",
+    "group": "B",
+    "kind": "Factura",
+    "fce": true
+  },
+  "207": {
+    "name": "NOTA DE DEBITO ELECTRÓNICA MiPyMEs (FCE) B",
+    "group": "B",
+    "kind": "Nota",
+    "fce": true
+  },
+  "208": {
+    "name": "NOTA DE CREDITO ELECTRÓNICA MiPyMEs (FCE) B",
+    "group": "B",
+    "kind": "Nota",
+    "fce": true
+  },
+  "11": {
+    "name": "FACTURA C",
+    "group": "C",
+    "kind": "Factura",
+    "fce": false
+  },
+  "12": {
+    "name": "NOTA DE DEBITO C",
+    "group": "C",
+    "kind": "Nota",
+    "fce": false
+  },
+  "13": {
+    "name": "NOTA DE CREDITO C",
+    "group": "C",
+    "kind": "Nota",
+    "fce": false
+  },
+  "15": {
+    "name": "RECIBO C",
+    "group": "C",
+    "kind": "Otro",
+    "fce": false
+  },
+  "211": {
+    "name": "FACTURA DE CRÉDITO ELECTRÓNICA MiPyMEs (FCE) C",
+    "group": "C",
+    "kind": "Factura",
+    "fce": true
+  },
+  "212": {
+    "name": "NOTA DE DEBITO ELECTRÓNICA MiPyMEs (FCE) C",
+    "group": "C",
+    "kind": "Nota",
+    "fce": true
+  },
+  "213": {
+    "name": "NOTA DE CREDITO ELECTRÓNICA MiPyMEs (FCE) C",
+    "group": "C",
+    "kind": "Nota",
+    "fce": true
+  },
+  "51": {
+    "name": "FACTURA A CON LEYENDA “OPERACIÓN SUJETA A RETENCIÓN”",
+    "group": "ALEY",
+    "kind": "Factura",
+    "fce": false
+  },
+  "52": {
+    "name": "NOTA DE DEBITO A CON LEYENDA “OPERACIÓN SUJETA A RETENCIÓN”",
+    "group": "ALEY",
+    "kind": "Nota",
+    "fce": false
+  },
+  "53": {
+    "name": "NOTA DE CREDITO A CON LEYENDA “OPERACIÓN SUJETA A RETENCIÓN”",
+    "group": "ALEY",
+    "kind": "Nota",
+    "fce": false
+  },
+  "54": {
+    "name": "RECIBO A CON LEYENDA “OPERACIÓN SUJETA A RETENCIÓN”",
+    "group": "ALEY",
+    "kind": "Otro",
+    "fce": false
+  },
+  "49": {
+    "name": "COMPROBANTES DE COMPRA DE BIENES USADOS NO REGISTRABLES A CONSUMIDORES FINALES",
+    "group": "49",
+    "kind": "Otro",
+    "fce": false
+  }
+}

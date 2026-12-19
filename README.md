@@ -22,7 +22,7 @@ npm run build
 npm run dev
 ```
 
-Abrir http://localhost:5173 e ingresar a uno de los cuatro casos de Inicio. Los seis archivos en frontend/public/examples son fragmentos ficticios simplificados, sin valor fiscal. Swagger UI está en http://localhost:5050/swagger. Con ambos servidores activos, ejecutar npm run smoke desde frontend. Usa Chromium local en /usr/bin/chromium o en la ruta indicada por CHROME. Ejecutar la prueba solo en un entorno aislado con los ejemplos, porque inicia Chromium sin sandbox.
+Abrir http://localhost:5173 e ingresar a uno de los siete casos de Inicio. Los diez archivos en frontend/public/examples son fragmentos ficticios simplificados, sin valor fiscal. Swagger UI está en http://localhost:5050/swagger. Con ambos servidores activos, ejecutar npm run smoke desde frontend. Usa Chromium local en /usr/bin/chromium o en la ruta indicada por CHROME. Ejecutar la prueba solo en un entorno aislado con los ejemplos, porque inicia Chromium sin sandbox.
 
 ## REST
 
@@ -38,16 +38,28 @@ Vite reenvía /api al backend. Para servir dist de forma independiente, configur
 ## Alcance de los diagnósticos
 
 - Estructura general. Se revisan la sintaxis, las hojas vacías y la disponibilidad de tipo, fecha y total en perfiles conocidos. Las advertencias de disponibilidad no implican obligatoriedad legal. El país se infiere por nombres locales, incluso en sobres SOAP. El resumen muestra el primer valor encontrado por categoría, sin consolidar lotes. El XML depurado permite consultar el resto.
-- Argentina, ARCA. En cada FECAEDetRequest se señala CondicionIVAReceptorId ausente o vacío, con CbteDesde o posición. La respuesta puede omitir ese dato. El ejemplo usa el valor 6 solo como referencia. Se contrasta ImpTotal con ImpNeto + ImpIVA + ImpTrib + ImpOpEx + ImpTotConc.
+- Argentina, ARCA. Los resultados de cada comprobante se presentan por separado. El resumen de compatibilidad usa únicamente el primer detalle. Ver la sección WSFEv1.
 - Paraguay, SIFEN. En gTotSub se contrasta dTotOpe con dSubExe + dSubExo + dSub5 + dSub10. Para comparar, colocar la factura primero. Se revisa la presencia de su DE/@Id entre los dCdCDERef de la nota. Una diferencia en dNumIDRec sugiere revisar el posible error 2441 según el caso aportado. No se consulta ni confirma el código ante SIFEN.
 - Chile, SII. En Totales simples se compara MntTotal con MntNeto + IVA y MntExe si figura. Se omite la comprobación si aparecen conceptos adicionales desconocidos.
 - Uruguay, DGI. En Totales se contrasta MntPagar con MntTotal + MontoNF.
-- Las sumas son comprobaciones aritméticas orientativas. Se requieren todos los operandos de cada suma, se usa decimal con punto y comparación exacta. No se calculan tasas ni se aplican reglas de redondeo, XSD, padrones o catálogos oficiales. Revisar diferencias por redondeo y conceptos especiales.
+- En Paraguay, Chile y Uruguay las sumas son comprobaciones aritméticas orientativas. Se requieren todos los operandos de cada suma, se usa decimal con punto y comparación exacta. No se calculan tasas ni se aplican reglas de redondeo, XSD, padrones o catálogos oficiales. Revisar diferencias por redondeo y conceptos especiales.
 - La comparación usa rutas de elementos, atributos y valores con extremos recortados. Conserva la URI de cada namespace con alias internos y descarta prefijos, comentarios e indentación. Agrupa hermanos de igual nombre por posición. En ARCA alinea FECAEDetRequest, FECAEDetResponse y ResultGet por número y repetición dentro del lote. Conviene comparar el mismo punto de venta y tipo. Las diferencias de envoltorio o de estructura entre solicitud y respuesta pueden ser esperables. El contenido mixto se compara por texto directo concatenado. El filtro de diferencias incluye campos vacíos. La tabla muestra bloques de 100 y el CSV incluye todas las filas.
+
+## Argentina · WSFEv1
+
+Desde Analizador XML, abrir **Consultar códigos de ARCA** sin seleccionar un archivo. Buscar por código, campo, categoría o palabras sin distinguir acentos. El endpoint de Swagger `GET /api/arca/errors?q=10243` devuelve las entradas coincidentes, su orientación y fuente. Sin q devuelve el catálogo completo. La API mantiene los dos POST y amplía issues con campos opcionales y el informe con arca.vouchers y arca.results.
+
+Inicio incorpora tres escenarios sintéticos.
+
+- Lote parcial. Revisar Resultado P, los detalles A y R, CAE, vencimiento, observaciones y evento desconocido.
+- Factura y nota de crédito parcial. Invertir el orden con los archivos arca-factura.xml y arca-nota.xml. Las diferencias de importe se señalan para revisión manual.
+- Nota MiPyME con inconsistencias. Filtrar por gravedad, número o categoría. Revisar IVA, asociación, fecha y CUIT. El CSV y la copia incluyen todos los diagnósticos, incluso los filtrados.
+
+Los controles de IVA, documentos asociados e importes están vinculados al manual WSFEv1 v4.8. Los mensajes del XML conservan su nivel y texto depurado. Verde indica comprobaciones locales. Consultar [fuentes oficiales, fechas, tolerancias, límites y actualización del catálogo](docs/argentina/official-sources.md) para las 496 claves distintas, 42 referencias de validación y sus excepciones. Los cuatro JSON en backend/Catalogs/Argentina separan entradas y guías, tipos, condiciones IVA y asociaciones. Tras editarlos según la documentación, volver a compilar, probar y reiniciar la API.
 
 ## Seguridad
 
-Se admiten .xml de hasta 2 MiB por archivo, 4 300 000 bytes por petición, 12 000 elementos y atributos en conjunto y 48 niveles bajo la raíz. El lector prohíbe DTD, no tiene resolutor externo y omite instrucciones de procesamiento. Se procesan archivos en memoria sin persistirlos. Nunca se reescribe el original. La representación formateada pierde firmas, comentarios y otros secretos reconocidos. Los campos sensibles se ocultan por nombre antes del análisis y la comparación. Los valores ocultos no se pueden comparar. Revisar campos personalizados y texto libre antes de compartir informes, que aún pueden contener datos fiscales y personales. No registrar cuerpos HTTP. El navegador guarda la preferencia de tema. Los CSV descargados y el portapapeles quedan bajo control del operador.
+Se admiten .xml de hasta 2 MiB por archivo, 4 300 000 bytes por petición, 12 000 elementos y atributos en conjunto y 48 niveles bajo la raíz. Los campos escalares identificativos y de importes de cada detalle ARCA tienen un límite técnico de 128 caracteres. Se neutralizan prefijos de fórmula en CSV. El lector prohíbe DTD, no tiene resolutor externo y omite instrucciones de procesamiento. Se procesan archivos en memoria sin persistirlos. Nunca se reescribe el original. La representación formateada pierde firmas, comentarios y otros secretos reconocidos. Los campos sensibles se ocultan por nombre antes del análisis y la comparación. Los valores ocultos no se pueden comparar. Revisar campos personalizados y texto libre antes de compartir informes, que aún pueden contener datos fiscales y personales. No registrar cuerpos HTTP. El navegador guarda la preferencia de tema. Los CSV descargados y el portapapeles quedan bajo control del operador.
 
 ## Arquitectura
 

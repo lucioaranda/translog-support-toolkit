@@ -1,0 +1,6 @@
+<rDE xmlns="urn:demo:py"><DE Id="99234567890123456789012345678901234567890123">
+<iTiDE>5</iTiDE><dDesTiDE>Nota de crédito</dDesTiDE><dFeEmiDE>2026-01-20</dFeEmiDE>
+<gEmis><dNomEmi>Logística Demo</dNomEmi><dRucEm>80000000</dRucEm></gEmis>
+<gDatRec><dNomRec>Cliente Demo</dNomRec><dNumIDRec>1</dNumIDRec></gDatRec>
+<cMoneOpe>PYG</cMoneOpe><gTotSub><dSubExe>0</dSubExe><dSubExo>0</dSubExo><dSub5>0</dSub5><dSub10>110000</dSub10><dTotOpe>110000</dTotOpe><dTotIVA>10000</dTotIVA><dTotGralOpe>110000</dTotGralOpe></gTotSub>
+<gCamDEAsoc><dCdCDERef>01234567890123456789012345678901234567890124</dCdCDERef></gCamDEAsoc></DE></rDE>

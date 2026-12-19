@@ -1,0 +1,84 @@
+import {
+  ArrowRight,
+  ChevronRight,
+  FlaskConical,
+  FileSearch,
+  GitCompareArrows,
+} from "lucide-react";
+import Art from "../components/Art";
+const cases = [
+  ["py", "Paraguay", "SIFEN", "Factura y nota de crédito", "factura", "nota"],
+  [
+    "ar",
+    "Argentina",
+    "ARCA",
+    "Solicitud y respuesta de CAE",
+    "respuesta",
+    "solicitud",
+  ],
+  ["cl", "Chile", "SII", "Factura electrónica DTE", "chile"],
+  ["uy", "Uruguay", "DGI", "Comprobante fiscal electrónico", "uruguay"],
+];
+export default function Home({
+  go,
+}: {
+  go: (page: number, files?: string[]) => void;
+}) {
+  return (
+    <>
+      <h1>Herramientas de soporte</h1>
+      <p>Analiza y compara documentos XML de facturación electrónica.</p>
+      <div className="cards grid lg:grid-cols-2 gap-5">
+        {["Analizador XML", "Comparador XML"].map((title, i) => (
+          <button
+            key={title}
+            className={"tool t" + i}
+            onClick={() => go(i + 1)}
+          >
+            <Art pair={!!i} />
+            <div className="symbol">
+              {i ? <GitCompareArrows /> : <FileSearch />}
+            </div>
+            <h2>{title}</h2>
+            <p>
+              {i
+                ? "Compara dos archivos XML y detecta diferencias entre campos y valores."
+                : "Inspecciona un archivo XML, valida su estructura y detecta inconsistencias."}
+            </p>
+            <strong>
+              {i ? "Comparar XML" : "Analizar XML"} <ArrowRight size={17} />
+            </strong>
+          </button>
+        ))}
+      </div>
+      <div className="flex items-center gap-2 mb-4">
+        <FlaskConical size={21} className="text-blue-500" />
+        <h3>Casos de prueba</h3>
+      </div>
+      <section className="examples">
+        {cases.map(([code, country, system, title, ...files]) => (
+          <button key={code} onClick={() => go(files.length, files)}>
+            <span className="flex items-center gap-3">
+              <img width="29" src={"/" + code + ".svg"} />
+              {country}
+            </span>
+            <small>{system}</small>
+            <span>{title}</span>
+            <span className={"tag t" + (files.length - 1)}>
+              {files.length === 1 ? (
+                <FileSearch size={15} />
+              ) : (
+                <GitCompareArrows size={15} />
+              )}
+              {files.length === 1 ? "Análisis" : "Comparación"}
+            </span>
+            <ChevronRight size={18} />
+          </button>
+        ))}
+      </section>
+      <p className="foot">
+        Los casos de prueba utilizan archivos XML ficticios.
+      </p>
+    </>
+  );
+}

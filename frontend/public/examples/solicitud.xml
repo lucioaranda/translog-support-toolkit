@@ -1,0 +1,5 @@
+<FECAESolicitar><Auth><Token>demo</Token><Sign>demo</Sign><Cuit>30000000000</Cuit></Auth>
+<FeCAEReq><FeCabReq><CbteTipo>1</CbteTipo></FeCabReq><FeDetReq>
+<FECAEDetRequest><CbteDesde>101</CbteDesde><DocNro>20000000000</DocNro><CondicionIVAReceptorId/><CbteFch>20260301</CbteFch><MonId>PES</MonId><MonCotiz>1</MonCotiz><ImpNeto>100</ImpNeto><ImpIVA>21</ImpIVA><ImpTrib>0</ImpTrib><ImpTotConc>0</ImpTotConc><ImpOpEx>0</ImpOpEx><ImpTotal>121</ImpTotal></FECAEDetRequest>
+<FECAEDetRequest><CbteDesde>102</CbteDesde><CondicionIVAReceptorId>6</CondicionIVAReceptorId></FECAEDetRequest>
+</FeDetReq></FeCAEReq></FECAESolicitar>

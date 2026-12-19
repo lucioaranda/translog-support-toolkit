@@ -1,0 +1,1 @@
+<DTE><Documento><Encabezado><IdDoc><TipoDTE>33</TipoDTE><FchEmis>2026-02-01</FchEmis></IdDoc><Emisor><RUTEmisor>11111111-1</RUTEmisor><RznSoc>Demo Chile</RznSoc></Emisor><Receptor><RUTRecep>22222222-2</RUTRecep><RznSocRecep>Cliente Demo</RznSocRecep></Receptor><Totales><MntNeto>10000</MntNeto><IVA>1900</IVA><MntTotal>12000</MntTotal></Totales></Encabezado></Documento></DTE>

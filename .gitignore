@@ -1,0 +1,10 @@
+node_modules/
+dist/
+bin/
+obj/
+.vs/
+.env*
+*.user
+*.log
+*.xml
+!frontend/public/examples/*.xml

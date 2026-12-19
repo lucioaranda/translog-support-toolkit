@@ -1,0 +1,45 @@
+import type { Result } from "../interfaces/report";
+export async function analyze(files: File[]): Promise<Result> {
+  const body = new FormData();
+  files.forEach((file, i) => body.append(i ? "compared" : "original", file));
+  const res = await fetch(
+    "/api/xml/" + (files.length === 2 ? "compare" : "analyze"),
+    { method: "POST", body },
+  );
+  if (!res.ok)
+    throw Error(
+      res.status === 400 &&
+        res.headers.get("content-type")?.includes("text/plain")
+        ? await res.text()
+        : "No se pudo procesar la solicitud. Comprueba los archivos y la conexión con la API.",
+    );
+  const data = await res.json();
+  return files.length === 2 ? data : { original: data };
+}
+export async function sample(name: string) {
+  const res = await fetch("/examples/" + name + ".xml");
+  if (!res.ok) throw Error("Ejemplo no disponible");
+  return new File([await res.blob()], name + ".xml");
+}
+export function csv(rows: string[][]) {
+  const text = rows
+    .map((row) =>
+      row
+        .map(
+          (value) =>
+            '"' +
+            (/^[\s]*[=+@-]/.test(value) ? "'" : "") +
+            value.replaceAll('"', '""') +
+            '"',
+        )
+        .join(","),
+    )
+    .join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob(["\ufeff", text], { type: "text/csv;charset=utf-8" }),
+  );
+  a.download = "translog.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}

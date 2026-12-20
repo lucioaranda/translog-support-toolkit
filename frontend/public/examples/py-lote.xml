@@ -1,0 +1,24 @@
+<!-- Ejemplo ficticio sin valor fiscal. No autorizado. -->
+<rResEnviConsLoteDe>
+  <dFecProc>2026-01-01T12:00:00</dFecProc>
+  <dCodResLot>0362</dCodResLot>
+  <dMsgResLot>Fin simulado</dMsgResLot>
+  <gResProcLote>
+    <id>01999999915001001000000122026010114567890017</id>
+    <dEstRes>Aprobado</dEstRes>
+    <dProtAut>0000000000</dProtAut>
+    <gResProc>
+      <dCodRes>0260</dCodRes>
+      <dMsgRes>Resultado ficticio</dMsgRes>
+    </gResProc>
+  </gResProcLote>
+  <gResProcLote>
+    <id>05999999915001001000000222026010114567890024</id>
+    <dFecProc>2026-01-01T12:00:00</dFecProc>
+    <dEstRes>Rechazado</dEstRes>
+    <gResProc>
+      <dCodRes>2441</dCodRes>
+      <dMsgRes>Receptor distinto (simulación)</dMsgRes>
+    </gResProc>
+  </gResProcLote>
+</rResEnviConsLoteDe>

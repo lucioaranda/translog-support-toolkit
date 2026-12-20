@@ -1,6 +1,6 @@
 public static class Comparator
 {
-    const string Hint = "Número de identificación del receptor. Posible error 2441 de SIFEN. Revisar la identificación del receptor y verificar que coincida con la factura original.";
+    const string Hint = "Identificación diferente. Para evaluar 2441 se requiere una referencia electrónica inequívoca y comparar los receptores.";
     public static Comparison Compare(Document a, Document b)
     {
         var spaces = new Dictionary<string, int>();
@@ -22,13 +22,13 @@ public static class Comparator
             };
             if (status != "Igual")
             {
-                if (py && x != null && y != null && key.EndsWith("dNumIDRec")) description = Hint;
+                if (py && b.Report.Sifen?.Documents.All(d => d.Version != "150") != false && x != null && y != null && key.EndsWith("dNumIDRec")) description = Hint;
                 if (ar && key.EndsWith("CondicionIVAReceptorId") && (x == "" || y == ""))
                     description = "Falta la condición de IVA del receptor. Revisar la configuración fiscal del cliente. Una respuesta puede omitir este campo.";
             }
             rows.Add(new(key, x, y, status, detail ?? description));
         }
-        if (py && (b.Root.Get("iTiDE") == "5" || b.Root.Nodes("dCdCDERef", "gCamDEAsoc").Any() || b.Root.Get("dDesTiDE").Contains("crédito", StringComparison.OrdinalIgnoreCase)))
+        if (py && b.Report.Sifen?.Documents.All(d => d.Version != "150") != false && (b.Root.Get("iTiDE") == "5" || b.Root.Nodes("dCdCDERef", "gCamDEAsoc").Any() || b.Root.Get("dDesTiDE").Contains("crédito", StringComparison.OrdinalIgnoreCase)))
         {
             var cdc = a.Root.Nodes("DE").FirstOrDefault()?.Attribute("Id")?.Value ?? a.Root.Get("CDC dCDC");
             var references = b.Root.Nodes("dCdCDERef").Select(n => n.Value.Trim()).ToList();
@@ -37,7 +37,7 @@ public static class Comparator
         }
         if (ar) ArcaComparator.AddRows(a.Report, b.Report, rows);
         foreach (var key in left.Keys.Union(right.Keys)) Add(key, left.GetValueOrDefault(key), right.GetValueOrDefault(key));
-        return new(a.Report, b.Report, rows.OrderBy(r => r.Status == "Igual").ToList());
+        return new(a.Report, b.Report, rows.OrderBy(r => r.Status == "Igual").ToList(), py && a.Report.Sifen != null && b.Report.Sifen != null ? SifenComparator.Compare(a.Report, b.Report) : null);
     }
     static Dictionary<string, string> Flatten(XElement root, bool ar, Dictionary<string, int> spaces)
     {

@@ -2,8 +2,8 @@ using System.Xml;
 using System.Text.RegularExpressions;
 public static class SafeXml
 {
-    static readonly Regex Secret = new("token|sign|firma|authorization|clave|pass|secret|credencial|credential|api[_-]?key|access[_-]?key|^auth$|^key$|certif|usuario|username|contraseña|private[_-]?key|security", RegexOptions.IgnoreCase);
-    static readonly Regex InlineSecret = new(@"(?i)(?:bearer\s+|(?:token|sign(?:ature)?|firma|clave|password|secret|api[_-]?key|authorization|contraseña)\s*[:=]|-----BEGIN .*PRIVATE KEY-----|<(?:token|sign|password)>)", RegexOptions.NonBacktracking);
+    static readonly Regex Secret = new("token|sign|firma|authorization|clave|pass|secret|credencial|credential|api[_-]?key|access[_-]?key|^auth$|^key$|certif|usuario|username|contraseña|private[_-]?key|security|csc|chashqr|dCarQR|digestvalue|dNumTarj|dCodAuOpe|rsaKey|keyvalue|pfx|pkcs12|codigoSecreto", RegexOptions.IgnoreCase);
+    static readonly Regex InlineSecret = new(@"(?i)(?:bearer\s+|(?:csc|cHashQR|IdCSC|token|sign(?:ature)?|firma|clave|password|secret|api[_-]?key|authorization|contraseña)\s*[:=]|-----BEGIN .*PRIVATE KEY-----|<(?:csc|cHashQR|IdCSC|token|sign|password)>)", RegexOptions.NonBacktracking);
     public static XElement Load(IFormFile file)
     {
         if (file.Length is 0 or > 2097152 || !file.FileName.EndsWith(".xml", StringComparison.OrdinalIgnoreCase))
@@ -20,6 +20,10 @@ public static class SafeXml
             {
                 if (++count > 12000 || node.Ancestors().Take(49).Count() > 48 || node.Name.LocalName.Length > 128 || (count += node.Attributes().Count()) > 12000)
                     throw new InvalidDataException("El XML supera los límites de complejidad.");
+            }
+            if (root.Nodes("rDE").Any()) SifenEnvelope.Inspect(root, file);
+            foreach (var node in root.DescendantsAndSelf())
+            {
                 if (node.Name.LocalName.Equals("Auth", StringComparison.OrdinalIgnoreCase) && node.HasElements)
                 {
                     node.RemoveAttributes();
@@ -29,7 +33,7 @@ public static class SafeXml
                     }
                     node.Nodes().OfType<XText>().Remove();
                 }
-                else if (Secret.IsMatch(node.Name.LocalName) || node.Attributes().Any(a => a.Name.LocalName is "name" or "key" && Secret.IsMatch(a.Value)))
+                else if ((node.Name.LocalName != "dFecFirma" && Secret.IsMatch(node.Name.LocalName)) || node.Attributes().Any(a => a.Name.LocalName is "name" or "key" && Secret.IsMatch(a.Value)))
                 {
                     node.RemoveAttributes(); node.Value = "[oculto]";
                 }

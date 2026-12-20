@@ -1,0 +1,5812 @@
+{
+  "sources": {
+    "1": {
+      "version": "MT 150 · 10/09/2019",
+      "url": "https://www.dnit.gov.py/documents/20123/420592/Manual+T%C3%A9cnico+Versi%C3%B3n+150.pdf/e706f7c7-6d93-21d4-b45b-5d22d07b2d22?t=1687362295907"
+    },
+    "33": {
+      "version": "MT 150 · NT 1 · 14-10-2019",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_001_MT_V150.pdf/c4d2ab8e-632b-dc8f-d3f6-6a144a3a3d9c?t=1687364545680"
+    },
+    "32": {
+      "version": "MT 150 · NT 2 · 16/07/2020",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_002_MT_V150.pdf/b3656789-f42a-e578-4141-45046e452f41?t=1687364545841"
+    },
+    "31": {
+      "version": "MT 150 · NT 3 · 18/11/2020",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_003_MT_V150.pdf/dd4689ee-164a-29b3-9c3f-44cbef55bcf5?t=1687364545998"
+    },
+    "30": {
+      "version": "MT 150 · NT 4 · 29/12/2020",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_004_MT_V150.pdf/97868c1a-ef6f-af63-025b-515e9564997e?t=1687364546153"
+    },
+    "28": {
+      "version": "MT 150 · NT 6 · 25/03/2021",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_006_MT_V150+.pdf/9554f3e6-ffb6-17b6-bd53-4e4c87a8800d?t=1687364546470"
+    },
+    "24": {
+      "version": "MT 150 · NT 10 · 04/02/2022",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_010_MT_V150.pdf/d64a693b-6c63-86e1-ec6a-d4fe5ec4eeea?t=1687364547196"
+    },
+    "23": {
+      "version": "MT 150 · NT 11 · 20/10/2022",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_011_MT_V150.pdf/faada1a3-f158-90fe-795a-c7f30e61fb84?t=1687364547032"
+    },
+    "22": {
+      "version": "MT 150 · NT 12 · 21/02/2023",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_012_MT_V150.pdf/28807b7c-a7ee-9033-ab3f-75a0fcd52091?t=1687364547383"
+    },
+    "21": {
+      "version": "MT 150 · NT 13 · 20/03/2023",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_013_MT_V150.pdf/ba73ec3b-5901-ae28-5d8c-9bed5632ab89?t=1687364547529",
+      "production": "17/06/2023"
+    },
+    "20": {
+      "version": "MT 150 · NT 14 · 20/03/2023",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_014_MT_V150X.pdf/dbbb0294-8678-357a-1657-bcd0318077f9?t=1706200657282",
+      "production": "08/08/2023"
+    },
+    "19": {
+      "version": "MT 150 · NT 15 · 14/08/2023",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_015_MT_V150.pdf/f7f54b14-d4a8-d7c1-0549-804da511187e?t=1692655153604",
+      "production": "21/09/2023"
+    },
+    "18": {
+      "version": "MT 150 · NT 16 · 14/08/2023",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_016_MT_V150.pdf/fbb16776-262b-7330-e609-f509304413d4?t=1692977785955",
+      "production": "22/09/2023"
+    },
+    "17": {
+      "version": "MT 150 · NT 17 · 14/08/2023",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_017_MT_V150.pdf/6e3ccc6a-49eb-96fd-b2b6-86405bb2c4c5?t=1692977786216",
+      "production": "25/08/2023"
+    },
+    "16": {
+      "version": "MT 150 · NT 18 · 17/11/2023",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_018_MT_V150-+Junio.pdf/2ace18c4-5c03-c339-7f5c-bed6d5b5eb5e?t=1717710699642",
+      "production": "08/01/2024"
+    },
+    "15": {
+      "version": "MT 150 · NT 19 · 17/11/2023",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_019_MT_V150.pdf/23bd2a28-9449-f31d-3d46-7f037706880d?t=1700253533804",
+      "production": "31/01/2024"
+    },
+    "14": {
+      "version": "MT 150 · NT 20 · 17/11/2023",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_020_MT_V150.pdf/f9a47078-748e-db87-bf2f-e6826ef048b9?t=1700253534040",
+      "production": "31/01/2024"
+    },
+    "13": {
+      "version": "MT 150 · NT 21 · 29/12/2023",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_021_MT_V150+30.12.24.pdf/ab12f22b-42a2-9bd4-e3a0-7141d9e4b8d0?t=1735592286335",
+      "production": "01/01/2024"
+    },
+    "12": {
+      "version": "MT 150 · NT 22 · 09/02/2024",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_022_MT_V150.pdf/c7795a15-03be-caac-b664-692853c0f442?t=1709739358545",
+      "production": "09/02/2024"
+    },
+    "11": {
+      "version": "MT 150 · NT 23 · 27/08/2024",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_023_MT_V150.pdf/9580922b-5dd5-60f9-4857-ae66a757898f?t=1724967650006",
+      "production": "27/09/2024"
+    },
+    "10": {
+      "version": "MT 150 · NT 24 · 17/12/2024",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_024_MT_V150.pdf/8f8c0fc6-ee49-74b6-469d-0f79c18065ed?t=1734614145050",
+      "production": "01/01/2025"
+    },
+    "9": {
+      "version": "MT 150 · NT 25 · 23/04/2024",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_025_MT_V150.pdf/c6ad5e7d-bf0a-2be9-e5a0-a2a948ea1bc1?t=1745856915027",
+      "production": "28/04/2025"
+    },
+    "8": {
+      "version": "MT 150 · NT 26 · 06/06/2025",
+      "url": "https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_026_MT_V150.pdf/605010d6-22fe-b732-24ab-c6e9d7868b4f?t=1749487559733",
+      "production": "16/06/2025"
+    }
+  },
+  "entries": [
+    {
+      "code": "0001",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital y certificado",
+      "fields": "AA01",
+      "description": "Certificado de Transmisor Inválido",
+      "page": 151,
+      "source": 1
+    },
+    {
+      "code": "0002",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital y certificado",
+      "fields": "AA02",
+      "description": "Plazo de validez del Certificado digital",
+      "page": 151,
+      "source": 1
+    },
+    {
+      "code": "0003",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital y certificado",
+      "fields": "AA03",
+      "description": "Cadena de Certificación",
+      "page": 152,
+      "source": 1
+    },
+    {
+      "code": "0004",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital y certificado",
+      "fields": "AA04",
+      "description": "LCR del Certificado Transmisor",
+      "page": 152,
+      "source": 1
+    },
+    {
+      "code": "0005",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital y certificado",
+      "fields": "AA05",
+      "description": "Certificado del transmisor revocado",
+      "page": 152,
+      "source": 1
+    },
+    {
+      "code": "0006",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital y certificado",
+      "fields": "AA06",
+      "description": "Certificado Raíz no pertenece al MIC",
+      "page": 152,
+      "source": 1
+    },
+    {
+      "code": "0007",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital y certificado",
+      "fields": "AA07",
+      "description": "No existe la extensión del RUC del emisor en el certificado",
+      "page": 152,
+      "source": 1
+    },
+    {
+      "code": "0100",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Estructura XML",
+      "fields": "AB01",
+      "description": "Fallo de schema XML del área de datos",
+      "page": 153,
+      "source": 1
+    },
+    {
+      "code": "0101",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Estructura XML",
+      "fields": "AB02",
+      "description": "Fallo de schema: no existe el campo raíz esperado para el mensaje",
+      "page": 153,
+      "source": 1
+    },
+    {
+      "code": "0102",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Estructura XML",
+      "fields": "AB03",
+      "description": "Fallo de schema: no existe el atributo versión para el campo raíz esperado para el mensaje",
+      "page": 153,
+      "source": 1
+    },
+    {
+      "code": "0104",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Estructura XML",
+      "fields": "AB05",
+      "description": "Existe algún namespace diferente del namespace estándar del DE",
+      "page": 153,
+      "source": 1
+    },
+    {
+      "code": "0105",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Estructura XML",
+      "fields": "AB06",
+      "description": "Existe(n) carácter(es) de edición en el inicio o en el final del mensaje, o entre los campos XML",
+      "page": 153,
+      "source": 1
+    },
+    {
+      "code": "0106",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Estructura XML",
+      "fields": "AB07",
+      "description": "XML Utilizado prefijo en el namespace",
+      "page": 153,
+      "source": 1
+    },
+    {
+      "code": "0107",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Estructura XML",
+      "fields": "AB08",
+      "description": "Utilizada codificación diferente de UTF-8",
+      "page": 153,
+      "source": 1
+    },
+    {
+      "code": "0120",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AC01",
+      "description": "Certificado inválido",
+      "page": 153,
+      "source": 1
+    },
+    {
+      "code": "0120",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AC01",
+      "description": "Certificado inválido",
+      "page": 3,
+      "source": 18
+    },
+    {
+      "code": "0121",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AC02",
+      "description": "Alguna o todas las fechas del certificado (inicio o final de validez del certificado) inválidas",
+      "page": 153,
+      "source": 1
+    },
+    {
+      "code": "0122",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AC03",
+      "description": "No existe la extensión del RUC en el certificado",
+      "page": 153,
+      "source": 1
+    },
+    {
+      "code": "0123",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AC04",
+      "description": "Cadena de certificación inválida",
+      "page": 153,
+      "source": 1
+    },
+    {
+      "code": "0124",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AC05",
+      "description": "Problema en la LCR del certificado de firma",
+      "page": 153,
+      "source": 1
+    },
+    {
+      "code": "0125",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AC06",
+      "description": "Problema en la LCR del certificado de firma Certificado de firma revocado",
+      "page": 154,
+      "source": 1
+    },
+    {
+      "code": "0126",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AC07",
+      "description": "Certificado raíz no corresponde al MIC",
+      "page": 154,
+      "source": 1
+    },
+    {
+      "code": "0140",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AD01 Signature",
+      "description": "Firma difiere del estándar",
+      "page": 154,
+      "source": 1
+    },
+    {
+      "code": "0140",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AD01 Signature",
+      "description": "Firma difiere del estándar [Detalle del error]",
+      "page": 3,
+      "source": 18
+    },
+    {
+      "code": "0141",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AD02 SignatureValue",
+      "description": "Valor de la firma (SignatureValue) diferente del calculado por el PKI",
+      "page": 154,
+      "source": 1
+    },
+    {
+      "code": "0141",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AD02 SignatureValue",
+      "description": "Valor de la firma (SignatureValue) diferente del calculado por el PKI [Detalle del error]",
+      "page": 3,
+      "source": 18
+    },
+    {
+      "code": "0142",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AD03",
+      "description": "RUC del certificado utilizado para firmar no pertenece al Contribuyente emisor",
+      "page": 154,
+      "source": 1
+    },
+    {
+      "code": "0143",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "AD04",
+      "description": "La firma del Evento del receptor del DE/DTE no corresponde",
+      "page": 3,
+      "source": 15
+    },
+    {
+      "code": "0160",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Estructura XML",
+      "fields": "AE01",
+      "description": "XML malformado",
+      "page": 154,
+      "source": 1
+    },
+    {
+      "code": "0161",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Servicios y versión",
+      "fields": "AE02",
+      "description": "Servidor de procesamiento momentáneamente sin respuesta",
+      "page": 154,
+      "source": 1
+    },
+    {
+      "code": "0162",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Servicios y versión",
+      "fields": "AE03",
+      "description": "Servidor de procesamiento paralizado, sin tiempo de regreso",
+      "page": 154,
+      "source": 1
+    },
+    {
+      "code": "0163",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Versión",
+      "fields": "AE04",
+      "description": "Versión del formato del WS no soportada",
+      "page": 154,
+      "source": 1
+    },
+    {
+      "code": "0180",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Servicios y versión",
+      "fields": "AF01",
+      "description": "Elemento deHeaderMsg inexistente en el SOAP Header",
+      "page": 155,
+      "source": 1
+    },
+    {
+      "code": "0183",
+      "scope": "WS",
+      "level": "Error",
+      "category": "Servicios y versión",
+      "fields": "AF04",
+      "description": "RUC del certificado utilizado en la conexión no pertenece a un contribuyente activo en la base de datos de RUC.",
+      "page": 155,
+      "source": 1
+    },
+    {
+      "code": "0200",
+      "scope": "siRecepDE",
+      "level": "Error",
+      "category": "Recepción",
+      "fields": "BA01",
+      "description": "Mensaje de datos de entrada del WS siRecepDE superior a 1000 KB",
+      "page": 155,
+      "source": 1
+    },
+    {
+      "code": "0260",
+      "scope": "siRecepDE",
+      "level": "Información",
+      "category": "Recepción",
+      "fields": "BC01",
+      "description": "Autorización del DE satisfactoria",
+      "page": 155,
+      "source": 1
+    },
+    {
+      "code": "0270",
+      "scope": "siRecepLoteDE",
+      "level": "Error",
+      "category": "Recepción de lotes",
+      "fields": "BD01",
+      "description": "Mensaje de datos de entrada del WS siRecepLoteDE superior a 10.000 KB.",
+      "page": 156,
+      "source": 1
+    },
+    {
+      "code": "0300",
+      "scope": "siRecepLoteDE",
+      "level": "Información",
+      "category": "Recepción de lotes",
+      "fields": "BF01",
+      "description": "Lote recibido con éxito",
+      "page": 156,
+      "source": 1
+    },
+    {
+      "code": "0301",
+      "scope": "siRecepLoteDE",
+      "level": "Error",
+      "category": "Recepción de lotes",
+      "fields": "BF02",
+      "description": "Lote no encolado para procesamiento",
+      "page": 156,
+      "source": 1
+    },
+    {
+      "code": "0320",
+      "scope": "siResultLoteDE",
+      "level": "Error",
+      "category": "Consulta de lotes",
+      "fields": "BG01",
+      "description": "Mensaje de datos de entrada del WS siResultLoteDE superior a 1000 KB.",
+      "page": 157,
+      "source": 1
+    },
+    {
+      "code": "0340",
+      "scope": "siResultLoteDE",
+      "level": "Error",
+      "category": "Consulta de lotes",
+      "fields": "BH01",
+      "description": "RUC del certificado de conexión no autorizado a consultar el lote",
+      "page": 157,
+      "source": 1
+    },
+    {
+      "code": "0360",
+      "scope": "siResultLoteDE",
+      "level": "Error",
+      "category": "Consulta de lotes",
+      "fields": "BI01",
+      "description": "Lote inexistente",
+      "page": 157,
+      "source": 1
+    },
+    {
+      "code": "0361",
+      "scope": "siResultLoteDE",
+      "level": "Información",
+      "category": "Consulta de lotes",
+      "fields": "BI02",
+      "description": "Lote en procesamiento",
+      "page": 157,
+      "source": 1
+    },
+    {
+      "code": "0362",
+      "scope": "siResultLoteDE",
+      "level": "Información",
+      "category": "Consulta de lotes",
+      "fields": "BI03",
+      "description": "Procesamiento de lote concluido",
+      "page": 157,
+      "source": 1
+    },
+    {
+      "code": "0363",
+      "scope": "siResultLoteDE",
+      "level": "Error",
+      "category": "Consulta de lotes",
+      "fields": "B104",
+      "description": "Lotes con tipos distintos de DE",
+      "page": 157,
+      "source": 1
+    },
+    {
+      "code": "0380",
+      "scope": "siConsDE",
+      "level": "Error",
+      "category": "Consulta de DE",
+      "fields": "BJ01",
+      "description": "Mensaje de datos de entrada del WS siConsDE superior a 1000 KB.",
+      "page": 157,
+      "source": 1
+    },
+    {
+      "code": "0420",
+      "scope": "siConsDE",
+      "level": "Error",
+      "category": "Consulta de DE",
+      "fields": "Tabla G · dCodRes",
+      "description": "CDC inexistente",
+      "page": 52,
+      "source": 1
+    },
+    {
+      "code": "0420",
+      "scope": "siConsDE",
+      "level": "Error",
+      "category": "Consulta de DE",
+      "fields": "BL01",
+      "description": "CDC inexistente",
+      "page": 158,
+      "source": 1
+    },
+    {
+      "code": "0421",
+      "scope": "siConsDE",
+      "level": "Error",
+      "category": "Consulta de DE",
+      "fields": "Tabla G · dCodRes",
+      "description": "RUC Certificado sin permiso",
+      "page": 52,
+      "source": 1
+    },
+    {
+      "code": "0421",
+      "scope": "siConsDE",
+      "level": "Información",
+      "category": "Consulta de DE",
+      "fields": "BL02",
+      "description": "CDC Encontrado",
+      "page": 158,
+      "source": 1
+    },
+    {
+      "code": "0422",
+      "scope": "siConsDE",
+      "level": "Información",
+      "category": "Consulta de DE",
+      "fields": "Tabla G · dCodRes",
+      "description": "CDC encontrado",
+      "page": 52,
+      "source": 1
+    },
+    {
+      "code": "0460",
+      "scope": "siConsRUC",
+      "level": "Error",
+      "category": "Consulta de RUC",
+      "fields": "BM01",
+      "description": "Mensaje de datos de entrada del WS siConsRUC superior a 1000 KB.",
+      "page": 158,
+      "source": 1
+    },
+    {
+      "code": "0500",
+      "scope": "siConsRUC",
+      "level": "Error",
+      "category": "Consulta de RUC",
+      "fields": "Tabla de consulta · dCodRes",
+      "description": "RUC no existe",
+      "page": 55,
+      "source": 1
+    },
+    {
+      "code": "0500",
+      "scope": "siConsRUC",
+      "level": "Error",
+      "category": "Consulta de RUC",
+      "fields": "BO01",
+      "description": "RUC inexistente",
+      "page": 158,
+      "source": 1
+    },
+    {
+      "code": "0501",
+      "scope": "siConsRUC",
+      "level": "Error",
+      "category": "Consulta de RUC",
+      "fields": "Tabla de consulta · dCodRes",
+      "description": "RUC sin permiso consulta WS",
+      "page": 55,
+      "source": 1
+    },
+    {
+      "code": "0501",
+      "scope": "siConsRUC",
+      "level": "Error",
+      "category": "Consulta de RUC",
+      "fields": "BO02",
+      "description": "RUC no tiene permiso para utilizar el WS",
+      "page": 158,
+      "source": 1
+    },
+    {
+      "code": "0502",
+      "scope": "siConsRUC",
+      "level": "Información",
+      "category": "Consulta de RUC",
+      "fields": "Tabla de consulta · dCodRes",
+      "description": "RUC encontrado",
+      "page": 55,
+      "source": 1
+    },
+    {
+      "code": "0502",
+      "scope": "siConsRUC",
+      "level": "Información",
+      "category": "Consulta de RUC",
+      "fields": "BO03",
+      "description": "Éxito en la consulta",
+      "page": 159,
+      "source": 1
+    },
+    {
+      "code": "0520",
+      "scope": "rEnviConsArchivoRUCRequest",
+      "level": "Información",
+      "category": "Consulta de RUC",
+      "fields": "BO04",
+      "description": "Devuelve el archivo",
+      "page": 3,
+      "source": 23
+    },
+    {
+      "code": "0521",
+      "scope": "rEnviConsArchivoRUCRequest",
+      "level": "Error",
+      "category": "Consulta de RUC",
+      "fields": "BO05",
+      "description": "No se encontró el archivo generado en el día",
+      "page": 3,
+      "source": 23
+    },
+    {
+      "code": "0522",
+      "scope": "rEnviConsArchivoRUCRequest",
+      "level": "Error",
+      "category": "Consulta de RUC",
+      "fields": "BO06",
+      "description": "Se ha superado el límite de descargas del día",
+      "page": 3,
+      "source": 23
+    },
+    {
+      "code": "0523",
+      "scope": "rEnviConsArchivoRUCRequest",
+      "level": "Error",
+      "category": "Consulta de RUC",
+      "fields": "BO07",
+      "description": "El RUC del certificado utilizado para firmar no coincide con el RUC de consulta",
+      "page": 3,
+      "source": 23
+    },
+    {
+      "code": "0560",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "BS01",
+      "description": "Mensaje de datos de entrada del WS siRecepEvento superior a 1000 KB.",
+      "page": 159,
+      "source": 1
+    },
+    {
+      "code": "0600",
+      "scope": "siRecepEvento",
+      "level": "Información",
+      "category": "Eventos",
+      "fields": "BU01",
+      "description": "Evento registrado correctamente",
+      "page": 159,
+      "source": 1
+    },
+    {
+      "code": "1000",
+      "scope": "DE",
+      "level": "Error",
+      "category": "CDC",
+      "fields": "A002 DE/@Id iTiDE dRucEm dDVEmi dEst dPunExp dNumDoc iTipCont dFeEmiDE iTipEmi dCodSeg dDVId",
+      "description": "CDC no correspondiente con las informaciones del XML",
+      "page": 160,
+      "source": 1
+    },
+    {
+      "code": "1001",
+      "scope": "DE",
+      "level": "Error",
+      "category": "CDC y firma",
+      "fields": "A002a DE/@Id",
+      "description": "CDC duplicado",
+      "page": 160,
+      "source": 1
+    },
+    {
+      "code": "1002",
+      "scope": "DE",
+      "level": "Error",
+      "category": "CDC y firma",
+      "fields": "A002b DE/@Id",
+      "description": "Documento electrónico duplicado",
+      "page": 160,
+      "source": 1
+    },
+    {
+      "code": "1003",
+      "scope": "DE",
+      "level": "Error",
+      "category": "CDC",
+      "fields": "A003 dDVId DE/@Id",
+      "description": "DV del CDC inválido",
+      "page": 160,
+      "source": 1
+    },
+    {
+      "code": "1004",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Fechas",
+      "fields": "A004a dFecFirma",
+      "description": "La fecha y hora de la firma digital es adelantada",
+      "page": 160,
+      "source": 1
+    },
+    {
+      "code": "1005",
+      "scope": "DE",
+      "level": "Observación",
+      "category": "Fechas",
+      "fields": "A004b dFecFirma",
+      "description": "Transmisión extemporánea del DE",
+      "page": 160,
+      "source": 1
+    },
+    {
+      "code": "1050",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisión",
+      "fields": "B002 iTipEmi",
+      "description": "Tipo de emisión inválido en esta etapa",
+      "page": 161,
+      "source": 1
+    },
+    {
+      "code": "1051",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisión",
+      "fields": "B003 dDesTipEmi",
+      "description": "Descripción del tipo de emisión no corresponde al código",
+      "page": 161,
+      "source": 1
+    },
+    {
+      "code": "1100",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Timbrado y numeración",
+      "fields": "C003 dDesTiDE",
+      "description": "Descripción del tipo de documento electrónico no corresponde al código",
+      "page": 161,
+      "source": 1
+    },
+    {
+      "code": "1101",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Timbrado y numeración",
+      "fields": "C004 dNumTim",
+      "description": "Número de timbrado inválido",
+      "page": 161,
+      "source": 1
+    },
+    {
+      "code": "1102",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Timbrado y numeración",
+      "fields": "C004a dNumTim",
+      "description": "Número de timbrado no corresponde al medio de generación para facturación electrónica",
+      "page": 161,
+      "source": 1
+    },
+    {
+      "code": "1103",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Timbrado y numeración",
+      "fields": "C004b dNumTim",
+      "description": "El número de timbrado no se encuentra vigente a la fecha de emisión del comprobante",
+      "page": 161,
+      "source": 1
+    },
+    {
+      "code": "1103",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Timbrado y numeración",
+      "fields": "C004b dNumTim",
+      "description": "El número de timbrado no se encuentra vigente a la fecha de emisión del comprobante",
+      "page": 2,
+      "source": 33
+    },
+    {
+      "code": "1104",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Timbrado y numeración",
+      "fields": "C004c dNumTim",
+      "description": "El número de timbrado informado no se encuentra en estado ACTIVO",
+      "page": 161,
+      "source": 1
+    },
+    {
+      "code": "1105",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Timbrado y numeración",
+      "fields": "C005 dEst",
+      "description": "Código de establecimiento incorrecto",
+      "page": 161,
+      "source": 1
+    },
+    {
+      "code": "1106",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Timbrado y numeración",
+      "fields": "C006 dPunExp",
+      "description": "Código de punto de expedición incorrecto",
+      "page": 161,
+      "source": 1
+    },
+    {
+      "code": "1107",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Timbrado y numeración",
+      "fields": "C008 dFeIniT",
+      "description": "Fecha de inicio de vigencia del timbrado incorrecta",
+      "page": 162,
+      "source": 1
+    },
+    {
+      "code": "1108",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Timbrado y numeración",
+      "fields": "C009 dFeFinT",
+      "description": "Fecha fin de vigencia del timbrado incorrecta",
+      "page": 162,
+      "source": 1
+    },
+    {
+      "code": "1109",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Timbrado y numeración",
+      "fields": "C007 dNumDoc",
+      "description": "Número de documento ha sido inutilizado anteriormente",
+      "page": 162,
+      "source": 1
+    },
+    {
+      "code": "1110",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Timbrado y numeración",
+      "fields": "C010 dSerieNum",
+      "description": "Serie informada incorrecta",
+      "page": 162,
+      "source": 1
+    },
+    {
+      "code": "1150",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Fechas",
+      "fields": "D002 dFeEmiDE",
+      "description": "La fecha y hora de emisión del DE informada es inválida por retraso",
+      "page": 163,
+      "source": 1
+    },
+    {
+      "code": "1151",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Fechas",
+      "fields": "D002f dFeEmiDE",
+      "description": "La fecha y hora de emisión del DE informada es inválida por envío adelantado",
+      "page": 163,
+      "source": 1
+    },
+    {
+      "code": "1156",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Fechas",
+      "fields": "D002a dFeEmiDE",
+      "description": "Fecha y hora de emisión del DE es anterior a la fecha de lanzamiento del sistema",
+      "page": 163,
+      "source": 1
+    },
+    {
+      "code": "1200",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Moneda y operación",
+      "fields": "D010 gOpeCom",
+      "description": "Grupo de informaciones inherentes a la operación comercial es obligatorio informar para el tipo de documento",
+      "page": 163,
+      "source": 1
+    },
+    {
+      "code": "1201",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Moneda y operación",
+      "fields": "D010a gOpeCom",
+      "description": "Grupo de informaciones inherentes a la operación comercial no es permitido para el tipo de documento",
+      "page": 163,
+      "source": 1
+    },
+    {
+      "code": "1202",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Moneda y operación",
+      "fields": "D011 iTipTra",
+      "description": "Tipo de transacción no informado para el documento electrónico seleccionado",
+      "page": 163,
+      "source": 1
+    },
+    {
+      "code": "1203",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Moneda y operación",
+      "fields": "D012 dDesTipTra",
+      "description": "Descripción del tipo de transacción no corresponde al código",
+      "page": 163,
+      "source": 1
+    },
+    {
+      "code": "1204",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Moneda y operación",
+      "fields": "D013 iTImp",
+      "description": "Tipo de impuesto afectado no informado",
+      "page": 163,
+      "source": 1
+    },
+    {
+      "code": "1205",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Moneda y operación",
+      "fields": "D014 dDesTImp",
+      "description": "La descripción del tipo de impuesto afectado no corresponde al código",
+      "page": 163,
+      "source": 1
+    },
+    {
+      "code": "1206",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Moneda y operación",
+      "fields": "D016 dDesMoneOpe",
+      "description": "Descripción de la moneda de la operación no corresponde al código",
+      "page": 164,
+      "source": 1
+    },
+    {
+      "code": "1207",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Tipo de cambio",
+      "fields": "D017 dCondTiCam",
+      "description": "Condición del tipo de cambio no informada",
+      "page": 164,
+      "source": 1
+    },
+    {
+      "code": "1208",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Tipo de cambio",
+      "fields": "D017a dCondTiCam",
+      "description": "Condición del tipo de cambio no requerida",
+      "page": 164,
+      "source": 1
+    },
+    {
+      "code": "1209",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Tipo de cambio",
+      "fields": "D018 dTiCam",
+      "description": "Tipo de cambio de la operación no informado",
+      "page": 164,
+      "source": 1
+    },
+    {
+      "code": "1210",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Tipo de cambio",
+      "fields": "D018a dTiCam",
+      "description": "Tipo de cambio de la operación no requerido",
+      "page": 164,
+      "source": 1
+    },
+    {
+      "code": "1211",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Operación",
+      "fields": "D020 dDesCondAnt",
+      "description": "Descripción de la condición del anticipo no corresponde al código",
+      "page": 164,
+      "source": 1
+    },
+    {
+      "code": "1213",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Operación",
+      "fields": "D022",
+      "description": "Moneda de la operación no corresponde al tipo de documento informado",
+      "page": 1,
+      "source": 22
+    },
+    {
+      "code": "1216",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Operación",
+      "fields": "D011a iTipTra",
+      "description": "Tipo de transacción no requerido para el tipo de documento electrónico seleccionado",
+      "page": 1,
+      "source": 28
+    },
+    {
+      "code": "1220",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Operación",
+      "fields": "D031 cOblAfe",
+      "description": "Código de la obligación afectada inexistente",
+      "page": 1,
+      "source": 16
+    },
+    {
+      "code": "1221",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Operación",
+      "fields": "D032 dDesOblAfe",
+      "description": "Descripción de la obligación afectada no corresponde al código informado",
+      "page": 1,
+      "source": 16
+    },
+    {
+      "code": "1222",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Operación",
+      "fields": "D031a cOblAfe",
+      "description": "Código de la obligación afectada duplicado",
+      "page": 1,
+      "source": 12
+    },
+    {
+      "code": "1250",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D101 dRucEm",
+      "description": "RUC del emisor inexistente",
+      "page": 164,
+      "source": 1
+    },
+    {
+      "code": "1251",
+      "scope": "DE · Histórico, excluido por NT 4",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D101a dRucEm",
+      "description": "RUC del Emisor inhabilitado para facturación electrónica",
+      "page": 164,
+      "source": 1
+    },
+    {
+      "code": "1251",
+      "scope": "DE · Histórico, excluido por NT 4",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D101a dRucEm",
+      "description": "RUC del Emisor inhabilitado para facturación electrónica",
+      "page": 1,
+      "source": 30
+    },
+    {
+      "code": "1252",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D101b dRucEm",
+      "description": "El RUC del emisor se encuentra inactivo",
+      "page": 164,
+      "source": 1
+    },
+    {
+      "code": "1253",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D102 dRucEm dDVEmi",
+      "description": "Dígito Verificador del RUC del emisor incorrecto",
+      "page": 164,
+      "source": 1
+    },
+    {
+      "code": "1254",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D112 dDesDepEmi",
+      "description": "Descripción del departamento de emisión no corresponde al código",
+      "page": 165,
+      "source": 1
+    },
+    {
+      "code": "1255",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D111 cDepEmi",
+      "description": "El Departamento, el Distrito y la Ciudad de emisión no están relacionados",
+      "page": 165,
+      "source": 1
+    },
+    {
+      "code": "1256",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D114 dDesDisEmi",
+      "description": "Es obligatorio indicar la descripción del código de distrito de emisión",
+      "page": 165,
+      "source": 1
+    },
+    {
+      "code": "1257",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D114a dDesDisEmi",
+      "description": "Descripción del distrito de emisión no corresponde al código",
+      "page": 165,
+      "source": 1
+    },
+    {
+      "code": "1258",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D115 cCiuEmi",
+      "description": "La ciudad de emisión no corresponde al departamento seleccionado",
+      "page": 165,
+      "source": 1
+    },
+    {
+      "code": "1259",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D115a cCiuEmi",
+      "description": "La ciudad de emisión no corresponde al distrito seleccionado",
+      "page": 165,
+      "source": 1
+    },
+    {
+      "code": "1260",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D116 dDesCiuEmi",
+      "description": "Descripción de la ciudad de emisión no corresponde al código",
+      "page": 165,
+      "source": 1
+    },
+    {
+      "code": "1261",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D131 cActEco",
+      "description": "Código de actividad económica incorrecto",
+      "page": 165,
+      "source": 1
+    },
+    {
+      "code": "1262",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D132 dDesActEco",
+      "description": "Descripción de la actividad económica no corresponde al código",
+      "page": 165,
+      "source": 1
+    },
+    {
+      "code": "1263",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D105 dNomEmi",
+      "description": "Nombre o razón social del emisor del DE inválido",
+      "page": 165,
+      "source": 1
+    },
+    {
+      "code": "1264",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D101c dRucEm",
+      "description": "RUC del emisor no está habilitado para utilizar este tipo de servicio este tipo de servicio",
+      "page": 164,
+      "source": 1
+    },
+    {
+      "code": "1265",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Emisor y RUC",
+      "fields": "D142 dDTipIDRespDE",
+      "description": "Descripción del tipo de documento de identidad del responsable de la generación del DE no corresponde al código",
+      "page": 4,
+      "source": 24
+    },
+    {
+      "code": "1300",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D202 iTiOpe",
+      "description": "El tipo de operación no compatible con la naturaleza del receptor",
+      "page": 166,
+      "source": 1
+    },
+    {
+      "code": "1300",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D202 iTiOpe",
+      "description": "El tipo de operación no compatible con la naturaleza del receptor",
+      "page": 3,
+      "source": 24
+    },
+    {
+      "code": "1301",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D204 dDesPaisRe",
+      "description": "Descripción del país receptor no corresponde al código",
+      "page": 166,
+      "source": 1
+    },
+    {
+      "code": "1302",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D205 iTiContRec",
+      "description": "Es obligatorio informar el tipo de contribuyente receptor",
+      "page": 166,
+      "source": 1
+    },
+    {
+      "code": "1303",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D205a iTiContRec",
+      "description": "Tipo de contribuyente receptor inválido",
+      "page": 166,
+      "source": 1
+    },
+    {
+      "code": "1304",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D206 dRucRec",
+      "description": "Es obligatorio informar el RUC del receptor contribuyente",
+      "page": 166,
+      "source": 1
+    },
+    {
+      "code": "1305",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D206a dRucRec",
+      "description": "RUC del receptor no requerido",
+      "page": 166,
+      "source": 1
+    },
+    {
+      "code": "1306",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D206b dRucRec",
+      "description": "RUC del receptor inexistente en la base de datos de Marangatu",
+      "page": 166,
+      "source": 1
+    },
+    {
+      "code": "1307",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D206c dRucRec",
+      "description": "El RUC se encuentra inactivo para el tipo de contribuyente receptor",
+      "page": 167,
+      "source": 1
+    },
+    {
+      "code": "1308",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D206d dRucRec",
+      "description": "El RUC del receptor se encuentra inactivo para el tipo de operación",
+      "page": 167,
+      "source": 1
+    },
+    {
+      "code": "1309",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D207 dRucRec dDVRec",
+      "description": "Dígito Verificador del RUC del receptor incorrecto",
+      "page": 167,
+      "source": 1
+    },
+    {
+      "code": "1310",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D208 iTipIDRec",
+      "description": "Es obligatorio informar el tipo de documento de identidad del receptor",
+      "page": 167,
+      "source": 1
+    },
+    {
+      "code": "1311",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D208a iTipIDRec",
+      "description": "Tipo de documento de identidad del receptor inválido",
+      "page": 167,
+      "source": 1
+    },
+    {
+      "code": "1312",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D209 dDTipIDRec",
+      "description": "Descripción del tipo de documento de identidad del receptor no informada",
+      "page": 167,
+      "source": 1
+    },
+    {
+      "code": "1313",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D209a dDTipIDRec",
+      "description": "Descripción del tipo de documento de identidad del receptor no corresponde al código",
+      "page": 168,
+      "source": 1
+    },
+    {
+      "code": "1314",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D210 dNumIDRec",
+      "description": "Es obligatorio informar el número de documento de identidad del receptor",
+      "page": 168,
+      "source": 1
+    },
+    {
+      "code": "1314",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D210 dNumIDRec",
+      "description": "Es obligatorio informar el número de documento de identidad del receptor",
+      "page": 2,
+      "source": 11
+    },
+    {
+      "code": "1315",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D201 iNatRec",
+      "description": "Naturaleza del Receptor inválida para el tipo documento electrónico",
+      "page": 166,
+      "source": 1
+    },
+    {
+      "code": "1316",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D202a iTiOpe",
+      "description": "El tipo de operación no compatible con el tipo documento electrónico",
+      "page": 166,
+      "source": 1
+    },
+    {
+      "code": "1317",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D206e dRucRec",
+      "description": "RUC del Receptor inválido para el tipo de documento electrónico",
+      "page": 167,
+      "source": 1
+    },
+    {
+      "code": "1318",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D213 dDirRec",
+      "description": "Dirección del receptor no informado para el tipo de documento electrónico",
+      "page": 168,
+      "source": 1
+    },
+    {
+      "code": "1319",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D208b iTipIDRec",
+      "description": "Tipo de documento de identidad del receptor incorrecto para el tipo de operación",
+      "page": 167,
+      "source": 1
+    },
+    {
+      "code": "1319",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D208b iTipIDRec",
+      "description": "Tipo de documento de identidad del receptor incorrecto para el tipo de operación",
+      "page": 3,
+      "source": 24
+    },
+    {
+      "code": "1320",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D203 cPaisRec",
+      "description": "Código de país del receptor inválido para el tipo de operación informado",
+      "page": 166,
+      "source": 1
+    },
+    {
+      "code": "1321",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D208c iTipIDRec",
+      "description": "Tipo de documento de identidad del receptor incorrecto para el total general de la operación en guaraníes",
+      "page": 167,
+      "source": 1
+    },
+    {
+      "code": "1321",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D208c iTipIDRec",
+      "description": "Tipo de documento de identidad del receptor incorrecto para el total general de la operación en guaraníes",
+      "page": 1,
+      "source": 13
+    },
+    {
+      "code": "1321",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D208c iTipIDRec",
+      "description": "Tipo de documento de identidad del receptor incorrecto para el total general de la operación en guaraníes",
+      "page": 1,
+      "source": 10
+    },
+    {
+      "code": "1322",
+      "scope": "DE · Histórico, excluido por NT 2",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D208d iTipIDRec",
+      "description": "El tipo de documento de identidad del receptor no es requerido",
+      "page": 167,
+      "source": 1
+    },
+    {
+      "code": "1322",
+      "scope": "DE · Histórico, excluido por NT 2",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D208d iTipIDRec",
+      "description": "El tipo de documento de identidad del receptor no es requerido",
+      "page": 1,
+      "source": 32
+    },
+    {
+      "code": "1323",
+      "scope": "DE · Histórico, excluido por NT 2",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D210a dNumIDRec",
+      "description": "El número de documento de identidad del receptor no es requerido",
+      "page": 168,
+      "source": 1
+    },
+    {
+      "code": "1323",
+      "scope": "DE · Histórico, excluido por NT 2",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D210a dNumIDRec",
+      "description": "El número de documento de identidad del receptor no es requerido",
+      "page": 1,
+      "source": 32
+    },
+    {
+      "code": "1324",
+      "scope": "DE · Histórico, excluido por NT 3",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D219 cDepRec",
+      "description": "Es obligatorio informar el departamento del receptor",
+      "page": 168,
+      "source": 1
+    },
+    {
+      "code": "1324",
+      "scope": "DE · Histórico, excluido por NT 3",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D219 cDepRec",
+      "description": "Es obligatorio informar el departamento del receptor",
+      "page": 1,
+      "source": 31
+    },
+    {
+      "code": "1325",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D220 dDesDepRec",
+      "description": "Descripción del departamento de emisión no corresponde al código",
+      "page": 168,
+      "source": 1
+    },
+    {
+      "code": "1325",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D220 dDesDepRec",
+      "description": "Descripción del departamento del receptor no corresponde al código",
+      "page": 3,
+      "source": 24
+    },
+    {
+      "code": "1326",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D222 dDesDisRec",
+      "description": "Descripción del distrito de emisión no corresponde al código",
+      "page": 168,
+      "source": 1
+    },
+    {
+      "code": "1326",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D222 dDesDisRec",
+      "description": "Descripción del distrito del receptor no corresponde al código",
+      "page": 1,
+      "source": 17
+    },
+    {
+      "code": "1327",
+      "scope": "DE · Histórico, excluido por NT 3",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D223 cCiuRec",
+      "description": "Es obligatorio informar la ciudad del receptor",
+      "page": 168,
+      "source": 1
+    },
+    {
+      "code": "1327",
+      "scope": "DE · Histórico, excluido por NT 3",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D223 cCiuRec",
+      "description": "Es obligatorio informar la ciudad del receptor",
+      "page": 1,
+      "source": 31
+    },
+    {
+      "code": "1328",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D223a cCiuRec",
+      "description": "El Departamento, el Distrito y la Ciudad del receptor no están relacionados",
+      "page": 168,
+      "source": 1
+    },
+    {
+      "code": "1329",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D224 dDesCiuRec",
+      "description": "Descripción de la ciudad de emisión no corresponde al código",
+      "page": 168,
+      "source": 1
+    },
+    {
+      "code": "1329",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D224 dDesCiuRec",
+      "description": "Descripción de la ciudad del receptor no corresponde al código",
+      "page": 1,
+      "source": 17
+    },
+    {
+      "code": "1330",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D218 dNumCasRec",
+      "description": "Es obligatorio informar el número de casa del receptor",
+      "page": 168,
+      "source": 1
+    },
+    {
+      "code": "1331",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D208e iTipIDRec",
+      "description": "El adquiriente del comprobante de venta informado no se encuentra identificado. Favor verifique el dato ingresado.",
+      "page": 3,
+      "source": 24
+    },
+    {
+      "code": "1331",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D208e iTipIDRec",
+      "description": "El adquiriente del comprobante de venta informado no se encuentra identificado. Favor verifique el dato ingresado.",
+      "page": 2,
+      "source": 11
+    },
+    {
+      "code": "1332",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D202b iTiOpe",
+      "description": "El tipo de operación no compatible para un Organismo o Entidad del Estado",
+      "page": 1,
+      "source": 14
+    },
+    {
+      "code": "1333",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D208f iTipIDRec",
+      "description": "Tipo de documento de identidad del receptor incorrecto para el tipo de operación",
+      "page": 2,
+      "source": 11
+    },
+    {
+      "code": "1334",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D210b dNumIDRec",
+      "description": "El número de documento de identidad del receptor no es requerido",
+      "page": 2,
+      "source": 11
+    },
+    {
+      "code": "1335",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Receptor e identificación",
+      "fields": "D208g iTipIDRec",
+      "description": "El tipo de documento de identidad del receptor es requerido",
+      "page": 2,
+      "source": 11
+    },
+    {
+      "code": "1350",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Factura electrónica",
+      "fields": "E010 gCamFE",
+      "description": "Grupo de campos que componen la FE es obligatorio para tipo de documento electrónico seleccionado",
+      "page": 169,
+      "source": 1
+    },
+    {
+      "code": "1351",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Factura electrónica",
+      "fields": "E010a gCamFE",
+      "description": "Grupo de campos que componen la FE no requerido",
+      "page": 169,
+      "source": 1
+    },
+    {
+      "code": "1352",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Factura electrónica",
+      "fields": "E012 dDesIndPres",
+      "description": "Descripción del indicador de presencia no corresponde al código",
+      "page": 169,
+      "source": 1
+    },
+    {
+      "code": "1400",
+      "scope": "DE · Histórico, excluido por NT 26",
+      "level": "Error",
+      "category": "Factura electrónica",
+      "fields": "E020 gCompPub",
+      "description": "Grupo de informaciones de Compras Públicas es obligatorio",
+      "page": 169,
+      "source": 1
+    },
+    {
+      "code": "1400",
+      "scope": "DE · Histórico, excluido por NT 26",
+      "level": "Error",
+      "category": "Factura electrónica",
+      "fields": "E020 gCompPub",
+      "description": "Grupo de informaciones de Compras Públicas es obligatorio",
+      "page": 1,
+      "source": 8
+    },
+    {
+      "code": "1401",
+      "scope": "DE · Histórico, excluido por NT 26",
+      "level": "Error",
+      "category": "Factura electrónica",
+      "fields": "E020a gCompPub",
+      "description": "Grupo de informaciones de Compras Públicas no requerido para el tipo de operación",
+      "page": 169,
+      "source": 1
+    },
+    {
+      "code": "1401",
+      "scope": "DE · Histórico, excluido por NT 26",
+      "level": "Error",
+      "category": "Factura electrónica",
+      "fields": "E020a gCompPub",
+      "description": "Grupo de informaciones de Compras Públicas no requerido para el tipo de operación",
+      "page": 1,
+      "source": 8
+    },
+    {
+      "code": "1402",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Factura electrónica",
+      "fields": "E025 dFeCodCont",
+      "description": "Fecha de emisión del código de contratación inválida",
+      "page": 169,
+      "source": 1
+    },
+    {
+      "code": "1450",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Notas de crédito y débito",
+      "fields": "E400 gCamNCDE",
+      "description": "Para el tipo de documento electrónico seleccionado es obligatorio informar el grupo de campos que componen la Nota Crédito/Débito Electrónica NCE – NDE",
+      "page": 171,
+      "source": 1
+    },
+    {
+      "code": "1451",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Notas de crédito y débito",
+      "fields": "E400a gCamNCDE",
+      "description": "Para el tipo de documento electrónico seleccionado no se requiere informar el grupo de campos que componen la Nota Crédito/Débito Electrónica NCE – NDE",
+      "page": 171,
+      "source": 1
+    },
+    {
+      "code": "1452",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Notas de crédito y débito",
+      "fields": "E402 dDesMotEmi",
+      "description": "Descripción del motivo de emisión no corresponde al código",
+      "page": 171,
+      "source": 1
+    },
+    {
+      "code": "1500",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E600 gCamCond",
+      "description": "Para el tipo de documento electrónico seleccionado es obligatorio informar la condición de la operación",
+      "page": 172,
+      "source": 1
+    },
+    {
+      "code": "1501",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E600a gCamCond",
+      "description": "Para el tipo de documento electrónico seleccionado no se requiere informar la condición de la operación",
+      "page": 172,
+      "source": 1
+    },
+    {
+      "code": "1502",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E602 dDCondOpe",
+      "description": "Descripción de la condición de la operación no corresponde al código",
+      "page": 172,
+      "source": 1
+    },
+    {
+      "code": "1503",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E601 iCondOpe",
+      "description": "Condición de la operación inválida para el tipo de documento electrónico",
+      "page": 172,
+      "source": 1
+    },
+    {
+      "code": "1550",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E605 gPaConEIni",
+      "description": "El grupo de campos que describen la forma de pago de la operación al contado o del monto de la entrega inicial es obligatorio",
+      "page": 172,
+      "source": 1
+    },
+    {
+      "code": "1551",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E605a gPaConEIni",
+      "description": "El grupo de campos que describen la forma de pago de la operación al contado o del monto de la entrega inicial (crédito con cuota inicial) es obligatorio",
+      "page": 172,
+      "source": 1
+    },
+    {
+      "code": "1552",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E605b gPaConEIni",
+      "description": "El grupo de campos que describen la forma de pago de la operación al contado o del monto de la entrega inicial no requerida",
+      "page": 173,
+      "source": 1
+    },
+    {
+      "code": "1553",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E606 iTiPago",
+      "description": "Tipo de pago inválido",
+      "page": 173,
+      "source": 1
+    },
+    {
+      "code": "1554",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E607 dDesTiPag",
+      "description": "Descripción del tipo de pago no corresponde al código",
+      "page": 173,
+      "source": 1
+    },
+    {
+      "code": "1555",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E610 dDMoneTiPag",
+      "description": "Descripción de la moneda no corresponde al código",
+      "page": 173,
+      "source": 1
+    },
+    {
+      "code": "1556",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E611 dTiCamTiPag",
+      "description": "Tipo de cambio no informado para la moneda por tipo de pago seleccionada",
+      "page": 173,
+      "source": 1
+    },
+    {
+      "code": "1557",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E611a dTiCamTiPag",
+      "description": "Tipo de cambio informado es inválido para la moneda por tipo de pago seleccionada",
+      "page": 173,
+      "source": 1
+    },
+    {
+      "code": "1600",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E620 gPagTarCD",
+      "description": "Grupo de campos que describen el pago o entrega inicial de la operación con tarjeta de crédito/debito es obligatorio",
+      "page": 173,
+      "source": 1
+    },
+    {
+      "code": "1601",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E620a gPagTarCD",
+      "description": "Grupo de los campos que describen el pago de la operación con tarjeta de crédito/débito no requerido",
+      "page": 173,
+      "source": 1
+    },
+    {
+      "code": "1602",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E622 dDesDenTarj",
+      "description": "Descripción de la denominación de la tarjeta no corresponde al código",
+      "page": 173,
+      "source": 1
+    },
+    {
+      "code": "1603",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E623 dRSProTar",
+      "description": "RUC de la procesadora de tarjeta inexistente",
+      "page": 173,
+      "source": 1
+    },
+    {
+      "code": "1604",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E624 dRUCProTar",
+      "description": "Digito verificador del RUC de la procesadora de tarjeta es inexistente",
+      "page": 174,
+      "source": 1
+    },
+    {
+      "code": "1650",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E630 gPagCheq",
+      "description": "Grupo de los campos que describen el pago o entrega inicial de la operación en cheque es obligatorio",
+      "page": 174,
+      "source": 1
+    },
+    {
+      "code": "1651",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E630a gPagCheq",
+      "description": "Grupo de los campos que describen el pago o entrega inicial de la operación en cheque no requerido",
+      "page": 174,
+      "source": 1
+    },
+    {
+      "code": "1700",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E640 gPagCred",
+      "description": "Grupo de los campos que describen la forma de pago a crédito es obligatorio",
+      "page": 174,
+      "source": 1
+    },
+    {
+      "code": "1701",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E640a gPagCred",
+      "description": "Grupo de los campos que describen la forma de pago a crédito no requerido",
+      "page": 174,
+      "source": 1
+    },
+    {
+      "code": "1702",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E642 dDCondCred",
+      "description": "Descripción de la condición de la operación a crédito no corresponde al código",
+      "page": 174,
+      "source": 1
+    },
+    {
+      "code": "1703",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E643 dPlazoCre",
+      "description": "Plazo del crédito es obligatorio",
+      "page": 174,
+      "source": 1
+    },
+    {
+      "code": "1704",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E643a dPlazoCre",
+      "description": "Plazo del crédito no requerido",
+      "page": 174,
+      "source": 1
+    },
+    {
+      "code": "1705",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E644 dCuotas",
+      "description": "Cantidad de cuotas es obligatorio",
+      "page": 174,
+      "source": 1
+    },
+    {
+      "code": "1706",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E644a dCuotas",
+      "description": "Cantidad de cuotas no requerida",
+      "page": 175,
+      "source": 1
+    },
+    {
+      "code": "1750",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E650 gCuotas",
+      "description": "Grupo de los campos que describen las cuotas es obligatorio",
+      "page": 175,
+      "source": 1
+    },
+    {
+      "code": "1751",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Pagos",
+      "fields": "E650a gCuotas",
+      "description": "Grupo de los campos que describen las cuotas no requerido",
+      "page": 175,
+      "source": 1
+    },
+    {
+      "code": "1800",
+      "scope": "DE · Histórico, excluido por NT 26",
+      "level": "Error",
+      "category": "Productos y servicios",
+      "fields": "E704 dDncpG",
+      "description": "Código de DNCP - Nivel General es obligatorio para el tipo de operación B2G",
+      "page": 175,
+      "source": 1
+    },
+    {
+      "code": "1800",
+      "scope": "DE · Histórico, excluido por NT 26",
+      "level": "Error",
+      "category": "Productos y servicios",
+      "fields": "E704 dDncpG",
+      "description": "Código de DNCP - Nivel General es obligatorio para el tipo de operación B2G",
+      "page": 2,
+      "source": 8
+    },
+    {
+      "code": "1801",
+      "scope": "DE · Histórico, excluido por NT 26",
+      "level": "Error",
+      "category": "Productos y servicios",
+      "fields": "E705 dDncpE",
+      "description": "Código de DNCP – Nivel Específico es obligatorio",
+      "page": 175,
+      "source": 1
+    },
+    {
+      "code": "1801",
+      "scope": "DE · Histórico, excluido por NT 26",
+      "level": "Error",
+      "category": "Productos y servicios",
+      "fields": "E705 dDncpE",
+      "description": "Código de DNCP – Nivel Específico es obligatorio",
+      "page": 2,
+      "source": 8
+    },
+    {
+      "code": "1802",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Productos y servicios",
+      "fields": "E710 dDesUniMed",
+      "description": "Descripción de la unidad de medida no corresponde al código",
+      "page": 175,
+      "source": 1
+    },
+    {
+      "code": "1804",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Productos y servicios",
+      "fields": "E713 dDesPaisOrig",
+      "description": "Descripción del país de origen del producto no corresponde al código",
+      "page": 175,
+      "source": 1
+    },
+    {
+      "code": "1805",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Productos y servicios",
+      "fields": "E715 cRelMerc",
+      "description": "Código de datos de relevancia de las mercaderías no informado para el tipo de documento electrónico",
+      "page": 175,
+      "source": 1
+    },
+    {
+      "code": "1806",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Productos y servicios",
+      "fields": "E716 dDesRelMerc",
+      "description": "Descripción del código de datos de relevancia de las mercaderías no corresponde al código",
+      "page": 176,
+      "source": 1
+    },
+    {
+      "code": "1807",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Productos y servicios",
+      "fields": "E715 cRelMerc",
+      "description": "Código de datos de relevancia de las mercaderías no requerido para el tipo de documento electrónico",
+      "page": 175,
+      "source": 1
+    },
+    {
+      "code": "1808",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Productos y servicios",
+      "fields": "E717 dCanQuiMer",
+      "description": "Se debe informar la cantidad o el porcentaje de quiebra o merma",
+      "page": 176,
+      "source": 1
+    },
+    {
+      "code": "1850",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Precios y descuentos",
+      "fields": "E720 gValorItem",
+      "description": "Grupo de los campos que describen los precios, descuentos y valor total por ítem es obligatorio",
+      "page": 176,
+      "source": 1
+    },
+    {
+      "code": "1851",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Precios y descuentos",
+      "fields": "E720a gValorItem",
+      "description": "Grupo de los campos que describen los precios, descuentos y valor total por ítem no requerido",
+      "page": 176,
+      "source": 1
+    },
+    {
+      "code": "1852",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Precios y descuentos",
+      "fields": "EA003 dPorcDesIt",
+      "description": "Porcentaje de descuento particular por ítem no informado",
+      "page": 177,
+      "source": 1
+    },
+    {
+      "code": "1853",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Precios y descuentos",
+      "fields": "EA008 dTotOpeItem",
+      "description": "Error en el cálculo del valor total de la operación por ítem",
+      "page": 177,
+      "source": 1
+    },
+    {
+      "code": "1854",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Tipo de cambio",
+      "fields": "E725 dTiCamIt",
+      "description": "Tipo de cambio por ítem no informado",
+      "page": 176,
+      "source": 1
+    },
+    {
+      "code": "1855",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Tipo de cambio",
+      "fields": "E725a dTiCamIt",
+      "description": "Tipo de cambio por ítem no requerido",
+      "page": 176,
+      "source": 1
+    },
+    {
+      "code": "1856",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Tipo de cambio",
+      "fields": "E725b dTiCamIt",
+      "description": "La moneda de la operación seleccionada no requiere tipo de cambio por ítem",
+      "page": 176,
+      "source": 1
+    },
+    {
+      "code": "1857",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Precios y descuentos",
+      "fields": "EA009 dTotOpeGs",
+      "description": "Valor total de la operación por ítem en guaraníes no informado",
+      "page": 177,
+      "source": 1
+    },
+    {
+      "code": "1858",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Precios y descuentos",
+      "fields": "EA009a dTotOpeGs",
+      "description": "Error en el cálculo del valor total de la operación por ítem en guaraníes",
+      "page": 177,
+      "source": 1
+    },
+    {
+      "code": "1859",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Precios y descuentos",
+      "fields": "E727 dTotBruOpeItem",
+      "description": "Error en el cálculo del valor total bruto de la operación por ítem",
+      "page": 176,
+      "source": 1
+    },
+    {
+      "code": "1860",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Precios y descuentos",
+      "fields": "EA004 a dDescGloItem",
+      "description": "Descuento global sobre el precio unitario por ítem no informado",
+      "page": 3,
+      "source": 33
+    },
+    {
+      "code": "1861",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Precios y descuentos",
+      "fields": "EA003a dPorcDesIt",
+      "description": "Error en el cálculo del porcentaje de descuento particular por ítem",
+      "page": 177,
+      "source": 1
+    },
+    {
+      "code": "1862",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Precios y descuentos",
+      "fields": "EA004 dDescGloItem",
+      "description": "El descuento global sobre el precio unitario por ítem no coincidente con lo informado",
+      "page": 177,
+      "source": 1
+    },
+    {
+      "code": "1862",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Precios y descuentos",
+      "fields": "EA004 dDescGloItem",
+      "description": "El descuento global sobre el precio unitario por ítem no coincidente con lo informado",
+      "page": 2,
+      "source": 33
+    },
+    {
+      "code": "1900",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E730 gCamIVA",
+      "description": "Grupo de los campos que describen el IVA de la operación es obligatorio",
+      "page": 178,
+      "source": 1
+    },
+    {
+      "code": "1901",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E730a gCamIVA",
+      "description": "Grupo de los campos que describen el IVA de la operación no requerido para el tipo de documento electrónico seleccionado",
+      "page": 178,
+      "source": 1
+    },
+    {
+      "code": "1902",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E730b gCamIVA",
+      "description": "Grupo de los campos que describen el IVA de la operación no requerido para el tipo de impuesto al consumo afectado seleccionado",
+      "page": 178,
+      "source": 1
+    },
+    {
+      "code": "1903",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E732 dDesAfecIVA",
+      "description": "Descripción de la forma de afectación tributaria del IVA no corresponde al código",
+      "page": 178,
+      "source": 1
+    },
+    {
+      "code": "1904",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E733 dPropIVA",
+      "description": "Proporción gravada del IVA incorrecta para forma de afectación Gravado IVA",
+      "page": 178,
+      "source": 1
+    },
+    {
+      "code": "1905",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E733a dPropIVA",
+      "description": "Proporción gravada del IVA incorrecta para forma de afectación Exonerado o Exento",
+      "page": 178,
+      "source": 1
+    },
+    {
+      "code": "1906",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E733b dPropIVA",
+      "description": "Proporción gravada del IVA incorrecta para forma de afectación Gravado Parcial",
+      "page": 178,
+      "source": 1
+    },
+    {
+      "code": "1907",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E734 dTasaIVA",
+      "description": "Tasa del IVA es incorrecta para forma de afectación Exonerado o Exento",
+      "page": 178,
+      "source": 1
+    },
+    {
+      "code": "1908",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E734a dTasaIVA",
+      "description": "Tasa del IVA es incorrecta para la forma de afectación Gravado IVA o Gravado parcial",
+      "page": 178,
+      "source": 1
+    },
+    {
+      "code": "1909",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E735 dBasGravIVA",
+      "description": "Error en el cálculo de la base gravada del IVA por ítem para forma de afectación Exonerado o Exento",
+      "page": 178,
+      "source": 1
+    },
+    {
+      "code": "1910",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E735a dBasGravIVA",
+      "description": "Error en el cálculo de la base gravada del IVA por ítem para tasa del 5%",
+      "page": 179,
+      "source": 1
+    },
+    {
+      "code": "1910",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E735a dBasGravIVA",
+      "description": "Error en el cálculo de la base gravada del IVA por ítem para tasa del 5%",
+      "page": 2,
+      "source": 21
+    },
+    {
+      "code": "1911",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E735b dBasGravIVA",
+      "description": "Error en el cálculo de la base gravada del IVA por ítem para tasa del 10%",
+      "page": 179,
+      "source": 1
+    },
+    {
+      "code": "1911",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E735b dBasGravIVA",
+      "description": "Error en el cálculo de la base gravada del IVA por ítem para tasa del 10%",
+      "page": 2,
+      "source": 21
+    },
+    {
+      "code": "1912",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E736 dLiqIVAItem",
+      "description": "Error en el cálculo de la liquidación del IVA por ítem para forma de afectación Exonerado o Exento",
+      "page": 179,
+      "source": 1
+    },
+    {
+      "code": "1913",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E736a dLiqIVAItem",
+      "description": "Error en el cálculo de la liquidación del IVA por ítem para forma de afectación Gravado IVA o Gravado Parcial",
+      "page": 179,
+      "source": 1
+    },
+    {
+      "code": "1921",
+      "scope": "DE",
+      "level": "Error",
+      "category": "IVA",
+      "fields": "E737 dBasExe",
+      "description": "Error en el cálculo de la base exenta por ítem",
+      "page": 2,
+      "source": 21
+    },
+    {
+      "code": "2050",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E822 dFecIniC",
+      "description": "Fecha de inicio de ciclo es obligatorio",
+      "page": 179,
+      "source": 1
+    },
+    {
+      "code": "2051",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E822a dFecIniC",
+      "description": "Fecha de inicio de ciclo no requerida",
+      "page": 179,
+      "source": 1
+    },
+    {
+      "code": "2052",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E823 dFecFinC",
+      "description": "Fecha de fin de ciclo es obligatoria",
+      "page": 179,
+      "source": 1
+    },
+    {
+      "code": "2053",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E823a dFecFinC",
+      "description": "Fecha de fin de ciclo no requerida",
+      "page": 179,
+      "source": 1
+    },
+    {
+      "code": "2054",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E823b dFecFinC",
+      "description": "Fecha de fin de ciclo inválida",
+      "page": 179,
+      "source": 1
+    },
+    {
+      "code": "2055",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E824 dVencPag",
+      "description": "Fecha de vencimiento del pago es retrasada",
+      "page": 179,
+      "source": 1
+    },
+    {
+      "code": "2100",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E900 gTransp",
+      "description": "Grupo de los campos que describen el transporte de las mercaderías es obligatorio",
+      "page": 180,
+      "source": 1
+    },
+    {
+      "code": "2101",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E900a gTransp",
+      "description": "Grupo de los campos que describen el transporte de las mercaderías no es permitido para el tipo de DE seleccionado",
+      "page": 180,
+      "source": 1
+    },
+    {
+      "code": "2102",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E901 iTipTrans",
+      "description": "Tipo de transporte no informado",
+      "page": 180,
+      "source": 1
+    },
+    {
+      "code": "2103",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E902 dDesTipTrans",
+      "description": "Descripción del tipo de transporte no corresponde al código",
+      "page": 180,
+      "source": 1
+    },
+    {
+      "code": "2104",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E904 dDesModTrans",
+      "description": "Descripción de la modalidad de transporte no corresponde al código",
+      "page": 180,
+      "source": 1
+    },
+    {
+      "code": "2107",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E909 dIniTras",
+      "description": "Fecha estimada de inicio de traslado no informada",
+      "page": 180,
+      "source": 1
+    },
+    {
+      "code": "2108",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E909a dIniTras",
+      "description": "Fecha estimada de inicio de traslado es antigua",
+      "page": 180,
+      "source": 1
+    },
+    {
+      "code": "2109",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E910 dFinTras",
+      "description": "Fecha estimada de fin de traslado no informada",
+      "page": 180,
+      "source": 1
+    },
+    {
+      "code": "2110",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E910a dFinTras",
+      "description": "Fecha estimada de fin de traslado es inválida",
+      "page": 180,
+      "source": 1
+    },
+    {
+      "code": "2112",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E912 dDesPaisDest",
+      "description": "Descripción del país de destino no informada",
+      "page": 180,
+      "source": 1
+    },
+    {
+      "code": "2113",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E912a dDesPaisDest",
+      "description": "Descripción del país de destino no corresponde al código",
+      "page": 180,
+      "source": 1
+    },
+    {
+      "code": "2150",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E920 gCamSal",
+      "description": "Grupo de los campos que identifican el local de salida de las mercaderías es obligatorio",
+      "page": 181,
+      "source": 1
+    },
+    {
+      "code": "2151",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E920a gCamSal",
+      "description": "Grupo de los campos que identifican el local de salida de las mercaderías no es permitido para el tipo de documento electrónico seleccionado",
+      "page": 181,
+      "source": 1
+    },
+    {
+      "code": "2152",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E926 dDesDepSal",
+      "description": "Descripción del departamento del local de salida no corresponde al código",
+      "page": 181,
+      "source": 1
+    },
+    {
+      "code": "2153",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E925 cDepSal",
+      "description": "El Departamento, el Distrito y Ciudad del local de Salida no están relacionados",
+      "page": 181,
+      "source": 1
+    },
+    {
+      "code": "2154",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E928 dDesDisSal",
+      "description": "Descripción del código de distrito del local de salida no informada",
+      "page": 181,
+      "source": 1
+    },
+    {
+      "code": "2155",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E928a dDesDisSal",
+      "description": "Descripción del distrito del local de salida no corresponde al código",
+      "page": 181,
+      "source": 1
+    },
+    {
+      "code": "2156",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E929 cCiuSal",
+      "description": "La ciudad del local de salida no corresponde al departamento seleccionado",
+      "page": 181,
+      "source": 1
+    },
+    {
+      "code": "2157",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E929a cCiuSal",
+      "description": "La ciudad del local de salida no corresponde al distrito seleccionado",
+      "page": 181,
+      "source": 1
+    },
+    {
+      "code": "2158",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E930 dDesCiuSal",
+      "description": "Descripción de la ciudad del local de salida no corresponde al código",
+      "page": 181,
+      "source": 1
+    },
+    {
+      "code": "2200",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E940 gCamEnt",
+      "description": "Grupo de los campos que identifican el local de entrega de las mercaderías es obligatorio",
+      "page": 182,
+      "source": 1
+    },
+    {
+      "code": "2201",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E940a gCamEnt",
+      "description": "Grupo de los campos que identifican el local de entrega de las mercaderías no es permitido para el tipo de documento electrónico seleccionado",
+      "page": 182,
+      "source": 1
+    },
+    {
+      "code": "2202",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E946 dDesDepEnt",
+      "description": "Descripción del departamento del local de entrega no corresponde al código",
+      "page": 182,
+      "source": 1
+    },
+    {
+      "code": "2203",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E945 cDepEnt",
+      "description": "El Departamento, el Distrito y la Ciudad del local de entrega no están relacionados",
+      "page": 182,
+      "source": 1
+    },
+    {
+      "code": "2204",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E948 dDesDisEnt",
+      "description": "Descripción del código del distrito del local de la entrega no informada",
+      "page": 182,
+      "source": 1
+    },
+    {
+      "code": "2205",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E948a dDesDisEnt",
+      "description": "Descripción del distrito del local de entrega no corresponde al código",
+      "page": 182,
+      "source": 1
+    },
+    {
+      "code": "2206",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E949 cCiuEnt",
+      "description": "La ciudad del local de entrega no corresponde al departamento seleccionado",
+      "page": 182,
+      "source": 1
+    },
+    {
+      "code": "2207",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E949a cCiuEnt",
+      "description": "La ciudad del local de entrega no corresponde al distrito seleccionado",
+      "page": 182,
+      "source": 1
+    },
+    {
+      "code": "2208",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E950 dDesCiuEnt",
+      "description": "Descripción de la ciudad del local de entrega no corresponde al código",
+      "page": 182,
+      "source": 1
+    },
+    {
+      "code": "2250",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E960 gVehTras",
+      "description": "Grupo de los campos que identifican el vehículo de traslado de las mercaderías es obligatorio",
+      "page": 182,
+      "source": 1
+    },
+    {
+      "code": "2251",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E960a gVehTras",
+      "description": "Grupo de los campos que identifican el vehículo de traslado de las mercaderías no es permitido para el tipo de documento electrónico seleccionado",
+      "page": 183,
+      "source": 1
+    },
+    {
+      "code": "2252",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E966 dNroVuelo",
+      "description": "Número de vuelo no informado",
+      "page": 183,
+      "source": 1
+    },
+    {
+      "code": "2253",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E966a dNroVuelo",
+      "description": "Número de vuelo no requerido",
+      "page": 183,
+      "source": 1
+    },
+    {
+      "code": "2254",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E965 dNroMatVeh",
+      "description": "Número de matrícula del vehículo no informado",
+      "page": 183,
+      "source": 1
+    },
+    {
+      "code": "2255",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E963 dNroIDVeh",
+      "description": "Tipo de identificación del vehículo no informado",
+      "page": 183,
+      "source": 1
+    },
+    {
+      "code": "2300",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E980 gCamTrans",
+      "description": "Grupo de los campos que identifican al transportista (persona física o jurídica) es obligatorio",
+      "page": 183,
+      "source": 1
+    },
+    {
+      "code": "2301",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E980a gCamTrans",
+      "description": "Grupo de los campos que identifican al transportista (persona física o jurídica) no es permitido para el tipo de documento electrónico seleccionado",
+      "page": 183,
+      "source": 1
+    },
+    {
+      "code": "2302",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E983 dRucTrans",
+      "description": "RUC del transportista no informado",
+      "page": 183,
+      "source": 1
+    },
+    {
+      "code": "2303",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E983a dRucTrans",
+      "description": "RUC del transportista inexistente",
+      "page": 183,
+      "source": 1
+    },
+    {
+      "code": "2304",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E983b dRucTrans",
+      "description": "El RUC del transportista se encuentra inactivo",
+      "page": 183,
+      "source": 1
+    },
+    {
+      "code": "2305",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E983c dRucTrans",
+      "description": "RUC del transportista no requerido",
+      "page": 183,
+      "source": 1
+    },
+    {
+      "code": "2306",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E984 dDVTrans",
+      "description": "Dígito Verificador del RUC del transportista incorrecto",
+      "page": 183,
+      "source": 1
+    },
+    {
+      "code": "2307",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E985 iTipIDTrans",
+      "description": "Tipo de documento de identidad del transportista no informado",
+      "page": 184,
+      "source": 1
+    },
+    {
+      "code": "2308",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E985a iTipIDTrans",
+      "description": "Tipo de documento de identidad del transportista no requerido",
+      "page": 184,
+      "source": 1
+    },
+    {
+      "code": "2309",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E986 dDTipIDTrans",
+      "description": "Descripción del tipo de documento de identidad del transportista no informada",
+      "page": 184,
+      "source": 1
+    },
+    {
+      "code": "2310",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E986a dDTipIDTrans",
+      "description": "Descripción del tipo de documento de identidad del transportista no corresponde al código",
+      "page": 184,
+      "source": 1
+    },
+    {
+      "code": "2311",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E987 dNumIDTrans",
+      "description": "Número de documento de identidad del transportista no informado",
+      "page": 184,
+      "source": 1
+    },
+    {
+      "code": "2312",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E989 dDesNacTrans",
+      "description": "Descripción de la nacionalidad del transportista no informada",
+      "page": 184,
+      "source": 1
+    },
+    {
+      "code": "2313",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Transporte y datos complementarios",
+      "fields": "E989a dDesNacTrans",
+      "description": "Descripción de la nacionalidad del transportista no corresponde al código",
+      "page": 184,
+      "source": 1
+    },
+    {
+      "code": "2350",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F001 gTotSub",
+      "description": "Grupo de los campos que describen los subtotales y totales de la transacción documentada es obligatorio para el tipo de documento electrónico seleccionado",
+      "page": 184,
+      "source": 1
+    },
+    {
+      "code": "2351",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F001a gTotSub",
+      "description": "Grupo de los campos que describen los subtotales y totales de la transacción documentada no es permitido para el tipo de documento electrónico seleccionado",
+      "page": 184,
+      "source": 1
+    },
+    {
+      "code": "2352",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F002 dSubExe",
+      "description": "Subtotal de operaciones exentas de IVA no informado",
+      "page": 184,
+      "source": 1
+    },
+    {
+      "code": "2353",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F002a dSubExe",
+      "description": "Cálculo del subtotal de la operación exenta incorrecto",
+      "page": 184,
+      "source": 1
+    },
+    {
+      "code": "2354",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F003 dSubExo",
+      "description": "Subtotal de operaciones exoneradas de IVA no informado",
+      "page": 185,
+      "source": 1
+    },
+    {
+      "code": "2355",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F003a dSubExo",
+      "description": "Cálculo del subtotal de la operación exonerada incorrecto",
+      "page": 185,
+      "source": 1
+    },
+    {
+      "code": "2356",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F004 dSub5",
+      "description": "Subtotal de operaciones gravadas al 5% de IVA no informado",
+      "page": 185,
+      "source": 1
+    },
+    {
+      "code": "2357",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F004a dSub5",
+      "description": "Cálculo del subtotal de la operación gravada al 5% incorrecto",
+      "page": 185,
+      "source": 1
+    },
+    {
+      "code": "2358",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F005 dSub10",
+      "description": "Subtotal de operaciones gravadas al 10% de IVA no informado",
+      "page": 185,
+      "source": 1
+    },
+    {
+      "code": "2359",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F005a dSub10",
+      "description": "Cálculo del subtotal de la operación gravada al 10% incorrecto",
+      "page": 185,
+      "source": 1
+    },
+    {
+      "code": "2362",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F008 dTotOpe",
+      "description": "Cálculo del total de la operación incorrecto",
+      "page": 185,
+      "source": 1
+    },
+    {
+      "code": "2363",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F009 dTotDesc dDescItem dCantProSer",
+      "description": "Cálculo del total descuento por ítem incorrecto.",
+      "page": 185,
+      "source": 1
+    },
+    {
+      "code": "2364",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F011 dDescTotal",
+      "description": "Cálculo del descuento sobre el total de la operación incorrecto",
+      "page": 185,
+      "source": 1
+    },
+    {
+      "code": "2364",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F011 dDescTotal",
+      "description": "Cálculo del descuento sobre el total de la operación incorrecto",
+      "page": 2,
+      "source": 33
+    },
+    {
+      "code": "2365",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F014 dTotGralOpe",
+      "description": "Cálculo del total general de la operación incorrecto.",
+      "page": 185,
+      "source": 1
+    },
+    {
+      "code": "2365",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F014 dTotGralOpe",
+      "description": "Cálculo del total general de la operación incorrecto",
+      "page": 2,
+      "source": 33
+    },
+    {
+      "code": "2366",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F015 dIVA5",
+      "description": "Si se informan operaciones gravadas al 5%, es obligatorio reportar la liquidación del IVA de dichas operaciones",
+      "page": 186,
+      "source": 1
+    },
+    {
+      "code": "2367",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F015a dIVA5",
+      "description": "Cálculo de la liquidación del IVA a la tasa del 5% incorrecto",
+      "page": 186,
+      "source": 1
+    },
+    {
+      "code": "2368",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F016 dIVA10",
+      "description": "Si se informan operaciones gravadas al 10%, es obligatorio reportar la liquidación del IVA de dichas operaciones",
+      "page": 186,
+      "source": 1
+    },
+    {
+      "code": "2369",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F016a dIVA10",
+      "description": "Cálculo de la liquidación del IVA a la tasa del 10% incorrecto",
+      "page": 186,
+      "source": 1
+    },
+    {
+      "code": "2370",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F017 dTotIVA",
+      "description": "Es obligatorio informar la liquidación total del IVA",
+      "page": 186,
+      "source": 1
+    },
+    {
+      "code": "2371",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F017a dTotIVA",
+      "description": "Cálculo de la liquidación total del IVA incorrecto",
+      "page": 186,
+      "source": 1
+    },
+    {
+      "code": "2372",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F018 dBaseGrav5",
+      "description": "Si se informan operaciones gravadas al 5%, es obligatorio reportar el total de la base gravada de dichas operaciones",
+      "page": 186,
+      "source": 1
+    },
+    {
+      "code": "2373",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F018a dBaseGrav5",
+      "description": "Cálculo total base gravada al 5% incorrecto",
+      "page": 186,
+      "source": 1
+    },
+    {
+      "code": "2374",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F019 dBaseGrav10",
+      "description": "Si se informan operaciones gravadas al 10%, es obligatorio reportar el total de la base gravada de dichas operaciones",
+      "page": 186,
+      "source": 1
+    },
+    {
+      "code": "2375",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F019a dBaseGrav10",
+      "description": "Cálculo total base gravada al 10% incorrecto",
+      "page": 186,
+      "source": 1
+    },
+    {
+      "code": "2376",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F020 dTBasGraIVA",
+      "description": "Es obligatorio informar el total de la base gravada de IVA",
+      "page": 186,
+      "source": 1
+    },
+    {
+      "code": "2377",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F020a dTBasGraIVA",
+      "description": "Cálculo del total de la base gravada del IVA incorrecto",
+      "page": 186,
+      "source": 1
+    },
+    {
+      "code": "2382",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F023 dTotalGs",
+      "description": "Si se informan operaciones con moneda extranjera, es obligatorio reportar el total general de la operación en guaraníes",
+      "page": 186,
+      "source": 1
+    },
+    {
+      "code": "2383",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F033 dTotDescGlotem dDescGloItem dCantProSer",
+      "description": "Cálculo del total descuento global por ítem incorrecto",
+      "page": 3,
+      "source": 33
+    },
+    {
+      "code": "2384",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F034 dTotAntItem dAntPreUniIt dCantProSer",
+      "description": "Cálculo del total anticipo por ítem incorrecto",
+      "page": 3,
+      "source": 33
+    },
+    {
+      "code": "2385",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F023a dTotalGs",
+      "description": "Cálculo del total general de la operación en guaraníes incorrecto para la condición del tipo de cambio global",
+      "page": 187,
+      "source": 1
+    },
+    {
+      "code": "2386",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F023b dTotalGs",
+      "description": "Cálculo del total general de la operación en guaraníes incorrecto para la condición del tipo de cambio por ítem",
+      "page": 187,
+      "source": 1
+    },
+    {
+      "code": "2387",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F035 dTotAnt dAntGloPreUniIt dCantProSer",
+      "description": "Cálculo del total anticipo global por ítem incorrecto",
+      "page": 3,
+      "source": 33
+    },
+    {
+      "code": "2388",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "F012 dAnticipo",
+      "description": "Cálculo del total anticipos de la operación incorrecto",
+      "page": 3,
+      "source": 33
+    },
+    {
+      "code": "2390",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Importes e impuestos",
+      "fields": "G050 gCamCarg",
+      "description": "Grupo generales de la carga no es permitido para el tipo de documento electrónico seleccionado",
+      "page": 187,
+      "source": 1
+    },
+    {
+      "code": "2400",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H001 gCamDEAsoc",
+      "description": "Documento asociado es obligatorio para el tipo de documento electrónico seleccionado",
+      "page": 187,
+      "source": 1
+    },
+    {
+      "code": "2400",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H001 gCamDEAsoc",
+      "description": "Documento asociado es obligatorio para el tipo de documento electrónico seleccionado",
+      "page": 3,
+      "source": 11
+    },
+    {
+      "code": "2401",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H003 dDesTipDocAso",
+      "description": "Descripción del tipo de documento asociado no corresponde al código",
+      "page": 189,
+      "source": 1
+    },
+    {
+      "code": "2402",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H004 dCdCDERef",
+      "description": "Número de CDC del DTE referenciado no informado",
+      "page": 189,
+      "source": 1
+    },
+    {
+      "code": "2403",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H004a dCdCDERef",
+      "description": "Número de CDC del DTE referenciado inexistente",
+      "page": 189,
+      "source": 1
+    },
+    {
+      "code": "2404",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H004b dCdCDERef",
+      "description": "El CDC informado corresponde a un DTE cancelado",
+      "page": 189,
+      "source": 1
+    },
+    {
+      "code": "2405",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H005 dNTimDI",
+      "description": "Número de timbrado del documento impreso de referencia no informado",
+      "page": 190,
+      "source": 1
+    },
+    {
+      "code": "2406",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H006 dEstDocAso",
+      "description": "Código de establecimiento del documento impreso de referencia no informado",
+      "page": 190,
+      "source": 1
+    },
+    {
+      "code": "2407",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H007 dPExpDocAso",
+      "description": "Código de punto de expedición del documento impreso de referencia no informado",
+      "page": 190,
+      "source": 1
+    },
+    {
+      "code": "2408",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H008 dNumDocAso",
+      "description": "Número del documento impreso no informado",
+      "page": 190,
+      "source": 1
+    },
+    {
+      "code": "2409",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H009 iTipoDocAso",
+      "description": "Tipo de documento impreso no informado",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2410",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H010 dDTipoDocAso",
+      "description": "Descripción del tipo de documento impreso no corresponde al código",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2411",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H011 dFecEmiDI",
+      "description": "Fecha de emisión del documento impreso de referencia no informada",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2412",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H012 dNumComRet",
+      "description": "Número de comprobante de retención no informado",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2413",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H013 dNumResCF",
+      "description": "Número de resolución de crédito fiscal no informado",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2414",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H001a gCamDEAsoc",
+      "description": "No informar el grupo de documento asociado",
+      "page": 188,
+      "source": 1
+    },
+    {
+      "code": "2415",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H001b gCamDEAsoc",
+      "description": "Cantidad incorrecta de documento(s) asociado(s)",
+      "page": 188,
+      "source": 1
+    },
+    {
+      "code": "2416",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H002 iTipDocAso",
+      "description": "Tipo de documento asociado obligatorio para el tipo de documento electrónico",
+      "page": 189,
+      "source": 1
+    },
+    {
+      "code": "2416",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H002 dCdCDERef",
+      "description": "CDC no informado",
+      "page": 189,
+      "source": 1
+    },
+    {
+      "code": "2417",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H004d dCdCDERef",
+      "description": "Sumatoria de los documentos asociados supera el monto total del documento electrónico referenciado",
+      "page": 189,
+      "source": 1
+    },
+    {
+      "code": "2418",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H004c dCdCDERef",
+      "description": "Número de CDC no requerido para el tipo de documento asociado",
+      "page": 189,
+      "source": 1
+    },
+    {
+      "code": "2419",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H002c dCdCDERef",
+      "description": "CDC no requerido para el tipo de documento asociado",
+      "page": 189,
+      "source": 1
+    },
+    {
+      "code": "2419",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H005a dNTimDI",
+      "description": "Número de timbrado no requerido para el tipo de documento asociado",
+      "page": 190,
+      "source": 1
+    },
+    {
+      "code": "2420",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H006a dEstDocAso",
+      "description": "Código de establecimiento no requerido para el tipo de documento asociado",
+      "page": 190,
+      "source": 1
+    },
+    {
+      "code": "2421",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H007a dPExpDocAso",
+      "description": "Código de punto de expedición no requerido para el tipo de documento asociado",
+      "page": 190,
+      "source": 1
+    },
+    {
+      "code": "2422",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H008a dNumDocAso",
+      "description": "Número del documento no requerido para el tipo de documento asociado",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2423",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H009a iTipoDocAso",
+      "description": "Tipo de documento impreso no requerido para el tipo de documento asociado",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2424",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H010a dDTipoDocAso",
+      "description": "Descripción del tipo de documento impreso no informada",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2425",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H011a dFecEmiDI",
+      "description": "Fecha de emisión del documento impreso de referencia no requerida para el tipo de documento asociado",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2426",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H014 iTipCons",
+      "description": "Tipo de constancia no informado",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2427",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H014a iTipCons",
+      "description": "Tipo de constancia no requerido para el tipo de documento asociado",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2429",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H015a dDesTipCons",
+      "description": "Descripción del tipo de constancia no corresponde al código",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2430",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H016 dNumCons",
+      "description": "Número de constancia no informado",
+      "page": 192,
+      "source": 1
+    },
+    {
+      "code": "2431",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H016a dNumCons",
+      "description": "Número de constancia no requerido para el tipo de documento asociado",
+      "page": 192,
+      "source": 1
+    },
+    {
+      "code": "2432",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H017 dNumControl",
+      "description": "Número de control de la constancia no informado",
+      "page": 192,
+      "source": 1
+    },
+    {
+      "code": "2433",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H017a dNumControl",
+      "description": "Número de control de la constancia no requerido para el tipo de documento asociado",
+      "page": 192,
+      "source": 1
+    },
+    {
+      "code": "2434",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H002a iTipDocAso",
+      "description": "Tipo de documento asociado no requerido para el tipo de documento electrónico",
+      "page": 189,
+      "source": 1
+    },
+    {
+      "code": "2435",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H010b dDTipoDocAso",
+      "description": "Descripción del tipo de documento impreso no requerida",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2436",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H012a dNumComRet",
+      "description": "Forma de pago incorrecto para el Número de comprobante de retención",
+      "page": 191,
+      "source": 1
+    },
+    {
+      "code": "2437",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H004e dCdCDERef",
+      "description": "Tipo de transacción de la FE asociada, es incorrecto",
+      "page": 189,
+      "source": 1
+    },
+    {
+      "code": "2438",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H004f dCdCDERef cMoneOpe",
+      "description": "Moneda de la operación informada no coincidente con la moneda del para el documento asociado.",
+      "page": 190,
+      "source": 1
+    },
+    {
+      "code": "2439",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H004g dCdCDERef dRucEm dRucFus",
+      "description": "El CDC asociado no corresponde al emisor del documento electrónico.",
+      "page": 4,
+      "source": 24
+    },
+    {
+      "code": "2439",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H004g dCdCDERef dRucEm dRucFus",
+      "description": "El CDC asociado no corresponde al emisor del documento electrónico.",
+      "page": 3,
+      "source": 11
+    },
+    {
+      "code": "2440",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H005b dNTimDI",
+      "description": "Número de timbrado no corresponde al tipo de documento asociado",
+      "page": 190,
+      "source": 1
+    },
+    {
+      "code": "2440",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H005b dNTimDI",
+      "description": "El número de timbrado informado corresponde a un timbrado electrónico existente en la base de datos del SIFEN",
+      "page": 4,
+      "source": 24
+    },
+    {
+      "code": "2441",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H004h dCdCDERef dRucRec dDVRec iTipIDRec dNumIDRec",
+      "description": "El CDC asociado no corresponde al receptor del documento electrónico.",
+      "page": 4,
+      "source": 24
+    },
+    {
+      "code": "2442",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H004i dCdCDERef dNumIDRec",
+      "description": "El receptor informado en el CDC asociado no corresponde al informado en el evento de Nominación de Factura Electrónica",
+      "page": 1,
+      "source": 19
+    },
+    {
+      "code": "2443",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H018 dRucFus",
+      "description": "El RUC Fusionado no corresponde al emisor del CDC asociado.",
+      "page": 3,
+      "source": 11
+    },
+    {
+      "code": "2444",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Documentos asociados",
+      "fields": "H018a dRucFus",
+      "description": "El RUC Fusionado no requerido.",
+      "page": 3,
+      "source": 11
+    },
+    {
+      "code": "2450",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "I002 Signature",
+      "description": "Certificado digital no vigente al momento de firma del DE",
+      "page": 192,
+      "source": 1
+    },
+    {
+      "code": "2450",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Firma digital",
+      "fields": "I002 Signature",
+      "description": "Certificado digital no vigente al momento de firma del DE [Detalle del error]",
+      "page": 4,
+      "source": 18
+    },
+    {
+      "code": "2500",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Código QR",
+      "fields": "J002 dCarQR",
+      "description": "Cadena de caracteres correspondiente al código QR no es coincidente con el archivo XML",
+      "page": 192,
+      "source": 1
+    },
+    {
+      "code": "2501",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Código QR",
+      "fields": "J002a dCarQR",
+      "description": "El hash del código QR incluido el de la cadena de caracteres es inválido",
+      "page": 192,
+      "source": 1
+    },
+    {
+      "code": "2502",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Código QR",
+      "fields": "J002b dCarQR",
+      "description": "URL de consulta de código QR es inválida",
+      "page": 193,
+      "source": 1
+    },
+    {
+      "code": "2503",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Código QR",
+      "fields": "J003 dInfAdic",
+      "description": "Información adicional de interés para el emisor fue incluida en el DE",
+      "page": 193,
+      "source": 1
+    },
+    {
+      "code": "2550",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Autofactura",
+      "fields": "E300 gCamAE",
+      "description": "Para el tipo de documento electrónico seleccionado, es obligatorio informar el grupo de campos que componen la AFE",
+      "page": 169,
+      "source": 1
+    },
+    {
+      "code": "2551",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Autofactura",
+      "fields": "E300a gCamAE",
+      "description": "Para el tipo de documento electrónico seleccionado, no se debe informar el grupo de campos que componen la AFE",
+      "page": 170,
+      "source": 1
+    },
+    {
+      "code": "2552",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Autofactura",
+      "fields": "E311 dDesDepVen",
+      "description": "Descripción del departamento del vendedor no corresponde al código",
+      "page": 170,
+      "source": 1
+    },
+    {
+      "code": "2553",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Autofactura",
+      "fields": "E310 cDepVen",
+      "description": "El Departamento, el Distrito y la Ciudad del vendedor no están relacionados",
+      "page": 170,
+      "source": 1
+    },
+    {
+      "code": "2555",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Autofactura",
+      "fields": "E315 dDesCiuVen",
+      "description": "Descripción de la ciudad del vendedor no corresponde al código",
+      "page": 170,
+      "source": 1
+    },
+    {
+      "code": "2556",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Autofactura",
+      "fields": "E318 dDesDepProv",
+      "description": "Descripción del departamento no corresponde al código donde se realiza la transacción",
+      "page": 170,
+      "source": 1
+    },
+    {
+      "code": "2557",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Autofactura",
+      "fields": "E317 cDepProv",
+      "description": "El Departamento, el Distrito y la Ciudad donde se realiza la transacción no están relacionados",
+      "page": 170,
+      "source": 1
+    },
+    {
+      "code": "2558",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Autofactura",
+      "fields": "E320 dDesDisProv",
+      "description": "Descripción del distrito donde se realiza la transacción no corresponde al código",
+      "page": 170,
+      "source": 1
+    },
+    {
+      "code": "2559",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Autofactura",
+      "fields": "E322 dDesCiuProv",
+      "description": "Descripción de la ciudad no corresponde al código donde se realiza la transacción",
+      "page": 170,
+      "source": 1
+    },
+    {
+      "code": "2561",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Autofactura",
+      "fields": "E313b dDesDisVen",
+      "description": "Descripción del código del distrito del vendedor no corresponde al código",
+      "page": 170,
+      "source": 1
+    },
+    {
+      "code": "2562",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Autofactura",
+      "fields": "E304",
+      "description": "El vendedor no debe ser contribuyente",
+      "page": 170,
+      "source": 1
+    },
+    {
+      "code": "2600",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Remisión",
+      "fields": "E500 gCamNRE",
+      "description": "Para el tipo de documento electrónico seleccionado, es obligatorio informar el grupo de campos que componen la NRE",
+      "page": 171,
+      "source": 1
+    },
+    {
+      "code": "2601",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Remisión",
+      "fields": "E500a gCamNRE",
+      "description": "Para el tipo de documento electrónico seleccionado, no se debe informar el grupo de campos que componen la NRE",
+      "page": 171,
+      "source": 1
+    },
+    {
+      "code": "2602",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Remisión",
+      "fields": "E502 dDesMotEmiNR",
+      "description": "Descripción del motivo de emisión no corresponde al código",
+      "page": 171,
+      "source": 1
+    },
+    {
+      "code": "2603",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Remisión",
+      "fields": "E504 dDesRespEmiNR",
+      "description": "Descripción del responsable de la emisión de la NRE, no corresponde al código",
+      "page": 171,
+      "source": 1
+    },
+    {
+      "code": "2604",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Remisión",
+      "fields": "E506 dFecEm",
+      "description": "Fecha futura de emisión de la factura excede el límite permitido",
+      "page": 171,
+      "source": 1
+    },
+    {
+      "code": "2605",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Remisión",
+      "fields": "E506a dFecEm",
+      "description": "Fecha futura de emisión de la factura no informada para el tipo de documento electrónico",
+      "page": 172,
+      "source": 1
+    },
+    {
+      "code": "2606",
+      "scope": "DE",
+      "level": "Error",
+      "category": "Remisión",
+      "fields": "E501 iMotEmiNR",
+      "description": "RUC del receptor no coincidente con el RUC del emisor",
+      "page": 171,
+      "source": 1
+    },
+    {
+      "code": "4000",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDE005 dVerFor",
+      "description": "La versión no corresponde",
+      "page": 135,
+      "source": 1
+    },
+    {
+      "code": "4001",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEC002",
+      "description": "CDC inválido",
+      "page": 135,
+      "source": 1
+    },
+    {
+      "code": "4002",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEC002a",
+      "description": "CDC no existente en el SIFEN",
+      "page": 135,
+      "source": 1
+    },
+    {
+      "code": "4003",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEC002b",
+      "description": "CDC ya se encuentra con el mismo evento solicitado",
+      "page": 135,
+      "source": 1
+    },
+    {
+      "code": "4004",
+      "scope": "siRecepEvento · Histórico, excluido por NT 25",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEC002c",
+      "description": "CDC ya se ha confirmado por el receptor",
+      "page": 135,
+      "source": 1
+    },
+    {
+      "code": "4004",
+      "scope": "siRecepEvento · Histórico, excluido por NT 25",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEC002c",
+      "description": "CDC ya se ha confirmado por el receptor",
+      "page": 1,
+      "source": 9
+    },
+    {
+      "code": "4006",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDE008",
+      "description": "Firmador no autorizado para realizar evento",
+      "page": 135,
+      "source": 1
+    },
+    {
+      "code": "4007",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDE008a",
+      "description": "Firma Digital inválida por certificado digital revocado",
+      "page": 135,
+      "source": 1
+    },
+    {
+      "code": "4008",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDE004 dFecFirma",
+      "description": "Fecha de firma digital del evento inválida",
+      "page": 135,
+      "source": 1
+    },
+    {
+      "code": "4009",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDE004a dFecFirma",
+      "description": "Plazo de solicitud de cancelación de una FE extemporáneo",
+      "page": 135,
+      "source": 1
+    },
+    {
+      "code": "4010",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDE004b dFecFirma",
+      "description": "Plazo de solicitud de cancelación distinto a una FE es extemporáneo",
+      "page": 135,
+      "source": 1
+    },
+    {
+      "code": "4051",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEI002 dNumTim",
+      "description": "Número de timbrado inválido para el ambiente de pruebas.",
+      "page": 136,
+      "source": 1
+    },
+    {
+      "code": "4052",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEI002a dNumTim",
+      "description": "Número de timbrado no corresponde al contribuyente",
+      "page": 136,
+      "source": 1
+    },
+    {
+      "code": "4053",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEI002b dNumTim",
+      "description": "Número de timbrado no corresponde al medio de generación",
+      "page": 136,
+      "source": 1
+    },
+    {
+      "code": "4054",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEI003 dEst",
+      "description": "Código de establecimiento inválido para el timbrado informado",
+      "page": 136,
+      "source": 1
+    },
+    {
+      "code": "4055",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEI004 dPunExp",
+      "description": "El código del punto de expedición es inválido para el timbrado informado",
+      "page": 136,
+      "source": 1
+    },
+    {
+      "code": "4060",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEI007 iTiDE",
+      "description": "Tipo de Documento no corresponde al Número de Timbrado",
+      "page": 136,
+      "source": 1
+    },
+    {
+      "code": "4065",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEI005 dNumIn",
+      "description": "Existe DTE en el rango informado",
+      "page": 136,
+      "source": 1
+    },
+    {
+      "code": "4066",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEI005a dNumIn",
+      "description": "Existe número inutilizado en el rango solicitado",
+      "page": 136,
+      "source": 1
+    },
+    {
+      "code": "4067",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEI006 dNumFin",
+      "description": "Cantidad de números en el rango es inválida",
+      "page": 136,
+      "source": 1
+    },
+    {
+      "code": "4068",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEI006a dNumFin",
+      "description": "Número final de rango es inválido",
+      "page": 136,
+      "source": 1
+    },
+    {
+      "code": "4069",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDE008",
+      "description": "Firmador no autorizado para realizar evento",
+      "page": 136,
+      "source": 1
+    },
+    {
+      "code": "4070",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDE008a",
+      "description": "Firma Digital inválida por certificado digital revocado",
+      "page": 136,
+      "source": 1
+    },
+    {
+      "code": "4071",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDE004 dFecFirma",
+      "description": "Fecha de firma digital del evento inválida",
+      "page": 136,
+      "source": 1
+    },
+    {
+      "code": "4101",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN002b",
+      "description": "CDC del DTE ya cuenta con un evento de esta naturaleza",
+      "page": 137,
+      "source": 1
+    },
+    {
+      "code": "4101",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN002b",
+      "description": "CDC del DTE ya cuenta con un evento previo de esta naturaleza",
+      "page": 1,
+      "source": 15
+    },
+    {
+      "code": "4102",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN002c",
+      "description": "CDC del DTE inválido",
+      "page": 137,
+      "source": 1
+    },
+    {
+      "code": "4103",
+      "scope": "siRecepEvento",
+      "level": "Observación",
+      "category": "Eventos",
+      "fields": "GEN003 dFecEmi",
+      "description": "Fecha de emisión del DE/DTE ha superado el plazo para registro del evento",
+      "page": 137,
+      "source": 1
+    },
+    {
+      "code": "4103",
+      "scope": "siRecepEvento",
+      "level": "Observación",
+      "category": "Eventos",
+      "fields": "GEN003 dFecEmi",
+      "description": "Fecha de emisión del DE/DTE ha superado el plazo para registro del evento",
+      "page": 1,
+      "source": 15
+    },
+    {
+      "code": "4104",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN004 dFecRecep",
+      "description": "Fecha de Recepción debe ser mayor o igual a la fecha de emisión del DE/DTE",
+      "page": 137,
+      "source": 1
+    },
+    {
+      "code": "4105",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN007 dRucRec",
+      "description": "Ruc del Receptor requerido",
+      "page": 137,
+      "source": 1
+    },
+    {
+      "code": "4106",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN007a dRucRec",
+      "description": "Ruc del Receptor no se debe informar",
+      "page": 137,
+      "source": 1
+    },
+    {
+      "code": "4107",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN008 dDVRec",
+      "description": "Dígito verificador del RUC del contribuyente receptor requerido",
+      "page": 137,
+      "source": 1
+    },
+    {
+      "code": "4108",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN008a dDVRec",
+      "description": "Dígito verificador del RUC del contribuyente receptor no se debe informar",
+      "page": 137,
+      "source": 1
+    },
+    {
+      "code": "4109",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN009 dTipIDRec",
+      "description": "Tipo de documento de identidad del receptor requerido",
+      "page": 137,
+      "source": 1
+    },
+    {
+      "code": "4110",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN009a dTipIDRec",
+      "description": "Tipo de documento de identidad del receptor no se debe informar",
+      "page": 138,
+      "source": 1
+    },
+    {
+      "code": "4111",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN010",
+      "description": "Número de documento de identidad requerido",
+      "page": 138,
+      "source": 1
+    },
+    {
+      "code": "4112",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN010a",
+      "description": "Número de documento de identidad no se debe informar",
+      "page": 138,
+      "source": 1
+    },
+    {
+      "code": "4113",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN001",
+      "description": "Incongruencia en el registro de eventos del receptor (hay un evento previo de conformidad o disconformidad o desconocimiento)",
+      "page": 137,
+      "source": 1
+    },
+    {
+      "code": "4114",
+      "scope": "siRecepEvento",
+      "level": "Observación",
+      "category": "Eventos",
+      "fields": "GEN012",
+      "description": "Fecha de aprobación del DTE ha superado el plazo para registro del evento",
+      "page": 1,
+      "source": 15
+    },
+    {
+      "code": "4115",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN013",
+      "description": "El CDE del DTE se encuentra cancelado",
+      "page": 2,
+      "source": 15
+    },
+    {
+      "code": "4116",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN013a",
+      "description": "CDC del DTE ya cuenta con el máximo de eventos permitidos de la misma naturaleza",
+      "page": 2,
+      "source": 15
+    },
+    {
+      "code": "4150",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GCO002",
+      "description": "CDC del DTE ya cuenta con dos eventos de la misma naturaleza",
+      "page": 138,
+      "source": 1
+    },
+    {
+      "code": "4150",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GCO002",
+      "description": "CDC del DTE ya cuenta con un eventos previo de esta naturaleza",
+      "page": 2,
+      "source": 15
+    },
+    {
+      "code": "4151",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GCO002b",
+      "description": "CDC del DTE ya cuenta con dos eventos de la misma naturaleza CDC del DTE inválido",
+      "page": 138,
+      "source": 1
+    },
+    {
+      "code": "4152",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GCO002c",
+      "description": "CDC del DTE es inexistente o ha superado el plazo para registro del evento",
+      "page": 139,
+      "source": 1
+    },
+    {
+      "code": "4152",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GCO002c",
+      "description": "CDC del DTE es inexistente o ha superado el plazo para registro del evento",
+      "page": 2,
+      "source": 15
+    },
+    {
+      "code": "4154",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GCO004 dFecRecep",
+      "description": "Fecha estimada de Recepción requerida",
+      "page": 139,
+      "source": 1
+    },
+    {
+      "code": "4155",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GCO002e",
+      "description": "No se puede registrar la confirmación por CDC del DTE cancelado o ajustado en su totalidad por nota de crédito",
+      "page": 139,
+      "source": 1
+    },
+    {
+      "code": "4155",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GCO002e",
+      "description": "El CDC del DTE se encuentra cancelado",
+      "page": 2,
+      "source": 15
+    },
+    {
+      "code": "4156",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GCO001",
+      "description": "Incongruencia en el registro de eventos del receptor (hay un evento previo de desconocimiento)",
+      "page": 138,
+      "source": 1
+    },
+    {
+      "code": "4156",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GCO001",
+      "description": "Incongruencia en el registro de eventos del receptor (hay un evento previo de desconocimiento)",
+      "page": 2,
+      "source": 15
+    },
+    {
+      "code": "4157",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GCO005",
+      "description": "Fecha de aprobación del DTE ha superado el plazo para registro del evento",
+      "page": 2,
+      "source": 15
+    },
+    {
+      "code": "4158",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GCO002f",
+      "description": "CDC del DTE ya cuenta con el máximo de eventos permitidos de la misma naturaleza",
+      "page": 2,
+      "source": 15
+    },
+    {
+      "code": "4200",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDI002",
+      "description": "CDC del DTE ya cuenta con un evento de esta naturaleza",
+      "page": 139,
+      "source": 1
+    },
+    {
+      "code": "4200",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDI002",
+      "description": "CDC del DTE ya cuenta con un evento previo de esta naturaleza",
+      "page": 2,
+      "source": 15
+    },
+    {
+      "code": "4201",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDI002b",
+      "description": "CDC del DTE inválido",
+      "page": 140,
+      "source": 1
+    },
+    {
+      "code": "4202",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDI002c",
+      "description": "CDC inexistente o ha superado el plazo para registro del evento",
+      "page": 140,
+      "source": 1
+    },
+    {
+      "code": "4202",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDI002c",
+      "description": "CDC del DTE es inexistente o ha superado el plazo para registro del evento",
+      "page": 2,
+      "source": 15
+    },
+    {
+      "code": "4204",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDI002e",
+      "description": "No se puede registrar la disconformidad por CDC del DTE cancelado",
+      "page": 140,
+      "source": 1
+    },
+    {
+      "code": "4205",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDI001",
+      "description": "Incongruencia en el registro de eventos del receptor (hay un evento previo de desconocimiento) desconocimiento)",
+      "page": 139,
+      "source": 1
+    },
+    {
+      "code": "4205",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDI001",
+      "description": "Incongruencia en el registro de eventos del receptor (hay un evento previo de desconocimiento)",
+      "page": 2,
+      "source": 15
+    },
+    {
+      "code": "4206",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDI003",
+      "description": "Fecha de aprobación del DTE ha superado el plazo para registro del evento",
+      "page": 3,
+      "source": 15
+    },
+    {
+      "code": "4207",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GDI003a",
+      "description": "CDC del DTE ya cuenta con el máximo de eventos permitidos de la misma naturaleza",
+      "page": 3,
+      "source": 15
+    },
+    {
+      "code": "4251",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED002b",
+      "description": "CDC del DTE ya cuenta con un evento de esta naturaleza",
+      "page": 140,
+      "source": 1
+    },
+    {
+      "code": "4251",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED002b",
+      "description": "CDC del DTE ya cuenta con un evento previo de esta naturaleza",
+      "page": 3,
+      "source": 15
+    },
+    {
+      "code": "4252",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED002c",
+      "description": "CDC del DTE inválido",
+      "page": 140,
+      "source": 1
+    },
+    {
+      "code": "4253",
+      "scope": "siRecepEvento",
+      "level": "Observación",
+      "category": "Eventos",
+      "fields": "GED003 dFecEmi",
+      "description": "Fecha de emisión del DE/DTE ha superado el plazo para registro del evento",
+      "page": 141,
+      "source": 1
+    },
+    {
+      "code": "4253",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED003 dFecEmi",
+      "description": "Fecha de emisión del DE/DTE ha superado el plazo para registro del evento",
+      "page": 3,
+      "source": 15
+    },
+    {
+      "code": "4254",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED004 dFecRecep",
+      "description": "Fecha de Recepción debe ser mayor a la fecha de emisión del DE/DTE",
+      "page": 141,
+      "source": 1
+    },
+    {
+      "code": "4255",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED007 dRucRec",
+      "description": "Ruc del Receptor requerido",
+      "page": 141,
+      "source": 1
+    },
+    {
+      "code": "4256",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN007a dRucRec",
+      "description": "Ruc del Receptor no se debe informar",
+      "page": 141,
+      "source": 1
+    },
+    {
+      "code": "4257",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED008 dDVRec",
+      "description": "Dígito verificador del RUC del contribuyente receptor requerido",
+      "page": 141,
+      "source": 1
+    },
+    {
+      "code": "4258",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GEN008a dDVRec",
+      "description": "Dígito verificador del RUC del contribuyente receptor no se debe informar",
+      "page": 141,
+      "source": 1
+    },
+    {
+      "code": "4259",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED009 dTipIDRec",
+      "description": "Tipo de documento de identidad del receptor requerido",
+      "page": 141,
+      "source": 1
+    },
+    {
+      "code": "4260",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED009a dTipIDRec",
+      "description": "Tipo de documento de identidad del receptor no se debe informar",
+      "page": 141,
+      "source": 1
+    },
+    {
+      "code": "4261",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED010 dNumID",
+      "description": "Número de documento de identidad requerido",
+      "page": 141,
+      "source": 1
+    },
+    {
+      "code": "4262",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED10a",
+      "description": "Número de documento de identidad no se debe informar",
+      "page": 141,
+      "source": 1
+    },
+    {
+      "code": "4263",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED012",
+      "description": "Fecha de aprobación del DTE ha superado el plazo para registro del evento",
+      "page": 3,
+      "source": 15
+    },
+    {
+      "code": "4264",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED013",
+      "description": "El CDE del DTE se encuentra cancelado",
+      "page": 3,
+      "source": 15
+    },
+    {
+      "code": "4265",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GED013a",
+      "description": "CDC del DTE ya cuenta con el máximo de eventos permitidos de la misma naturaleza",
+      "page": 3,
+      "source": 15
+    },
+    {
+      "code": "4300",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET004 cDepEnt",
+      "description": "El Departamento, el Distrito y la Ciudad del local de entrega no están relacionados",
+      "page": 142,
+      "source": 1
+    },
+    {
+      "code": "4301",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET004a cDepEnt",
+      "description": "Código del departamento del local de la entrega requerido para el motivo Cambio del local de la entrega",
+      "page": 142,
+      "source": 1
+    },
+    {
+      "code": "4302",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET005 dDesDepEnt",
+      "description": "Descripción del departamento del local de la entrega es requerida",
+      "page": 142,
+      "source": 1
+    },
+    {
+      "code": "4303",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET005a dDesDepEnt",
+      "description": "Descripción del departamento del local de la entrega no corresponde al código",
+      "page": 142,
+      "source": 1
+    },
+    {
+      "code": "4304",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET007 dDesDisEnt",
+      "description": "Descripción del distrito del local de la entrega es requerida",
+      "page": 142,
+      "source": 1
+    },
+    {
+      "code": "4305",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET007a dDesDisEnt",
+      "description": "Descripción del distrito del local de la entrega no corresponde al código",
+      "page": 142,
+      "source": 1
+    },
+    {
+      "code": "4306",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET008 cCiuEnt",
+      "description": "Código de la ciudad del local de la entrega requerido para el motivo Cambio del local de la entrega",
+      "page": 142,
+      "source": 1
+    },
+    {
+      "code": "4307",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET009 dDesCiuEnt",
+      "description": "Descripción de la ciudad del local de la entrega es requerida",
+      "page": 142,
+      "source": 1
+    },
+    {
+      "code": "4308",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET009a dDesCiuEnt",
+      "description": "Descripción de la ciudad del local de la entrega no corresponde al código",
+      "page": 142,
+      "source": 1
+    },
+    {
+      "code": "4309",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET010",
+      "description": "Dirección del local de la entrega requerida para el motivo Cambio del local de la entrega",
+      "page": 142,
+      "source": 1
+    },
+    {
+      "code": "4310",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET011 dNumCas",
+      "description": "Número de casa del local de la entrega requerido para el motivo Cambio del local de la entrega",
+      "page": 143,
+      "source": 1
+    },
+    {
+      "code": "4311",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET013 dNomChof",
+      "description": "Nombre y apellido del chofer requerido para el motivo Cambio del chofer",
+      "page": 143,
+      "source": 1
+    },
+    {
+      "code": "4312",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET014 dNumIDChof",
+      "description": "Número de documento de identidad del chofer requerido para el motivo Cambio del chofer",
+      "page": 143,
+      "source": 1
+    },
+    {
+      "code": "4313",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET015 iNatTrans",
+      "description": "Naturaleza del transportista requerida para el motivo Cambio del transportista",
+      "page": 143,
+      "source": 1
+    },
+    {
+      "code": "4313",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET022 iTipTrans",
+      "description": "Tipo de transporte requerido para el motivo Cambio de vehículo",
+      "page": 144,
+      "source": 1
+    },
+    {
+      "code": "4314",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET016 dRucTrans",
+      "description": "RUC del transportista no informado",
+      "page": 143,
+      "source": 1
+    },
+    {
+      "code": "4314",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET023",
+      "description": "Descripción del tipo de transporte es requerida",
+      "page": 144,
+      "source": 1
+    },
+    {
+      "code": "4315",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET016a dRucTrans",
+      "description": "RUC del transportista inexistente",
+      "page": 143,
+      "source": 1
+    },
+    {
+      "code": "4315",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET023a",
+      "description": "Descripción del tipo de transporte no corresponde al código",
+      "page": 144,
+      "source": 1
+    },
+    {
+      "code": "4316",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET016b dRucTrans",
+      "description": "El RUC del transportista se encuentra inactivo",
+      "page": 143,
+      "source": 1
+    },
+    {
+      "code": "4316",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET024 iModTrans",
+      "description": "Modalidad del transporte requerido para el motivo Cambio de vehículo",
+      "page": 144,
+      "source": 1
+    },
+    {
+      "code": "4317",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET016c dRucTrans",
+      "description": "RUC del transportista no requerido",
+      "page": 143,
+      "source": 1
+    },
+    {
+      "code": "4317",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET025 dDesModTrans",
+      "description": "Descripción de la modalidad del transporte es requerida",
+      "page": 144,
+      "source": 1
+    },
+    {
+      "code": "4318",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET017 dDVTrans",
+      "description": "Dígito Verificador del RUC del transportista incorrecto",
+      "page": 143,
+      "source": 1
+    },
+    {
+      "code": "4318",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET025a dDesModTrans",
+      "description": "Descripción de la modalidad del transporte no corresponde al código",
+      "page": 144,
+      "source": 1
+    },
+    {
+      "code": "4319",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET018 dNomTrans",
+      "description": "Nombre o razón social del transportista es requerido para el motivo del evento",
+      "page": 143,
+      "source": 1
+    },
+    {
+      "code": "4319",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET026 dTiVehTras",
+      "description": "Tipo de vehículo requerido para el motivo Cambio de vehículo",
+      "page": 144,
+      "source": 1
+    },
+    {
+      "code": "4320",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET019 iTipIDTrans",
+      "description": "Tipo de documento de identidad del transportista no informado",
+      "page": 143,
+      "source": 1
+    },
+    {
+      "code": "4320",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET027 dMarVeh",
+      "description": "Marca del vehículo requerida para el motivo Cambio de vehículo",
+      "page": 144,
+      "source": 1
+    },
+    {
+      "code": "4321",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET019a iTipIDTrans",
+      "description": "Tipo de documento de identidad del transportista no requerido",
+      "page": 144,
+      "source": 1
+    },
+    {
+      "code": "4321",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET028 dTipIdenVeh",
+      "description": "Tipo de identificación del vehículo requerido para el motivo Cambio de vehículo",
+      "page": 145,
+      "source": 1
+    },
+    {
+      "code": "4322",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET020 dDTipIDTrans",
+      "description": "Descripción del tipo de documento de identidad del transportista no informada",
+      "page": 144,
+      "source": 1
+    },
+    {
+      "code": "4322",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET029 dNroIDVeh",
+      "description": "Tipo de identificación del vehículo no informado",
+      "page": 145,
+      "source": 1
+    },
+    {
+      "code": "4323",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET020a dDTipIDTrans",
+      "description": "Descripción del tipo de documento de identidad del transportista no corresponde al código",
+      "page": 144,
+      "source": 1
+    },
+    {
+      "code": "4323",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET030 dNroMatVeh",
+      "description": "Número de matrícula del vehículo no informado",
+      "page": 145,
+      "source": 1
+    },
+    {
+      "code": "4324",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET021 dNumIDTrans",
+      "description": "Número de documento de identidad del transportista no informado",
+      "page": 144,
+      "source": 1
+    },
+    {
+      "code": "4325",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET022 iTipTrans",
+      "description": "Tipo de transporte requerido para el motivo Cambio de vehículo",
+      "page": 2,
+      "source": 16
+    },
+    {
+      "code": "4326",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET023",
+      "description": "Descripción del tipo de transporte es requerida",
+      "page": 2,
+      "source": 16
+    },
+    {
+      "code": "4327",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET023a",
+      "description": "Descripción del tipo de transporte no corresponde al código",
+      "page": 2,
+      "source": 16
+    },
+    {
+      "code": "4328",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET024 iModTrans",
+      "description": "Modalidad del transporte requerido para el motivo Cambio de vehículo",
+      "page": 2,
+      "source": 16
+    },
+    {
+      "code": "4329",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET025 dDesModTrans",
+      "description": "Descripción de la modalidad del transporte es requerida",
+      "page": 2,
+      "source": 16
+    },
+    {
+      "code": "4330",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET025a dDesModTrans",
+      "description": "Descripción de la modalidad del transporte no corresponde al código",
+      "page": 2,
+      "source": 16
+    },
+    {
+      "code": "4331",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET026 dTiVehTras",
+      "description": "Tipo de vehículo requerido para el motivo Cambio de vehículo",
+      "page": 2,
+      "source": 16
+    },
+    {
+      "code": "4332",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET027 dMarVeh",
+      "description": "Marca del vehículo requerida para el motivo Cambio de vehículo",
+      "page": 2,
+      "source": 16
+    },
+    {
+      "code": "4333",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET028 dTipIdenVeh",
+      "description": "Tipo de identificación del vehículo requerido para el motivo Cambio de vehículo",
+      "page": 2,
+      "source": 16
+    },
+    {
+      "code": "4334",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET029 dNroIDVeh",
+      "description": "Tipo de identificación del vehículo no informado",
+      "page": 2,
+      "source": 16
+    },
+    {
+      "code": "4335",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET030 dNroMatVeh",
+      "description": "Número de matrícula del vehículo no informado",
+      "page": 2,
+      "source": 16
+    },
+    {
+      "code": "4336",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GET002",
+      "description": "CDC no existente en el SIFEN",
+      "page": 2,
+      "source": 16
+    },
+    {
+      "code": "4451",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE002",
+      "description": "CDC inválido",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4452",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE002a",
+      "description": "El CDC informado no existe en la base de datos del SIFEN o ha sido cancelado",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4453",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE002b",
+      "description": "El CDC del DTE informado ya cuenta con un evento previo de nominación de factura electrónica",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4454",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE002c",
+      "description": "El tipo de documento del CDC informado no corresponde a Factura electrónica",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4456",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE006",
+      "description": "Descripción del país receptor no corresponde al código",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4457",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE007",
+      "description": "Es obligatorio informar el tipo de contribuyente receptor",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4458",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE007a",
+      "description": "Tipo de contribuyente receptor inválido",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4459",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE008",
+      "description": "Es obligatorio informar el RUC del receptor contribuyente",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4460",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE008a",
+      "description": "RUC del receptor no requerido",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4461",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE008b",
+      "description": "RUC del receptor inexistente en la base de datos de Marangatu",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4462",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE008c",
+      "description": "El RUC se encuentra inactivo para el tipo de contribuyente receptor",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4463",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE009",
+      "description": "Dígito Verificador del RUC del receptor incorrecto",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4464",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE010",
+      "description": "Es obligatorio informar el tipo de documento de identidad del receptor",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4465",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE010a",
+      "description": "Tipo de documento de identidad del receptor no requerido",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4466",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE011",
+      "description": "Descripción del tipo de documento de identidad del receptor no corresponde al código",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4467",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE012",
+      "description": "Es obligatorio informar el número de documento de identidad del receptor",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4468",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE002d",
+      "description": "El RUC del Emisor del evento no corresponde al emisor de la factura electrónica",
+      "page": 3,
+      "source": 20
+    },
+    {
+      "code": "4469",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE002e",
+      "description": "El receptor de la Factura electrónica debe ser innominado",
+      "page": 4,
+      "source": 20
+    },
+    {
+      "code": "4470",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE016",
+      "description": "Es obligatorio informar el número de casa del receptor",
+      "page": 4,
+      "source": 20
+    },
+    {
+      "code": "4471",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE018",
+      "description": "Descripción del departamento del receptor no corresponde al código.",
+      "page": 4,
+      "source": 20
+    },
+    {
+      "code": "4472",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE020",
+      "description": "Descripción del distrito de receptor no corresponde al código",
+      "page": 4,
+      "source": 20
+    },
+    {
+      "code": "4473",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE022",
+      "description": "Descripción de la ciudad del receptor no corresponde al código",
+      "page": 4,
+      "source": 20
+    },
+    {
+      "code": "4474",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE021",
+      "description": "El Departamento, el Distrito y la Ciudad del receptor no están relacionados",
+      "page": 4,
+      "source": 20
+    },
+    {
+      "code": "4475",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE004",
+      "description": "Naturaleza del receptor incorrecto para el tipo de operación informado",
+      "page": 4,
+      "source": 20
+    },
+    {
+      "code": "4476",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE005",
+      "description": "Código de país del receptor inválido para el tipo de operación informado",
+      "page": 4,
+      "source": 20
+    },
+    {
+      "code": "4477",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE012",
+      "description": "El número de documento de identidad del receptor no es requerido",
+      "page": 4,
+      "source": 20
+    },
+    {
+      "code": "4478",
+      "scope": "siRecepEvento",
+      "level": "Error",
+      "category": "Eventos",
+      "fields": "GENFE015",
+      "description": "Dirección del receptor no informado para el tipo de documento electrónico",
+      "page": 4,
+      "source": 20
+    }
+  ]
+}

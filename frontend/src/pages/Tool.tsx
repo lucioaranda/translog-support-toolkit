@@ -55,7 +55,11 @@ export default function Tool({
           ? "Selecciona los dos documentos en el orden que deseas comparar."
           : "Revisa la estructura, los datos y los importes del comprobante."}
       </p>
-      {!pair && <ArcaCatalog />}
+      {!pair && (
+        <>
+          <ArcaCatalog /> <ArcaCatalog sifen />
+        </>
+      )}
       <div className={"grid gap-4 my-6 " + (pair ? "md:grid-cols-2" : "")}>
         {files.map((file, i) => (
           <label

@@ -12,11 +12,12 @@ export function Reference({ source }: { source?: string }) {
       target="_blank"
       href={"https://" + url}
     >
-      {title} · pág. {url.split("#page=")[1]}
+      {title}
+      {url.includes("#page=") && " · pág. " + url.split("#page=")[1]}
     </a>
   );
 }
-function SearchPanel() {
+function SearchPanel({ sifen }: { sifen: boolean }) {
   const [q, set] = useState("");
   const [items, show] = useState<CatalogItem[]>([]);
   const [status, notify] = useState("Buscando…");
@@ -25,7 +26,7 @@ function SearchPanel() {
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const data = await searchCatalog(q, controller.signal);
+        const data = await searchCatalog(q, controller.signal, sifen);
         if (!controller.signal.aborted) {
           show(data);
           notify(data.length ? "" : "Sin coincidencias");
@@ -42,7 +43,7 @@ function SearchPanel() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [q]);
+  }, [q, sifen]);
   return (
     <section className="catalog">
       <label className="flex gap-3 items-center">
@@ -50,13 +51,17 @@ function SearchPanel() {
         <input
           autoFocus
           maxLength={120}
-          aria-label="Buscar código ARCA"
+          aria-label={sifen ? "Buscar código SIFEN" : "Buscar código ARCA"}
           placeholder="Código, descripción, categoría o campo XML"
           value={q}
           onChange={(e) => set(e.target.value)}
         />
       </label>
-      <p aria-live="polite">{status || items.length + " entradas · WSFEv1"}</p>
+      <p aria-live="polite">
+        {status ||
+          items.length +
+            (sifen ? " entradas · SIFEN 150" : " entradas · WSFEv1")}
+      </p>
       {items.slice(0, limit).map(({ entry: e, guide: g, source }, i) => (
         <details key={q + i} className="finding" open={items.length === 1}>
           <summary>
@@ -68,7 +73,7 @@ function SearchPanel() {
           </summary>
           <p>{e.fields}</p>
           <p>Posible causa · {g.cause}</p>
-          <p>{g.recommendation}</p>
+          <p>Recomendación de soporte · {g.recommendation}</p>
           <Reference source={source} />
         </details>
       ))}
@@ -80,7 +85,9 @@ function SearchPanel() {
     </section>
   );
 }
-export default function ArcaCatalog() {
+export default function ArcaCatalog({
+  sifen = false,
+}: { sifen?: boolean } = {}) {
   const [open, set] = useState(false);
   return (
     <>
@@ -90,9 +97,13 @@ export default function ArcaCatalog() {
         onClick={() => set(!open)}
       >
         <BookOpen size={18} />{" "}
-        {open ? "Cerrar catálogo" : "Consultar códigos de ARCA"}
+        {open
+          ? "Cerrar catálogo"
+          : sifen
+            ? "Consultar códigos de SIFEN"
+            : "Consultar códigos de ARCA"}
       </button>
-      {open && <SearchPanel />}
+      {open && <SearchPanel sifen={sifen} />}
     </>
   );
 }

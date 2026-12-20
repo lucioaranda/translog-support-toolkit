@@ -22,7 +22,7 @@ npm run build
 npm run dev
 ```
 
-Abrir http://localhost:5173 e ingresar a uno de los siete casos de Inicio. Los diez archivos en frontend/public/examples son fragmentos ficticios simplificados, sin valor fiscal. Swagger UI está en http://localhost:5050/swagger. Con ambos servidores activos, ejecutar npm run smoke desde frontend. Usa Chromium local en /usr/bin/chromium o en la ruta indicada por CHROME. Ejecutar la prueba solo en un entorno aislado con los ejemplos, porque inicia Chromium sin sandbox.
+Abrir http://localhost:5173 e ingresar a los casos de Inicio. Los archivos en frontend/public/examples son fragmentos ficticios simplificados, sin valor fiscal. Swagger UI está en http://localhost:5050/swagger. Con ambos servidores activos, ejecutar npm run smoke desde frontend. Usa Chromium local en /usr/bin/chromium o en la ruta indicada por CHROME. Ejecutar la prueba solo en un entorno aislado con los ejemplos, porque inicia Chromium sin sandbox.
 
 ## REST
 
@@ -39,11 +39,23 @@ Vite reenvía /api al backend. Para servir dist de forma independiente, configur
 
 - Estructura general. Se revisan la sintaxis, las hojas vacías y la disponibilidad de tipo, fecha y total en perfiles conocidos. Las advertencias de disponibilidad no implican obligatoriedad legal. El país se infiere por nombres locales, incluso en sobres SOAP. El resumen muestra el primer valor encontrado por categoría, sin consolidar lotes. El XML depurado permite consultar el resto.
 - Argentina, ARCA. Los resultados de cada comprobante se presentan por separado. El resumen de compatibilidad usa únicamente el primer detalle. Ver la sección WSFEv1.
-- Paraguay, SIFEN. En gTotSub se contrasta dTotOpe con dSubExe + dSubExo + dSub5 + dSub10. Para comparar, colocar la factura primero. Se revisa la presencia de su DE/@Id entre los dCdCDERef de la nota. Una diferencia en dNumIDRec sugiere revisar el posible error 2441 según el caso aportado. No se consulta ni confirma el código ante SIFEN.
+- Paraguay, SIFEN. Usar [la guía del analizador v150](docs/paraguay/README.md). La comparación admite factura y nota en ambos órdenes. Solo se atribuye una respuesta a un documento con CDC inequívoco.
 - Chile, SII. En Totales simples se compara MntTotal con MntNeto + IVA y MntExe si figura. Se omite la comprobación si aparecen conceptos adicionales desconocidos.
 - Uruguay, DGI. En Totales se contrasta MntPagar con MntTotal + MontoNF.
-- En Paraguay, Chile y Uruguay las sumas son comprobaciones aritméticas orientativas. Se requieren todos los operandos de cada suma, se usa decimal con punto y comparación exacta. No se calculan tasas ni se aplican reglas de redondeo, XSD, padrones o catálogos oficiales. Revisar diferencias por redondeo y conceptos especiales.
+- En Chile y Uruguay las sumas son comprobaciones aritméticas orientativas. Se requieren todos los operandos de cada suma, se usa decimal con punto y comparación exacta. No se calculan tasas ni se aplican reglas de redondeo, XSD, padrones o catálogos oficiales. Revisar diferencias por redondeo y conceptos especiales.
 - La comparación usa rutas de elementos, atributos y valores con extremos recortados. Conserva la URI de cada namespace con alias internos y descarta prefijos, comentarios e indentación. Agrupa hermanos de igual nombre por posición. En ARCA alinea FECAEDetRequest, FECAEDetResponse y ResultGet por número y repetición dentro del lote. Conviene comparar el mismo punto de venta y tipo. Las diferencias de envoltorio o de estructura entre solicitud y respuesta pueden ser esperables. El contenido mixto se compara por texto directo concatenado. El filtro de diferencias incluye campos vacíos. La tabla muestra bloques de 100 y el CSV incluye todas las filas.
+
+## Paraguay · SIFEN y e-Kuatia
+
+En **Analizar XML** abrir **Consultar códigos de SIFEN** y buscar `2441` o `dCdCDERef`. El catálogo local conserva 570 entradas para 509 códigos, incluidas revisiones y reglas históricas. En Inicio se pueden probar la comparación de receptores, una nota parcial, el IVA por ítem y un lote mixto. Los archivos de demostración están sin firmar.
+
+```sh
+curl "http://localhost:5050/api/sifen/errors?q=2441"
+curl -F original=@frontend/public/examples/py-iva.xml http://localhost:5050/api/xml/analyze
+curl -F original=@frontend/public/examples/py-parcial.xml -F compared=@frontend/public/examples/py-factura.xml http://localhost:5050/api/xml/compare
+```
+
+La API agrega `sifen.documents`, `sifen.results` y la comparación `fiscal`. Siguen disponibles la comparación estructural `rows` y el XML depurado. La [matriz de cobertura](docs/paraguay/coverage.md) separa las reglas verificables localmente de las que necesitan servicios o antecedentes. Ver [fuentes y versiones](docs/paraguay/official-sources.md).
 
 ## Argentina · WSFEv1
 
@@ -59,7 +71,7 @@ Los controles de IVA, documentos asociados e importes están vinculados al manua
 
 ## Seguridad
 
-Se admiten .xml de hasta 2 MiB por archivo, 4 300 000 bytes por petición, 12 000 elementos y atributos en conjunto y 48 niveles bajo la raíz. Los campos escalares identificativos y de importes de cada detalle ARCA tienen un límite técnico de 128 caracteres. Se neutralizan prefijos de fórmula en CSV. El lector prohíbe DTD, no tiene resolutor externo y omite instrucciones de procesamiento. Se procesan archivos en memoria sin persistirlos. Nunca se reescribe el original. La representación formateada pierde firmas, comentarios y otros secretos reconocidos. Los campos sensibles se ocultan por nombre antes del análisis y la comparación. Los valores ocultos no se pueden comparar. Revisar campos personalizados y texto libre antes de compartir informes, que aún pueden contener datos fiscales y personales. No registrar cuerpos HTTP. El navegador guarda la preferencia de tema. Los CSV descargados y el portapapeles quedan bajo control del operador.
+Se admiten .xml de hasta 2 MiB por archivo, 4 300 000 bytes por petición, 12 000 elementos y atributos en conjunto y 48 niveles bajo la raíz. Los campos escalares identificativos y de importes de cada detalle ARCA tienen un límite técnico de 128 caracteres. Se neutralizan prefijos de fórmula en CSV. El lector prohíbe DTD, no tiene resolutor externo y omite instrucciones de procesamiento. Se procesan archivos en memoria sin persistirlos. Nunca se reescribe el original. La representación formateada pierde firmas, comentarios y otros secretos reconocidos. En SIFEN, XSD, firma y QR se comprueban en memoria antes de ocultar campos sensibles. Los demás diagnósticos y la comparación usan la representación depurada. Los valores ocultos no se pueden comparar. Revisar campos personalizados y texto libre antes de compartir informes, que aún pueden contener datos fiscales y personales. No registrar cuerpos HTTP. El navegador guarda la preferencia de tema. Los CSV descargados y el portapapeles quedan bajo control del operador.
 
 ## Arquitectura
 

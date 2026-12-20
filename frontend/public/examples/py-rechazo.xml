@@ -1,0 +1,10 @@
+<!-- Ejemplo ficticio sin valor fiscal. No autorizado. -->
+<rProtDe>
+  <id>05999999915001001000000222026010114567890024</id>
+  <dFecProc>2026-01-01T12:00:00</dFecProc>
+  <dEstRes>Rechazado</dEstRes>
+  <gResProc>
+    <dCodRes>2441</dCodRes>
+    <dMsgRes>Receptor distinto (simulación)</dMsgRes>
+  </gResProc>
+</rProtDe>

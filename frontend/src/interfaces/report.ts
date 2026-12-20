@@ -1,5 +1,6 @@
 export interface Report {
   country: string;
+  sifen?: SifenData;
   data: Record<string, string>;
   issues: Issue[];
   arca?: { results: string[]; vouchers: Voucher[] };
@@ -16,6 +17,7 @@ export interface Result {
   original: Report;
   compared?: Report;
   rows?: Row[];
+  fiscal?: Row[];
 }
 export interface Issue {
   level: string;
@@ -32,6 +34,8 @@ export interface Issue {
   recommendation?: string;
   source?: string;
   origin?: string;
+  cdc?: string;
+  item?: number;
 }
 export interface Voucher {
   number: string;
@@ -53,4 +57,29 @@ export interface CatalogItem {
   };
   guide: { cause: string; recommendation: string };
   source: string;
+}
+type Fields = Record<string, string>;
+export interface SifenData {
+  documents: {
+    version: string;
+    type: string;
+    number: string;
+    cdc: string;
+    fields: Fields;
+    items: Fields[];
+    links: Fields[];
+    parts: { field: string; actual: string; expected: string }[];
+    checks: string[];
+    skipped: string[];
+  }[];
+  results: {
+    code: string;
+    message: string;
+    state: string;
+    cdc: string;
+    protocol: string;
+    date: string;
+    scope: string;
+    outcome: string;
+  }[];
 }

@@ -7,7 +7,14 @@ import {
 } from "lucide-react";
 import Art from "../components/Art";
 const cases = [
-  ["py", "Paraguay", "SIFEN", "Factura y nota de crédito", "factura", "nota"],
+  [
+    "py",
+    "Paraguay",
+    "SIFEN",
+    "Factura y nota de crédito",
+    "py-factura",
+    "py-receptor",
+  ],
   [
     "ar",
     "Argentina",
@@ -28,6 +35,16 @@ const cases = [
     "arca-nota",
   ],
   ["ar", "Argentina", "ARCA", "Nota MiPyME con inconsistencias", "arca-fce"],
+  ["py", "Paraguay", "SIFEN", "CDC e IVA por ítem", "py-iva"],
+  [
+    "py",
+    "Paraguay",
+    "SIFEN",
+    "Nota parcial y factura",
+    "py-parcial",
+    "py-factura",
+  ],
+  ["py", "Paraguay", "SIFEN", "Lote con resultados mixtos", "py-lote"],
 ];
 export default function Home({
   go,

@@ -77,6 +77,67 @@ try {
     .setInputFiles("public/examples/chile.xml");
   await page.getByText("Analizar XML", { exact: true }).click();
   await page.getByText("11900").first().waitFor();
+
+  await page.goto("http://localhost:5173");
+  await page.getByText("Analizar XML", { exact: true }).click();
+  await page.getByText("Consultar códigos de SIFEN").click();
+  await page.getByLabel("Buscar código SIFEN").fill("2441");
+  await page.locator(".catalog").getByText("2441 · Error").waitFor();
+  await page.locator(".catalog").getByText(/NT 10/).waitFor();
+  await page.getByText("Cerrar catálogo").click();
+  await page.locator("input[type=file]").setInputFiles({
+    name: "response.xml",
+    mimeType: "application/xml",
+    buffer: Buffer.from(
+      "<rProtDe><CSC>HIDDEN999</CSC><gResProc><dCodRes>2441</dCodRes><dMsgRes>=2+3</dMsgRes></gResProc></rProtDe>",
+    ),
+  });
+  await page.getByText("Analizar XML", { exact: true }).click();
+  await page
+    .getByText("2441 · Error", { exact: false })
+    .or(page.getByText("Error · 2441"))
+    .first()
+    .waitFor();
+  const pyDownload = page.waitForEvent("download");
+  await page.getByText("Exportar CSV").click();
+  const pyCsv = await readFile(await (await pyDownload).path(), "utf8");
+  assert(
+    pyCsv.includes("'=2+3") &&
+      pyCsv.includes("2441") &&
+      !pyCsv.includes("HIDDEN999"),
+  );
+  await page.getByText("Copiar resumen y errores").click();
+  await page.getByText("Copiado", { exact: true }).waitFor();
+  const pyClip = await page.evaluate(() => navigator.clipboard.readText());
+  assert(pyClip.includes("2441") && !pyClip.includes("HIDDEN999"));
+  for (const [title, marker] of [
+    ["CDC e IVA por ítem", "Referencia 1911"],
+    ["Nota parcial y factura", "Comparación fiscal · SIFEN"],
+    ["Lote con resultados mixtos", "Lote concluido"],
+    ["Factura y nota de crédito", "2441 · Receptor distinto"],
+  ]) {
+    await page.goto("http://localhost:5173");
+    await page.getByText(title, { exact: true }).first().click();
+    await page.getByText(marker).first().waitFor();
+    if (title.startsWith("CDC")) {
+      await page.getByLabel("code", { exact: true }).selectOption("1911");
+      await page.getByLabel("item", { exact: true }).selectOption("1");
+      await page.getByText("Desglose del CDC").waitFor();
+      await page.getByText("Productos e impuestos", { exact: false }).waitFor();
+    }
+    if (title.startsWith("Nota")) {
+      await page.getByText("Documentos asociados · 1").waitFor();
+      await page
+        .getByRole("heading", { name: "Comparación estructural" })
+        .waitFor();
+      await page.getByText("Esperable", { exact: true }).first().waitFor();
+    }
+    assert(
+      await page.evaluate(() => document.documentElement.scrollWidth <= 375),
+      title + " desborda el ancho",
+    );
+    console.log("SIFEN", title);
+  }
 } finally {
   await browser.close();
 }

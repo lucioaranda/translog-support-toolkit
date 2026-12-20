@@ -46,10 +46,14 @@ export function csv(rows: string[][]) {
 export async function searchCatalog(
   q: string,
   signal: AbortSignal,
+  sifen = false,
 ): Promise<CatalogItem[]> {
-  const res = await fetch("/api/arca/errors?q=" + encodeURIComponent(q), {
-    signal,
-  });
+  const res = await fetch(
+    "/api/" + (sifen ? "sifen" : "arca") + "/errors?q=" + encodeURIComponent(q),
+    {
+      signal,
+    },
+  );
   if (!res.ok) throw Error("No se pudo consultar el catálogo.");
   return res.json();
 }

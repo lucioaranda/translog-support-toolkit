@@ -2,6 +2,7 @@ global using System.Xml.Linq;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddSingleton<ArcaCatalog>();
+builder.Services.AddSingleton<SifenCatalog>();
 builder.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(o => o.MemoryBufferThreshold = 5000000);
 builder.Services.AddSwaggerGen();
 builder.Services.AddSingleton<ICountryAnalyzer, Argentina>();

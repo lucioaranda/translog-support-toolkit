@@ -139,6 +139,8 @@ export const issueColumns = [
   "Posible causa",
   "Recomendación",
   "Fuente",
+  "CDC",
+  "Ítem",
 ];
 export function issueValues(x: Issue, i: number) {
   return [
@@ -157,15 +159,18 @@ export function issueValues(x: Issue, i: number) {
     x.cause,
     x.recommendation,
     x.source,
+    x.cdc,
+    x.item?.toString(),
   ].map((v) => v ?? "");
 }
 export function Diagnostics({ reports }: { reports: Report[] }) {
   const [filters, set] = useState<Record<string, string>>({});
   const [limit, more] = useState(50);
   const all = reports.flatMap((r, i) => r.issues.map((x) => ({ x, i })));
-  const keys = ["category", "level", "number"] as const;
+  const py = reports.some((r) => r.sifen);
+  const keys = ["category", "level", "number", "code", "item", "cdc"] as const;
   const visible = all.filter(({ x }) =>
-    keys.every((k) => !filters[k] || filters[k] === x[k]),
+    keys.every((k) => !filters[k] || filters[k] === String(x[k])),
   );
   const counts = ["Error", "Advertencia", "Observación", "Evento", "Correcto"];
   return (
@@ -182,9 +187,19 @@ export function Diagnostics({ reports }: { reports: Report[] }) {
           <div key={label}>
             <b className={color(counts[i - 1])}>
               {i
-                ? all.filter(({ x }) => x.level === counts[i - 1]).length
+                ? all.filter(({ x }) => x.level === counts[i - 1]).length +
+                  (i === 5
+                    ? reports.flatMap(
+                        (r) =>
+                          r.sifen?.documents.flatMap((d) => d.checks) ?? [],
+                      ).length
+                    : 0)
                 : reports.reduce(
-                    (n, r) => n + (r.arca?.vouchers.length ?? 0),
+                    (n, r) =>
+                      n +
+                      (r.arca?.vouchers.length ??
+                        r.sifen?.documents.length ??
+                        0),
                     0,
                   )}
             </b>
@@ -193,13 +208,13 @@ export function Diagnostics({ reports }: { reports: Report[] }) {
         ))}
       </div>
       <section>
-        <h3>Diagnósticos y mensajes de ARCA</h3>
+        <h3>Diagnósticos y mensajes de {py ? "SIFEN" : "ARCA"}</h3>
         <p>
           Los controles locales no acreditan autorización. Las observaciones y
           los eventos no implican rechazo.
         </p>
         <div className="actions">
-          {keys.map((k, i) => (
+          {keys.slice(0, py ? 6 : 3).map((k, i) => (
             <select
               key={k}
               aria-label={k}
@@ -212,6 +227,9 @@ export function Diagnostics({ reports }: { reports: Report[] }) {
                     "Todas las categorías",
                     "Todas las gravedades",
                     "Todos los comprobantes",
+                    "Todos los códigos",
+                    "Todos los ítems",
+                    "Todos los CDC",
                   ][i]
                 }
               </option>
@@ -231,13 +249,16 @@ export function Diagnostics({ reports }: { reports: Report[] }) {
             <b className={color(x.level)}>
               {x.level}{" "}
               {x.code &&
-                (x.origin === "ARCA · XML" ? " · " : " · Referencia ") + x.code}
+                (x.origin?.endsWith("· XML") ? " · " : " · Referencia ") +
+                  x.code}
             </b>{" "}
             · {i ? "Comparado" : "Original"} · {x.origin || "Estructura"}{" "}
             {x.category && " · " + x.category}
             {x.number &&
-              x.origin === "ARCA · XML" &&
+              (py || x.origin === "ARCA · XML") &&
               " · Comprobante " + x.number}
+            {x.item && " · Ítem " + x.item}
+            {x.cdc && <p>CDC · {x.cdc}</p>}
             <div className="my-1 font-medium">{x.message}</div>
             {x.path && <small>{x.path}</small>}
             {x.field && (
@@ -247,13 +268,14 @@ export function Diagnostics({ reports }: { reports: Report[] }) {
               </p>
             )}
             {x.description && (
-              <details open={x.origin === "ARCA · XML"}>
+              <details open={x.origin?.endsWith("· XML")}>
                 <summary>Detalle del catálogo</summary>
                 {x.description}
                 {x.cause && <p>Posible causa · {x.cause}</p>}
                 <Reference source={x.source} />
               </details>
             )}
+            {!x.description && <Reference source={x.source} />}
             {x.recommendation && <p>{x.recommendation}</p>}
           </div>
         ))}

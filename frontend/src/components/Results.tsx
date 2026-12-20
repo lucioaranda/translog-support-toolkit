@@ -4,6 +4,7 @@ import {
   issueColumns,
   issueValues,
 } from "./ArcaDetails";
+import SifenDetails, { sifenRows } from "./SifenDetails";
 import { useState } from "react";
 import { csv } from "../services/api";
 import type { Result, Report, Row } from "../interfaces/report";
@@ -92,17 +93,17 @@ function Table({ rows }: { rows: Row[] }) {
             </tr>
           </thead>
           <tbody>
-            {visible.slice(0, limit).map((r) => (
-              <tr key={r.field}>
+            {visible.slice(0, limit).map((r, i) => (
+              <tr key={r.field + i}>
                 {values(r).map((v, i) => (
                   <td
                     key={i}
                     className={
                       i !== 3
                         ? ""
-                        : r.status === "Igual"
+                        : ["Igual", "Vinculado"].includes(r.status)
                           ? "good"
-                          : ["Vacío", "Revisar"].includes(r.status)
+                          : ["Vacío", "Revisar", "Esperable"].includes(r.status)
                             ? "warn"
                             : "bad"
                     }
@@ -144,7 +145,9 @@ export default function Results({ result }: { result: Result }) {
           v.number,
         ]) ?? [],
   );
-  const diff = rows?.filter((r) => r.status !== "Igual") ?? [];
+  const fiscal = result.fiscal;
+  const details = reports.flatMap((r, i) => sifenRows(r, i));
+  const diff = (fiscal ?? rows)?.filter((r) => r.status !== "Igual") ?? [];
   const errors = issues.filter((x) => x[1] === "Error");
   const summary =
     reports.map((r) => r.country).join(" / ") +
@@ -153,11 +156,16 @@ export default function Results({ result }: { result: Result }) {
     " errores · " +
     issues.filter((x) => x[1] === "Advertencia").length +
     " advertencias" +
-    (rows ? " · " + diff.length + " diferencias" : "");
+    (rows
+      ? " · " +
+        diff.filter((r) => r.status !== "Vinculado").length +
+        (fiscal ? " diferencias fiscales" : " diferencias")
+      : "");
   const messages = [
     ...states.map((s) => s.file + " · " + s.text),
     ...statusRows.map((x) => x.join(" · ")),
     ...issues.map((x) => x.filter(Boolean).join(" · ")),
+    ...details.map((v) => v.join(" · ")),
     ...diff.map((r) => values(r).join(" · ")),
   ];
   return (
@@ -185,7 +193,13 @@ export default function Results({ result }: { result: Result }) {
                   v,
                 ]),
               ),
-              ...(rows ? [columns, ...rows.map(values)] : []),
+              ...details,
+              ...(fiscal
+                ? [["Comparación fiscal"], columns, ...fiscal.map(values)]
+                : []),
+              ...(rows
+                ? [["Comparación estructural"], columns, ...rows.map(values)]
+                : []),
             ])
           }
         >
@@ -207,7 +221,7 @@ export default function Results({ result }: { result: Result }) {
         </button>
         <span role="status">{copied}</span>
       </div>
-      {reports.some((r) => r.arca) ? (
+      {reports.some((r) => r.arca || r.sifen) ? (
         <Diagnostics reports={reports} />
       ) : (
         <section>
@@ -229,7 +243,33 @@ export default function Results({ result }: { result: Result }) {
           ))}
         </section>
       )}
-      {rows && <Table rows={rows} />}
+      {fiscal && (
+        <>
+          <h3 className="mt-6">Comparación fiscal · SIFEN</h3>
+          <p>
+            Los metadatos y contenedores se muestran en la comparación
+            estructural. Una diferencia esperable requiere revisar el alcance de
+            la nota.
+          </p>
+          <Table rows={fiscal} />
+        </>
+      )}
+      {reports.map(
+        (r, i) =>
+          r.sifen && (
+            <SifenDetails
+              key={i}
+              data={r.sifen}
+              label={compared ? (i ? "Comparado" : "Original") : "Paraguay"}
+            />
+          ),
+      )}
+      {rows && (
+        <>
+          <h3 className="mt-6">Comparación estructural</h3>
+          <Table rows={rows} />
+        </>
+      )}
       {reports.map((r, i) => (
         <div key={i}>
           <h3 className="mt-6">

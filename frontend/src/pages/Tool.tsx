@@ -57,7 +57,7 @@ export default function Tool({
       </p>
       {!pair && (
         <>
-          <ArcaCatalog /> <ArcaCatalog sifen />
+          <ArcaCatalog /> <ArcaCatalog sifen /> <ArcaCatalog sii />
         </>
       )}
       <div className={"grid gap-4 my-6 " + (pair ? "md:grid-cols-2" : "")}>

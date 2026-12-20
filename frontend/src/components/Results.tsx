@@ -1,3 +1,4 @@
+import { SiiDetails, siiRows } from "./SiiDetails";
 import {
   outcomes,
   Diagnostics,
@@ -146,7 +147,10 @@ export default function Results({ result }: { result: Result }) {
         ]) ?? [],
   );
   const fiscal = result.fiscal;
-  const details = reports.flatMap((r, i) => sifenRows(r, i));
+  const details = reports.flatMap((r, i) => [
+    ...sifenRows(r, i),
+    ...siiRows(r, i),
+  ]);
   const diff = (fiscal ?? rows)?.filter((r) => r.status !== "Igual") ?? [];
   const errors = issues.filter((x) => x[1] === "Error");
   const summary =
@@ -221,7 +225,7 @@ export default function Results({ result }: { result: Result }) {
         </button>
         <span role="status">{copied}</span>
       </div>
-      {reports.some((r) => r.arca || r.sifen) ? (
+      {reports.some((r) => r.arca || r.sifen || r.sii) ? (
         <Diagnostics reports={reports} />
       ) : (
         <section>
@@ -243,9 +247,21 @@ export default function Results({ result }: { result: Result }) {
           ))}
         </section>
       )}
+      {reports.map(
+        (r, i) =>
+          r.sii && (
+            <SiiDetails
+              key={i}
+              data={r.sii}
+              label={i ? "Comparado" : "Original"}
+            />
+          ),
+      )}
       {fiscal && (
         <>
-          <h3 className="mt-6">Comparación fiscal · SIFEN</h3>
+          <h3 className="mt-6">
+            Comparación fiscal · {reports[0].sii ? "SII" : "SIFEN"}
+          </h3>
           <p>
             Los metadatos y contenedores se muestran en la comparación
             estructural. Una diferencia esperable requiere revisar el alcance de

@@ -138,6 +138,49 @@ try {
     );
     console.log("SIFEN", title);
   }
+  await page.goto("http://localhost:5173");
+  await page.getByText("Analizar XML", { exact: true }).click();
+  await page.getByText("Consultar códigos de SII").click();
+  await page.getByLabel("Buscar código SII").fill("RSC");
+  await page.locator(".catalog").getByText("RSC · Error").first().waitFor();
+  await page.getByText("Cerrar catálogo").click();
+  for (const [file, marker] of [
+    ["rut", "dígito verificador incorrecto"],
+    ["iva", "IVA · MntNeto"],
+    ["folio", "Folio fuera del rango CAF"],
+    ["ted", "TED inconsistente"],
+    ["compra", "Impuestos y retenciones"],
+    ["firma", "perfil XMLDSig"],
+    ["resultados", "XSD conforme"],
+    ["exportacion", "9000000"],
+  ]) {
+    await page
+      .locator("input[type=file]")
+      .setInputFiles("public/examples/cl-" + file + ".xml");
+    await page.getByText("Analizar XML", { exact: true }).click();
+    await page.getByText(marker).first().waitFor();
+    const dl = page.waitForEvent("download");
+    await page.getByText("Exportar CSV").click();
+    assert(
+      (await readFile(await (await dl).path(), "utf8")).includes(
+        file === "compra" ? "MontoImp" : marker,
+      ),
+    );
+    await page.getByText("Copiar resumen y errores").click();
+    await page.getByText("Copiado", { exact: true }).waitFor();
+    assert(
+      await page.evaluate(() => document.documentElement.scrollWidth <= 375),
+      file,
+    );
+    console.log("SII", file);
+  }
+  await page.goto("http://localhost:5173");
+  await page.getByText("Nota y factura de Chile", { exact: true }).click();
+  await page.getByText("Comparación fiscal · SII").waitFor();
+  await page.getByText("Comparación estructural", { exact: true }).waitFor();
+  assert(
+    await page.evaluate(() => document.documentElement.scrollWidth <= 375),
+  );
 } finally {
   await browser.close();
 }

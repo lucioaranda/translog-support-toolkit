@@ -1,0 +1,53 @@
+<EnvioBOLETA xmlns="http://www.sii.cl/SiiDte" version="1.0">
+  <SetDTE ID="Lote">
+    <Caratula version="1.0">
+      <RutEmisor>11111111-1</RutEmisor>
+      <RutEnvia>11111111-1</RutEnvia>
+      <RutReceptor>22222222-2</RutReceptor>
+      <FchResol>2024-01-01</FchResol>
+      <NroResol>1</NroResol>
+      <TmstFirmaEnv>2025-01-01T12:01:00</TmstFirmaEnv>
+      <SubTotDTE>
+        <TpoDTE>41</TpoDTE>
+        <NroDTE>1</NroDTE>
+      </SubTotDTE>
+    </Caratula>
+    <DTE xmlns="http://www.sii.cl/SiiDte" version="1.0">
+      <Documento ID="D41F1">
+        <Encabezado>
+          <IdDoc>
+            <TipoDTE>41</TipoDTE>
+            <Folio>1</Folio>
+            <FchEmis>2025-01-01</FchEmis>
+            <IndServicio>3</IndServicio>
+          </IdDoc>
+          <Emisor>
+            <RUTEmisor>11111111-1</RUTEmisor>
+            <RznSocEmisor>Demo</RznSocEmisor>
+            <GiroEmisor>Pruebas</GiroEmisor>
+          </Emisor>
+          <Receptor>
+            <RUTRecep>22222222-2</RUTRecep>
+            <RznSocRecep>Cliente Demo</RznSocRecep>
+          </Receptor>
+          <Totales>
+            <MntExe>10000</MntExe>
+            <MntTotal>10000</MntTotal>
+          </Totales>
+        </Encabezado>
+        <Detalle>
+          <NroLinDet>1</NroLinDet>
+          <CdgItem>
+            <TpoCodigo>INT1</TpoCodigo>
+            <VlrCodigo>P1</VlrCodigo>
+          </CdgItem>
+          <IndExe>1</IndExe>
+          <NmbItem>Producto Demo</NmbItem>
+          <QtyItem>1</QtyItem>
+          <PrcItem>10000</PrcItem>
+          <MontoItem>10000</MontoItem>
+        </Detalle>
+      </Documento>
+    </DTE>
+  </SetDTE>
+</EnvioBOLETA>

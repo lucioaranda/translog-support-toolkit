@@ -45,6 +45,9 @@ const cases = [
     "py-factura",
   ],
   ["py", "Paraguay", "SIFEN", "Lote con resultados mixtos", "py-lote"],
+  ["cl", "Chile", "SII", "Folio fuera del CAF", "cl-folio"],
+  ["cl", "Chile", "SII", "Nota y factura de Chile", "cl-parcial", "cl-factura"],
+  ["cl", "Chile", "SII", "Exportación a pesos", "cl-exportacion"],
 ];
 export default function Home({
   go,

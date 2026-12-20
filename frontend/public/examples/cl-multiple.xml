@@ -1,0 +1,92 @@
+<EnvioDTE xmlns="http://www.sii.cl/SiiDte" version="1.0">
+  <SetDTE ID="Lote">
+    <Caratula version="1.0">
+      <RutEmisor>11111111-1</RutEmisor>
+      <RutEnvia>11111111-1</RutEnvia>
+      <RutReceptor>22222222-2</RutReceptor>
+      <FchResol>2024-01-01</FchResol>
+      <NroResol>1</NroResol>
+      <TmstFirmaEnv>2025-01-01T12:01:00</TmstFirmaEnv>
+      <SubTotDTE>
+        <TpoDTE>33</TpoDTE>
+        <NroDTE>2</NroDTE>
+      </SubTotDTE>
+    </Caratula>
+    <DTE xmlns="http://www.sii.cl/SiiDte" version="1.0">
+      <Documento ID="D33F1">
+        <Encabezado>
+          <IdDoc>
+            <TipoDTE>33</TipoDTE>
+            <Folio>1</Folio>
+            <FchEmis>2025-01-01</FchEmis>
+          </IdDoc>
+          <Emisor>
+            <RUTEmisor>11111111-1</RUTEmisor>
+            <RznSoc>Demo</RznSoc>
+            <GiroEmis>Pruebas</GiroEmis>
+            <Acteco>123456</Acteco>
+          </Emisor>
+          <Receptor>
+            <RUTRecep>22222222-2</RUTRecep>
+            <RznSocRecep>Cliente Demo</RznSocRecep>
+          </Receptor>
+          <Totales>
+            <MntNeto>10000</MntNeto>
+            <TasaIVA>19</TasaIVA>
+            <IVA>1900</IVA>
+            <MntTotal>11900</MntTotal>
+          </Totales>
+        </Encabezado>
+        <Detalle>
+          <NroLinDet>1</NroLinDet>
+          <CdgItem>
+            <TpoCodigo>INT1</TpoCodigo>
+            <VlrCodigo>P1</VlrCodigo>
+          </CdgItem>
+          <NmbItem>Producto Demo</NmbItem>
+          <QtyItem>1</QtyItem>
+          <PrcItem>10000</PrcItem>
+          <MontoItem>10000</MontoItem>
+        </Detalle>
+      </Documento>
+    </DTE>
+    <DTE xmlns="http://www.sii.cl/SiiDte" version="1.0">
+      <Documento ID="D33F2">
+        <Encabezado>
+          <IdDoc>
+            <TipoDTE>33</TipoDTE>
+            <Folio>2</Folio>
+            <FchEmis>2025-01-01</FchEmis>
+          </IdDoc>
+          <Emisor>
+            <RUTEmisor>11111111-1</RUTEmisor>
+            <RznSoc>Demo</RznSoc>
+            <GiroEmis>Pruebas</GiroEmis>
+            <Acteco>123456</Acteco>
+          </Emisor>
+          <Receptor>
+            <RUTRecep>22222222-2</RUTRecep>
+            <RznSocRecep>Cliente Demo</RznSocRecep>
+          </Receptor>
+          <Totales>
+            <MntNeto>5000</MntNeto>
+            <TasaIVA>19</TasaIVA>
+            <IVA>950</IVA>
+            <MntTotal>5950</MntTotal>
+          </Totales>
+        </Encabezado>
+        <Detalle>
+          <NroLinDet>1</NroLinDet>
+          <CdgItem>
+            <TpoCodigo>INT1</TpoCodigo>
+            <VlrCodigo>P1</VlrCodigo>
+          </CdgItem>
+          <NmbItem>Producto Demo</NmbItem>
+          <QtyItem>1</QtyItem>
+          <PrcItem>5000</PrcItem>
+          <MontoItem>5000</MontoItem>
+        </Detalle>
+      </Documento>
+    </DTE>
+  </SetDTE>
+</EnvioDTE>

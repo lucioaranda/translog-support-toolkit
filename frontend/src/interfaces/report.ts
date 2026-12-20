@@ -1,5 +1,6 @@
 export interface Report {
   country: string;
+  sii?: SiiData;
   sifen?: SifenData;
   data: Record<string, string>;
   issues: Issue[];
@@ -58,7 +59,7 @@ export interface CatalogItem {
   guide: { cause: string; recommendation: string };
   source: string;
 }
-type Fields = Record<string, string>;
+export type Fields = Record<string, string>;
 export interface SifenData {
   documents: {
     version: string;
@@ -81,5 +82,18 @@ export interface SifenData {
     date: string;
     scope: string;
     outcome: string;
+  }[];
+}
+export interface SiiData {
+  results: Fields[];
+  documents: {
+    number: string;
+    type: string;
+    data: Fields;
+    items: Fields[];
+    taxes: Fields[];
+    links: Fields[];
+    checks: string[];
+    skipped: string[];
   }[];
 }

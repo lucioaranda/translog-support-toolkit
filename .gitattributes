@@ -1,1 +1,3 @@
 backend/Schemas/Paraguay/150/*.xsd -text -diff
+backend/Schemas/Chile/*.xsd -text -diff
+backend/Schemas/Chile/Recibos/*.xsd -text -diff

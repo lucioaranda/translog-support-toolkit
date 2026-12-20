@@ -1,0 +1,952 @@
+[
+  {
+    "code": "0",
+    "scope": "Recepción de envío",
+    "fields": "EstadoRecepEnv",
+    "description": "Envío Recibido Conforme.",
+    "page": 7,
+    "category": "Intercambio",
+    "level": "Información",
+    "source": "formato_ic"
+  },
+  {
+    "code": "1",
+    "scope": "Recepción de envío",
+    "fields": "EstadoRecepEnv",
+    "description": "Envío Rechazado – Error de Schema",
+    "page": 7,
+    "category": "Intercambio",
+    "level": "Error",
+    "source": "formato_ic"
+  },
+  {
+    "code": "2",
+    "scope": "Recepción de envío",
+    "fields": "EstadoRecepEnv",
+    "description": "Envío Rechazado - Error de Firma",
+    "page": 7,
+    "category": "Intercambio",
+    "level": "Error",
+    "source": "formato_ic"
+  },
+  {
+    "code": "3",
+    "scope": "Recepción de envío",
+    "fields": "EstadoRecepEnv RUTRecep",
+    "description": "Envío Rechazado - RUT Receptor No Corresponde",
+    "page": 7,
+    "category": "Intercambio",
+    "level": "Error",
+    "source": "formato_ic"
+  },
+  {
+    "code": "90",
+    "scope": "Recepción de envío",
+    "fields": "EstadoRecepEnv",
+    "description": "Envío Rechazado - Archivo Repetido",
+    "page": 7,
+    "category": "Intercambio",
+    "level": "Error",
+    "source": "formato_ic"
+  },
+  {
+    "code": "91",
+    "scope": "Recepción de envío",
+    "fields": "EstadoRecepEnv",
+    "description": "Envío Rechazado - Archivo Ilegible",
+    "page": 7,
+    "category": "Intercambio",
+    "level": "Error",
+    "source": "formato_ic"
+  },
+  {
+    "code": "99",
+    "scope": "Recepción de envío",
+    "fields": "EstadoRecepEnv",
+    "description": "Envío Rechazado – Otros",
+    "page": 7,
+    "category": "Intercambio",
+    "level": "Error",
+    "source": "formato_ic"
+  },
+  {
+    "code": "0",
+    "scope": "Recepción DTE",
+    "fields": "EstadoRecepDTE",
+    "description": "DTE Recibido OK",
+    "page": 8,
+    "category": "Intercambio",
+    "level": "Información",
+    "source": "formato_ic"
+  },
+  {
+    "code": "1",
+    "scope": "Recepción DTE",
+    "fields": "EstadoRecepDTE",
+    "description": "DTE No Recibido - Error de Firma",
+    "page": 8,
+    "category": "Intercambio",
+    "level": "Error",
+    "source": "formato_ic"
+  },
+  {
+    "code": "2",
+    "scope": "Recepción DTE",
+    "fields": "EstadoRecepDTE RUTEmisor",
+    "description": "DTE No Recibido - Error en RUT Emisor",
+    "page": 8,
+    "category": "Intercambio",
+    "level": "Error",
+    "source": "formato_ic"
+  },
+  {
+    "code": "3",
+    "scope": "Recepción DTE",
+    "fields": "EstadoRecepDTE RUTRecep",
+    "description": "DTE No Recibido - Error en RUT Receptor",
+    "page": 8,
+    "category": "Intercambio",
+    "level": "Error",
+    "source": "formato_ic"
+  },
+  {
+    "code": "4",
+    "scope": "Recepción DTE",
+    "fields": "EstadoRecepDTE",
+    "description": "DTE No Recibido - DTE Repetido",
+    "page": 8,
+    "category": "Intercambio",
+    "level": "Error",
+    "source": "formato_ic"
+  },
+  {
+    "code": "99",
+    "scope": "Recepción DTE",
+    "fields": "EstadoRecepDTE",
+    "description": "DTE No Recibido - Otros",
+    "page": 8,
+    "category": "Intercambio",
+    "level": "Error",
+    "source": "formato_ic"
+  },
+  {
+    "code": "0",
+    "scope": "Resultado comercial DTE",
+    "fields": "EstadoDTE",
+    "description": "DTE Aceptado OK",
+    "page": 9,
+    "category": "Intercambio",
+    "level": "Información",
+    "source": "formato_ic"
+  },
+  {
+    "code": "1",
+    "scope": "Resultado comercial DTE",
+    "fields": "EstadoDTE",
+    "description": "DTE Aceptado con Discrepancia.",
+    "page": 9,
+    "category": "Intercambio",
+    "level": "Observación",
+    "source": "formato_ic"
+  },
+  {
+    "code": "2",
+    "scope": "Resultado comercial DTE",
+    "fields": "EstadoDTE",
+    "description": "DTE Rechazado",
+    "page": 9,
+    "category": "Intercambio",
+    "level": "Error",
+    "source": "formato_ic"
+  },
+  {
+    "code": "RSC",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "Rechazado por Error en Schema",
+    "page": 12,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "SOK",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "Schema Validado",
+    "page": 12,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_envio"
+  },
+  {
+    "code": "CRT",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "Carátula OK",
+    "page": 12,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_envio"
+  },
+  {
+    "code": "RFR",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA Signature SetDTE",
+    "description": "Rechazado por Error en Firma",
+    "page": 12,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "FOK",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "Firma de Envió Validada",
+    "page": 12,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_envio"
+  },
+  {
+    "code": "PDR",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "Envió en Proceso",
+    "page": 12,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_envio"
+  },
+  {
+    "code": "RCT",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA Caratula RutEmisor SubTotDTE",
+    "description": "Rechazado por Error en Carátula",
+    "page": 12,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "EPR",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "Envió Procesado",
+    "page": 12,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_envio"
+  },
+  {
+    "code": "05",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "Error: RETORNO DATOS",
+    "page": 18,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-3",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR : RUT USUARIO NO EXISTE",
+    "page": 20,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-4",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR : OBTENCIÓN DE DATOS",
+    "page": 20,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-5",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR : RETORNO DE DATOS",
+    "page": 20,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-6",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR :USUARIO NO AUTORIZADO",
+    "page": 20,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-7",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR: RETORNO DATOS",
+    "page": 20,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-8",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR: RETORNO DE DATOS",
+    "page": 21,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-9",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR: RETORNO DE DATOS",
+    "page": 21,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-10",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR: VALIDA RUT",
+    "page": 21,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-12",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR: RETORNO DATOS",
+    "page": 21,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-13",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR: RUT USUARIO",
+    "page": 22,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-14",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR: XML RETORNO",
+    "page": 22,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "002",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "TOKEN+INACTIVO",
+    "page": 22,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "003",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "NO+EXISTE",
+    "page": 22,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "001",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "COOKIE INACTIVO",
+    "page": 22,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "DOK",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA_ESTADO GLOSA_ERR",
+    "description": "Documento Recibido por el SII. Datos Coinciden con los Registrados.",
+    "page": 13,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "DNK",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA_ESTADO GLOSA_ERR",
+    "description": "Documento Recibido por el SII pero Datos NO Coinciden con los registrados.",
+    "page": 13,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "FAU",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA_ESTADO GLOSA_ERR",
+    "description": "Documento No Recibido por el SII.",
+    "page": 13,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "FNA",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA_ESTADO GLOSA_ERR",
+    "description": "Documento No Autorizado.",
+    "page": 13,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "FAN",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA_ESTADO GLOSA_ERR",
+    "description": "Documento Anulado.",
+    "page": 13,
+    "category": "Consulta de estado",
+    "level": "Observación",
+    "source": "estado_dte"
+  },
+  {
+    "code": "EMP",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA_ESTADO GLOSA_ERR",
+    "description": "Empresa no autorizada a Emitir Documentos Tributarios Electrónicos",
+    "page": 13,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "TMD",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA_ESTADO GLOSA_ERR",
+    "description": "Existe Nota de Debito que Modifica Texto Documento.",
+    "page": 13,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "TMC",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA_ESTADO GLOSA_ERR",
+    "description": "Existe Nota de Crédito que Modifica Textos Documento.",
+    "page": 13,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "MMD",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA_ESTADO GLOSA_ERR",
+    "description": "Existe Nota de Debito que Modifica Montos Documento.",
+    "page": 13,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "MMC",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA_ESTADO GLOSA_ERR",
+    "description": "Existe Nota de Crédito que Modifica Montos Documento.",
+    "page": 13,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "AND",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA_ESTADO GLOSA_ERR",
+    "description": "Existe Nota de Debito que Anula Documento",
+    "page": 13,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "ANC",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA_ESTADO GLOSA_ERR",
+    "description": "Existe Nota de Crédito que Anula Documento",
+    "page": 13,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "002",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA",
+    "description": "TOKEN+INACTIVO",
+    "page": 23,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "003",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA",
+    "description": "NO+EXISTE",
+    "page": 23,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "001",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA",
+    "description": "COOKIE INACTIVO",
+    "page": 23,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "-1",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR RETORNO CAMPO ESTADO, NO EXISTE",
+    "page": 23,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "-2",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR RETORNO",
+    "page": 23,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "-3",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR RETORNO",
+    "page": 24,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "0",
+    "scope": "Recepción técnica",
+    "fields": "STATUS TRACKID DETAIL ERROR",
+    "description": "Upload OK",
+    "page": 8,
+    "category": "Envío de documentos",
+    "level": "Información",
+    "source": "envio"
+  },
+  {
+    "code": "1",
+    "scope": "Recepción técnica",
+    "fields": "STATUS TRACKID DETAIL ERROR",
+    "description": "El Sender no tiene permiso para enviar",
+    "page": 8,
+    "category": "Envío de documentos",
+    "level": "Error",
+    "source": "envio"
+  },
+  {
+    "code": "2",
+    "scope": "Recepción técnica",
+    "fields": "STATUS TRACKID DETAIL ERROR",
+    "description": "Error en tamaño del archivo (muy grande o muy chico)",
+    "page": 8,
+    "category": "Envío de documentos",
+    "level": "Error",
+    "source": "envio"
+  },
+  {
+    "code": "3",
+    "scope": "Recepción técnica",
+    "fields": "STATUS TRACKID DETAIL ERROR",
+    "description": "Archivo cortado (tamaño <> al parámetro size)",
+    "page": 8,
+    "category": "Envío de documentos",
+    "level": "Error",
+    "source": "envio"
+  },
+  {
+    "code": "5",
+    "scope": "Recepción técnica",
+    "fields": "STATUS TRACKID DETAIL ERROR",
+    "description": "No está autenticado",
+    "page": 8,
+    "category": "Envío de documentos",
+    "level": "Error",
+    "source": "envio"
+  },
+  {
+    "code": "6",
+    "scope": "Recepción técnica",
+    "fields": "STATUS TRACKID DETAIL ERROR",
+    "description": "Empresa no autorizada a enviar archivos",
+    "page": 8,
+    "category": "Envío de documentos",
+    "level": "Error",
+    "source": "envio"
+  },
+  {
+    "code": "7",
+    "scope": "Recepción técnica",
+    "fields": "STATUS TRACKID DETAIL ERROR",
+    "description": "Esquema Invalido",
+    "page": 8,
+    "category": "Envío de documentos",
+    "level": "Error",
+    "source": "envio"
+  },
+  {
+    "code": "8",
+    "scope": "Recepción técnica",
+    "fields": "STATUS TRACKID DETAIL ERROR",
+    "description": "Firma del Documento",
+    "page": 8,
+    "category": "Envío de documentos",
+    "level": "Error",
+    "source": "envio"
+  },
+  {
+    "code": "9",
+    "scope": "Recepción técnica",
+    "fields": "STATUS TRACKID DETAIL ERROR",
+    "description": "Sistema Bloqueado",
+    "page": 8,
+    "category": "Envío de documentos",
+    "level": "Error",
+    "source": "envio"
+  },
+  {
+    "code": "-1",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR: RETORNO CAMPO ESTADO, NO EXISTE",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-2",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR RETORNO",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-11",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "ERR_CODE, SQL_CODE, SRV_CODE",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "SDK",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "Schema Validado",
+    "page": 17,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_envio"
+  },
+  {
+    "code": "PRD",
+    "scope": "QueryEstUp",
+    "fields": "ESTADO GLOSA",
+    "description": "Error Retorno Datos",
+    "page": 18,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "-4",
+    "scope": "QueryEstDte",
+    "fields": "ESTADO GLOSA",
+    "description": "ERROR RETORNO.",
+    "page": 17,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "0",
+    "scope": "QueryEstUp · SRV_CODE",
+    "fields": "SRV_CODE",
+    "description": "Todo Ok",
+    "page": 14,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_envio"
+  },
+  {
+    "code": "1",
+    "scope": "QueryEstUp · SRV_CODE",
+    "fields": "SRV_CODE",
+    "description": "Error en Entrada",
+    "page": 14,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "2",
+    "scope": "QueryEstUp · SRV_CODE",
+    "fields": "SRV_CODE",
+    "description": "Error SQL",
+    "page": 14,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "0",
+    "scope": "QueryEstUp · SQL_CODE",
+    "fields": "SQL_CODE",
+    "description": "Schema Validado",
+    "page": 14,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_envio"
+  },
+  {
+    "code": "0",
+    "scope": "QueryEstUp · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Se retorna el estado",
+    "page": 14,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_envio"
+  },
+  {
+    "code": "1",
+    "scope": "QueryEstUp · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "El envío no es de la Empresa, faltan parámetros de entrada.",
+    "page": 14,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "2",
+    "scope": "QueryEstUp · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Error de Proceso",
+    "page": 14,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_envio"
+  },
+  {
+    "code": "0",
+    "scope": "QueryEstDte · SRV_CODE",
+    "fields": "SRV_CODE",
+    "description": "Todo Ok",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "1",
+    "scope": "QueryEstDte · SRV_CODE",
+    "fields": "SRV_CODE",
+    "description": "Error en Entrada",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "2",
+    "scope": "QueryEstDte · SRV_CODE",
+    "fields": "SRV_CODE",
+    "description": "Error SQL",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "0",
+    "scope": "QueryEstDte · SQL_CODE",
+    "fields": "SQL_CODE",
+    "description": "Schema Validado",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "0",
+    "scope": "QueryEstDte · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Documento Recibido por el SII. Datos Coinciden con los Registrados.",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "1",
+    "scope": "QueryEstDte · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Documento Recibido por el SII pero Datos NO Coinciden con los registrados.",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "3",
+    "scope": "QueryEstDte · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Documento No Recibido por el SII.",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "4",
+    "scope": "QueryEstDte · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Documento No Autorizado.",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "5",
+    "scope": "QueryEstDte · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Documento Anulado.",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "6",
+    "scope": "QueryEstDte · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Empresa no autorizada a Emitir Documentos Tributarios Electrónicos",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Error",
+    "source": "estado_dte"
+  },
+  {
+    "code": "10",
+    "scope": "QueryEstDte · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Existe Nota de Debito que Modifica Texto Documento.",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "11",
+    "scope": "QueryEstDte · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Existe Nota de Crédito que Modifica Textos Documento.",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "12",
+    "scope": "QueryEstDte · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Existe Nota de Debito que Modifica Montos Documento.",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "13",
+    "scope": "QueryEstDte · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Existe Nota de Crédito que Modifica Montos Documento.",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "14",
+    "scope": "QueryEstDte · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Existe Nota de Debito que Anula Documento",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  },
+  {
+    "code": "15",
+    "scope": "QueryEstDte · ERR_CODE",
+    "fields": "ERR_CODE",
+    "description": "Existe Nota de Crédito que Anula Documento",
+    "page": 15,
+    "category": "Consulta de estado",
+    "level": "Información",
+    "source": "estado_dte"
+  }
+]

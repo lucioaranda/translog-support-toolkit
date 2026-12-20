@@ -1,0 +1,6 @@
+<SII:RESPUESTA xmlns:SII="http://www.sii.cl/XMLSchema">
+  <SII:RESP_HDR>
+    <ESTADO>RSC</ESTADO>
+    <GLOSA>Rechazado por Error en Schema</GLOSA>
+  </SII:RESP_HDR>
+</SII:RESPUESTA>

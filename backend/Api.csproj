@@ -2,5 +2,5 @@
 <PropertyGroup><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
 <ItemGroup><PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2"/></ItemGroup>
 <ItemGroup><Content Update="Catalogs/**/*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
-<ItemGroup><Content Include="Schemas/Paraguay/150/*.xsd" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><Content Include="Schemas/Paraguay/150/*.xsd;Schemas/Chile/**/*.xsd" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
 </Project>

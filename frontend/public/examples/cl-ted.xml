@@ -1,0 +1,70 @@
+<DTE xmlns="http://www.sii.cl/SiiDte" version="1.0">
+  <Documento ID="D33F1">
+    <Encabezado>
+      <IdDoc>
+        <TipoDTE>33</TipoDTE>
+        <Folio>1</Folio>
+        <FchEmis>2025-01-01</FchEmis>
+      </IdDoc>
+      <Emisor>
+        <RUTEmisor>11111111-1</RUTEmisor>
+        <RznSoc>Demo</RznSoc>
+        <GiroEmis>Pruebas</GiroEmis>
+        <Acteco>123456</Acteco>
+      </Emisor>
+      <Receptor>
+        <RUTRecep>22222222-2</RUTRecep>
+        <RznSocRecep>Cliente Demo</RznSocRecep>
+      </Receptor>
+      <Totales>
+        <MntNeto>10000</MntNeto>
+        <TasaIVA>19</TasaIVA>
+        <IVA>1900</IVA>
+        <MntTotal>11900</MntTotal>
+      </Totales>
+    </Encabezado>
+    <Detalle>
+      <NroLinDet>1</NroLinDet>
+      <CdgItem>
+        <TpoCodigo>INT1</TpoCodigo>
+        <VlrCodigo>P1</VlrCodigo>
+      </CdgItem>
+      <NmbItem>Producto Demo</NmbItem>
+      <QtyItem>1</QtyItem>
+      <PrcItem>10000</PrcItem>
+      <MontoItem>10000</MontoItem>
+    </Detalle>
+    <TED version="1.0">
+      <DD>
+        <RE>11111111-1</RE>
+        <TD>33</TD>
+        <F>1</F>
+        <FE>2025-01-01</FE>
+        <RR>22222222-2</RR>
+        <RSR>Cliente Demo</RSR>
+        <MNT>1</MNT>
+        <IT1>Producto Demo</IT1>
+        <CAF version="1.0">
+          <DA>
+            <RE>11111111-1</RE>
+            <RS>Demo</RS>
+            <TD>33</TD>
+            <RNG>
+              <D>1</D>
+              <H>10</H>
+            </RNG>
+            <FA>2024-12-01</FA>
+            <RSAPK>
+              <M>AQ==</M>
+              <E>Aw==</E>
+            </RSAPK>
+            <IDK>1</IDK>
+          </DA>
+          <FRMA algoritmo="SHA1withRSA">AA==</FRMA>
+        </CAF>
+        <TSTED>2025-01-01T12:00:00</TSTED>
+      </DD>
+      <FRMT algoritmo="SHA1withRSA">AA==</FRMT>
+    </TED>
+  </Documento>
+</DTE>

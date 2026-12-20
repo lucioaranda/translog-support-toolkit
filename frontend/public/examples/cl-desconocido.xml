@@ -1,0 +1,6 @@
+<SII:RESPUESTA xmlns:SII="http://www.sii.cl/XMLSchema">
+  <SII:RESP_HDR>
+    <ESTADO>DEMO</ESTADO>
+    <GLOSA>Mensaje de prueba</GLOSA>
+  </SII:RESP_HDR>
+</SII:RESPUESTA>

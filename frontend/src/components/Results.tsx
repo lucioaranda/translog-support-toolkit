@@ -1,3 +1,4 @@
+import { DgiDetails, dgiRows } from "./DgiDetails";
 import { SiiDetails, siiRows } from "./SiiDetails";
 import {
   outcomes,
@@ -150,6 +151,7 @@ export default function Results({ result }: { result: Result }) {
   const details = reports.flatMap((r, i) => [
     ...sifenRows(r, i),
     ...siiRows(r, i),
+    ...dgiRows(r, i),
   ]);
   const diff = (fiscal ?? rows)?.filter((r) => r.status !== "Igual") ?? [];
   const errors = issues.filter((x) => x[1] === "Error");
@@ -225,7 +227,7 @@ export default function Results({ result }: { result: Result }) {
         </button>
         <span role="status">{copied}</span>
       </div>
-      {reports.some((r) => r.arca || r.sifen || r.sii) ? (
+      {reports.some((r) => r.arca || r.sifen || r.sii || r.dgi) ? (
         <Diagnostics reports={reports} />
       ) : (
         <section>
@@ -257,10 +259,14 @@ export default function Results({ result }: { result: Result }) {
             />
           ),
       )}
+      {reports.map((r, i) => (
+        <DgiDetails key={i} report={r} i={i} />
+      ))}
       {fiscal && (
         <>
           <h3 className="mt-6">
-            Comparación fiscal · {reports[0].sii ? "SII" : "SIFEN"}
+            Comparación fiscal ·{" "}
+            {reports[0].dgi ? "DGI" : reports[0].sii ? "SII" : "SIFEN"}
           </h3>
           <p>
             Los metadatos y contenedores se muestran en la comparación

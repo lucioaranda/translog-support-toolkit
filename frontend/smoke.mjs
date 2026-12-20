@@ -181,6 +181,54 @@ try {
   assert(
     await page.evaluate(() => document.documentElement.scrollWidth <= 375),
   );
+
+  await page.goto("http://localhost:5173");
+  await page.getByText("Analizar XML", { exact: true }).click();
+  await page.getByText("Consultar códigos de DGI").click();
+  await page.getByLabel("Buscar código DGI").fill("E04");
+  await page
+    .locator(".catalog")
+    .getByText(/no se corresponden con el CAE/)
+    .first()
+    .waitFor();
+  await page.getByText("Cerrar catálogo").click();
+  for (const [name, marker] of [
+    ["errores", "RUT ausente"],
+    ["sobre", "Nota de Crédito de e-Factura"],
+    ["mixto-ack", "Comprobante Rechazado"],
+  ]) {
+    await page.goto("http://localhost:5173");
+    await page.getByText("Analizar XML", { exact: true }).click();
+    await page
+      .locator("input[type=file]")
+      .setInputFiles("public/examples/uy-" + name + ".xml");
+    await page.getByText("Analizar XML", { exact: true }).click();
+    await page.getByText(marker).first().waitFor();
+    if (name === "errores") {
+      await page.getByLabel("category").selectOption("CAE");
+      await page.getByText("Número fuera del rango declarado").waitFor();
+      const downloading = page.waitForEvent("download");
+      await page.getByText("Exportar CSV").click();
+      assert(
+        (await readFile(await (await downloading).path(), "utf8")).includes(
+          "Diferencia en MntIVATasaBasica",
+        ),
+      );
+      await page.getByText("Copiar resumen y errores").click();
+      await page.getByText("Copiado", { exact: true }).waitFor();
+    }
+    assert(
+      await page.evaluate(() => document.documentElement.scrollWidth <= 375),
+      name,
+    );
+  }
+  await page.goto("http://localhost:5173");
+  await page
+    .getByText("Factura y nota parcial de Uruguay", { exact: true })
+    .click();
+  await page.getByText("Comparación fiscal · DGI").waitFor();
+  await page.getByText("Vinculado", { exact: true }).first().waitFor();
+  console.log("DGI · catálogo, CFE, filtros, acuse, sobre y nota");
 } finally {
   await browser.close();
 }

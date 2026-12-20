@@ -48,10 +48,11 @@ export async function searchCatalog(
   signal: AbortSignal,
   sifen = false,
   sii = false,
+  dgi = false,
 ): Promise<CatalogItem[]> {
   const res = await fetch(
     "/api/" +
-      (sii ? "sii" : sifen ? "sifen" : "arca") +
+      (dgi ? "dgi" : sii ? "sii" : sifen ? "sifen" : "arca") +
       "/errors?q=" +
       encodeURIComponent(q),
     {

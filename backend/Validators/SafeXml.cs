@@ -22,6 +22,14 @@ public static class SafeXml
                 if (response.Name.LocalName != "RESPUESTA" || response.Nodes("getEstUpReturn", "getEstDteReturn").Any()) throw new InvalidDataException("Respuesta SOAP no admitida.");
                 payload.ReplaceNodes(response);
             }
+            // SOAP DGI transporta el sobre o acuse como texto o CDATA.
+            foreach (var payload in root.Descendants(XName.Get("xmlData", "http://dgi.gub.uy")).Where(x => !x.HasElements && x.Value.TrimStart().StartsWith("<")).ToArray())
+            {
+                using var inner = XmlReader.Create(new StringReader(payload.Value.Trim()), new XmlReaderSettings { XmlResolver = null, DtdProcessing = DtdProcessing.Prohibit, MaxCharactersInDocument = 2097152, IgnoreComments = true, IgnoreProcessingInstructions = true });
+                var content = XElement.Load(inner, LoadOptions.SetLineInfo);
+                if (content.DescendantsAndSelf().Attributes().Any(a => a.Name.LocalName.Length > 128 || (a.IsNamespaceDeclaration && a.Value.Length > 512)) || content.Descendants(payload.Name).Any()) throw new InvalidDataException("Contenido SOAP DGI no admitido.");
+                payload.ReplaceNodes(content);
+            }
             int count = 0;
             foreach (var node in root.DescendantsAndSelf())
             {
@@ -29,6 +37,7 @@ public static class SafeXml
                     throw new InvalidDataException("El XML supera los límites de complejidad.");
             }
             if (root.DescendantsAndSelf().Attributes().Any(a => a.IsNamespaceDeclaration && InlineSecret.IsMatch(a.Value))) throw new InvalidDataException("Espacio de nombres con credenciales.");
+            DgiSecurity.Inspect(root, file);
             SiiSecurity.Inspect(root, file);
             if (root.Nodes("rDE").Any()) SifenEnvelope.Inspect(root, file);
             foreach (var node in root.DescendantsAndSelf())

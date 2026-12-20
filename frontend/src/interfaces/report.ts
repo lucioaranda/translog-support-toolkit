@@ -1,5 +1,15 @@
 export interface Report {
   country: string;
+  dgi?: {
+    documents: {
+      kind: string;
+      identity: string;
+      fields: Fields;
+      items: Fields[];
+      references: Fields[];
+    }[];
+    results: Fields[];
+  };
   sii?: SiiData;
   sifen?: SifenData;
   data: Record<string, string>;

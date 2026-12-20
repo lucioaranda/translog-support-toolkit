@@ -4,6 +4,7 @@ builder.Services.AddControllers();
 builder.Services.AddSingleton<ArcaCatalog>();
 builder.Services.AddSingleton<SifenCatalog>();
 builder.Services.AddSingleton<SiiCatalog>();
+builder.Services.AddSingleton<DgiCatalog>();
 builder.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(o => o.MemoryBufferThreshold = 5000000);
 builder.Services.AddSwaggerGen();
 builder.Services.AddSingleton<ICountryAnalyzer, Argentina>();

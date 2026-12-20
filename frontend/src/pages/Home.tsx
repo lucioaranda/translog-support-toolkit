@@ -48,6 +48,16 @@ const cases = [
   ["cl", "Chile", "SII", "Folio fuera del CAF", "cl-folio"],
   ["cl", "Chile", "SII", "Nota y factura de Chile", "cl-parcial", "cl-factura"],
   ["cl", "Chile", "SII", "Exportación a pesos", "cl-exportacion"],
+  [
+    "uy",
+    "Uruguay",
+    "DGI",
+    "Factura y nota parcial de Uruguay",
+    "uy-factura",
+    "uy-parcial",
+  ],
+  ["uy", "Uruguay", "DGI", "Acuse mixto de Uruguay", "uy-mixto-ack"],
+  ["uy", "Uruguay", "DGI", "Revisar RUT, CAE e IVA", "uy-errores"],
 ];
 export default function Home({
   go,

@@ -37,7 +37,7 @@ public static class Comparator
         }
         if (ar) ArcaComparator.AddRows(a.Report, b.Report, rows);
         foreach (var key in left.Keys.Union(right.Keys)) Add(key, left.GetValueOrDefault(key), right.GetValueOrDefault(key));
-        return new(a.Report, b.Report, rows.OrderBy(r => r.Status == "Igual").ToList(), a.Report.Sii != null && b.Report.Sii != null ? SiiComparator.Compare(a, b) : py && a.Report.Sifen != null && b.Report.Sifen != null ? SifenComparator.Compare(a.Report, b.Report) : null);
+        return new(a.Report, b.Report, rows.OrderBy(r => r.Status == "Igual").ToList(), a.Report.Dgi is { } uyA && b.Report.Dgi is { } uyB ? DgiComparator.Compare(uyA, uyB) : a.Report.Sii != null && b.Report.Sii != null ? SiiComparator.Compare(a, b) : py && a.Report.Sifen != null && b.Report.Sifen != null ? SifenComparator.Compare(a.Report, b.Report) : null);
     }
     static Dictionary<string, string> Flatten(XElement root, bool ar, Dictionary<string, int> spaces)
     {

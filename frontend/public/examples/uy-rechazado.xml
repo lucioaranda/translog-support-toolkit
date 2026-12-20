@@ -1,0 +1,15 @@
+<ACKCFE>
+  <Caratula>
+    <RUCEmisor>210000000019</RUCEmisor>
+  </Caratula>
+  <ACKCFE_Det>
+    <TipoCFE>111</TipoCFE>
+    <Serie>A</Serie>
+    <NroCFE>1001</NroCFE>
+    <Estado>BE</Estado>
+    <MotivosRechazoCF>
+      <Motivo>E04</Motivo>
+      <Glosa>Ejemplo de rechazo</Glosa>
+    </MotivosRechazoCF>
+  </ACKCFE_Det>
+</ACKCFE>

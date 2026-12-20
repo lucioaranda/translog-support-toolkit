@@ -1,0 +1,16 @@
+<Reporte>
+  <Caratula>
+    <FechaResumen>2026-05-01</FechaResumen>
+  </Caratula>
+  <Rsmn_Fac>
+    <TipoComp>111</TipoComp>
+    <RsmnData>
+      <RngDocsUtil>
+        <RDU_Item>
+          <NroDesde>4</NroDesde>
+          <NroHasta>1</NroHasta>
+        </RDU_Item>
+      </RngDocsUtil>
+    </RsmnData>
+  </Rsmn_Fac>
+</Reporte>

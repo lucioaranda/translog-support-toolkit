@@ -1,0 +1,850 @@
+[
+  {
+    "Code": "AR",
+    "Scope": "EstadoACKRepType",
+    "Description": "Reporte Recibido",
+    "Level": "Información",
+    "Category": "Estado",
+    "Fields": "Estado"
+  },
+  {
+    "Code": "BA",
+    "Scope": "EstadoACKRepType",
+    "Description": "Archivo Rechazado",
+    "Level": "Error",
+    "Category": "Estado",
+    "Fields": "Estado"
+  },
+  {
+    "Code": "BR",
+    "Scope": "EstadoACKRepType",
+    "Description": "Reporte Rechazado",
+    "Level": "Error",
+    "Category": "Estado",
+    "Fields": "Estado"
+  },
+  {
+    "Code": "AS",
+    "Scope": "EstadoACKSobreType",
+    "Description": "Sobre Recibido",
+    "Level": "Información",
+    "Category": "Estado",
+    "Fields": "Estado"
+  },
+  {
+    "Code": "BA",
+    "Scope": "EstadoACKSobreType",
+    "Description": "Archivo Rechazado",
+    "Level": "Error",
+    "Category": "Estado",
+    "Fields": "Estado"
+  },
+  {
+    "Code": "BS",
+    "Scope": "EstadoACKSobreType",
+    "Description": "Sobre Rechazado",
+    "Level": "Error",
+    "Category": "Estado",
+    "Fields": "Estado"
+  },
+  {
+    "Code": "AE",
+    "Scope": "EstadoACKCFEType",
+    "Description": "Comprobante Recibido",
+    "Level": "Información",
+    "Category": "Estado",
+    "Fields": "Estado"
+  },
+  {
+    "Code": "BE",
+    "Scope": "EstadoACKCFEType",
+    "Description": "Comprobante Rechazado (CFE)",
+    "Level": "Error",
+    "Category": "Estado",
+    "Fields": "Estado"
+  },
+  {
+    "Code": "CE",
+    "Scope": "EstadoACKCFEType",
+    "Description": "Comprobante Observado (CFC)",
+    "Level": "Advertencia",
+    "Category": "Estado",
+    "Fields": "Estado"
+  },
+  {
+    "Code": "FE",
+    "Scope": "EstadoACKCFEType",
+    "Description": "Comprobante Reliquidado",
+    "Level": "Información",
+    "Category": "Estado",
+    "Fields": "Estado"
+  },
+  {
+    "Code": "R01",
+    "Scope": "RechazoRepType",
+    "Description": "Tamaño del archivo excede el máximo establecido",
+    "Level": "Error",
+    "Category": "Reporte",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "R02",
+    "Scope": "RechazoRepType",
+    "Description": "Formato del archivo no es el indicado",
+    "Level": "Error",
+    "Category": "Reporte",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "R03",
+    "Scope": "RechazoRepType",
+    "Description": "No coincide nombre del archivo con carátula",
+    "Level": "Error",
+    "Category": "Reporte",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "R04",
+    "Scope": "RechazoRepType",
+    "Description": "No coincide RUC en Reporte, Certificado o envío",
+    "Level": "Error",
+    "Category": "Reporte",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "R05",
+    "Scope": "RechazoRepType",
+    "Description": "Firma o Certificado electrónicos no son válidos",
+    "Level": "Error",
+    "Category": "Reporte",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "R06",
+    "Scope": "RechazoRepType",
+    "Description": "No cumple validaciones según Formato de Reporte",
+    "Level": "Error",
+    "Category": "Reporte",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "R07",
+    "Scope": "RechazoRepType",
+    "Description": "La secuencia indicada en el reporte no es correcta",
+    "Level": "Error",
+    "Category": "Reporte",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "S01",
+    "Scope": "RechazoSobreType",
+    "Description": "Código enumerado sin glosa vinculada en el XSD",
+    "Level": "Error",
+    "Category": "Sobre",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "S02",
+    "Scope": "RechazoSobreType",
+    "Description": "Código enumerado sin glosa vinculada en el XSD",
+    "Level": "Error",
+    "Category": "Sobre",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "S03",
+    "Scope": "RechazoSobreType",
+    "Description": "Código enumerado sin glosa vinculada en el XSD",
+    "Level": "Error",
+    "Category": "Sobre",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "S04",
+    "Scope": "RechazoSobreType",
+    "Description": "Código enumerado sin glosa vinculada en el XSD",
+    "Level": "Error",
+    "Category": "Sobre",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "S05",
+    "Scope": "RechazoSobreType",
+    "Description": "Código enumerado sin glosa vinculada en el XSD",
+    "Level": "Error",
+    "Category": "Sobre",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "S06",
+    "Scope": "RechazoSobreType",
+    "Description": "Código enumerado sin glosa vinculada en el XSD",
+    "Level": "Error",
+    "Category": "Sobre",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "S07",
+    "Scope": "RechazoSobreType",
+    "Description": "Código enumerado sin glosa vinculada en el XSD",
+    "Level": "Error",
+    "Category": "Sobre",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "S08",
+    "Scope": "RechazoSobreType",
+    "Description": "Código enumerado sin glosa vinculada en el XSD",
+    "Level": "Error",
+    "Category": "Sobre",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "S20",
+    "Scope": "RechazoSobreType",
+    "Description": "Código enumerado sin glosa vinculada en el XSD",
+    "Level": "Error",
+    "Category": "Sobre",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E01",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "Tipo y Nº de CFE ya fue reportado como anulado",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E02",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "CFE no tiene al menos una línea de detalle",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E03",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "Tipo y Nº de CFE ya existe en los registros",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E04",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "Tipo y Nº de CFE no se corresponden con el CAE",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E05",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "Firma electrónica no es válida",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E06",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "Importe informado en el CFE excede montos habituales",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E07",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "Fecha y hora de firma no es válida",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E08",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "No coincide RUC de CFE y Complemento Fiscal",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E09",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "RUC emisor y/o tipo de CFE no se corresponden con el CAE",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E10",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "Tipo de cambio no válido",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E11",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "Tipo de CAE especial del CFE no se corresponde con el CAE",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E12",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "Información en Zona de Referencia no existe en los registros",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E13",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "Tipo de CAE  del CFE  no se corresponde con el CAE utilizado",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E14",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "Irregularidades detectadas",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E15",
+    "Scope": "RechazoCFE_DGIType",
+    "Description": "Deudor contumaz sin informar situación",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "C03",
+    "Scope": "ObsCFCType",
+    "Description": "Constancia no autorizada según registros",
+    "Level": "Advertencia",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "C04",
+    "Scope": "ObsCFCType",
+    "Description": "Firma electrónica no es válida",
+    "Level": "Advertencia",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "C05",
+    "Scope": "ObsCFCType",
+    "Description": "No cumple validaciones(*) de Formato comprobantes",
+    "Level": "Advertencia",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "C06",
+    "Scope": "ObsCFCType",
+    "Description": "Importe informado en el CFE excede montos habituales",
+    "Level": "Advertencia",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "C08",
+    "Scope": "ObsCFCType",
+    "Description": "No coincide RUC de CFE y Complemento Fiscal",
+    "Level": "Advertencia",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "C09",
+    "Scope": "ObsCFCType",
+    "Description": "Tipo de CFC recibido no figura en la base de CFE certificados",
+    "Level": "Advertencia",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "C10",
+    "Scope": "ObsCFCType",
+    "Description": "Tipo de cambio no válido",
+    "Level": "Advertencia",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "C11",
+    "Scope": "ObsCFCType",
+    "Description": "Tipo de constancia especial del CFC no se corresponde con el constancia",
+    "Level": "Advertencia",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "C12",
+    "Scope": "ObsCFCType",
+    "Description": "Información en Zona de Referencia no existe en nuestros registros",
+    "Level": "Advertencia",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "C13",
+    "Scope": "ObsCFCType",
+    "Description": "Tipo de constancia del CFC no se corresponde con la constancia",
+    "Level": "Advertencia",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "C14",
+    "Scope": "ObsCFCType",
+    "Description": "Irregularidades detectadas",
+    "Level": "Advertencia",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "C15",
+    "Scope": "ObsCFCType",
+    "Description": "Deudor contumaz sin informar situación",
+    "Level": "Advertencia",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E02",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "CFE no tiene al menos una línea de detalle",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E03",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Tipo y Nº de CFE ya existe en los registros\tde DGI",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E04",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Tipo y Nº de CFE no se corresponden con el CAE",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E05",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Firma o Certificado electrónicos no son válidos",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E06",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Importe informado en el CFE excede montos habituales",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E07",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Fecha Firma de CFE no se corresponde con fecha CAE",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E10",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Tipo de cambio no válido",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E11",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Tipo de CAE especial del CFE no se corresponde con el CAE",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E12",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Información en Zona de Referencia no existe en los registros",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E13",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Tipo de CAE  del CFE  no se corresponde con el CAE utilizado",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E14",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Irregularidades detectadas",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E15",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Deudor contumaz sin informar situación",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E20",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Diferencia de precios y/o condiciones",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E21",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Diferencias en plazos",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E22",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Proveedor inhabilitado por organismo de contralor",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E23",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Contraprestación no recibida",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E24",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Diferencia precios y/o descuentos",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E25",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Factura con error cálculos",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E26",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "Diferencia con plazos",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E27",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E28",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E29",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E30",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E31",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E32",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E33",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E34",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E35",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E36",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E37",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E38",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E39",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E40",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E41",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E42",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E43",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E44",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E45",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E46",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E47",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E48",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E49",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E50",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E51",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E52",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E53",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E54",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E55",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E56",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E57",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E58",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E59",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  },
+  {
+    "Code": "E60",
+    "Scope": "RechazoCFE_PartesType",
+    "Description": "E27..E60 (def. entre partes)",
+    "Level": "Error",
+    "Category": "Comprobante",
+    "Fields": "Motivo Glosa"
+  }
+]

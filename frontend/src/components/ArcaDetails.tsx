@@ -169,6 +169,7 @@ export function Diagnostics({ reports }: { reports: Report[] }) {
   const all = reports.flatMap((r, i) => r.issues.map((x) => ({ x, i })));
   const py = reports.some((r) => r.sifen);
   const cl = reports.some((r) => r.sii);
+  const uy = reports.some((r) => r.dgi);
   const keys = ["category", "level", "number", "code", "item", "cdc"] as const;
   const visible = all.filter(({ x }) =>
     keys.every((k) => !filters[k] || filters[k] === String(x[k])),
@@ -200,7 +201,8 @@ export function Diagnostics({ reports }: { reports: Report[] }) {
                 : reports.reduce(
                     (n, r) =>
                       n +
-                      (r.arca?.vouchers.length ??
+                      (r.dgi?.documents.length ??
+                        r.arca?.vouchers.length ??
                         (r.sii ?? r.sifen)?.documents.length ??
                         0),
                     0,
@@ -211,13 +213,16 @@ export function Diagnostics({ reports }: { reports: Report[] }) {
         ))}
       </div>
       <section>
-        <h3>Diagnósticos y mensajes de {cl ? "SII" : py ? "SIFEN" : "ARCA"}</h3>
+        <h3>
+          Diagnósticos y mensajes de{" "}
+          {uy ? "DGI" : cl ? "SII" : py ? "SIFEN" : "ARCA"}
+        </h3>
         <p>
           Los controles locales no acreditan autorización. Las observaciones y
           los eventos no implican rechazo.
         </p>
         <div className="actions">
-          {keys.slice(0, py ? 6 : cl ? 5 : 3).map((k, i) => (
+          {keys.slice(0, py ? 6 : cl || uy ? 5 : 3).map((k, i) => (
             <select
               key={k}
               aria-label={k}
@@ -258,7 +263,7 @@ export function Diagnostics({ reports }: { reports: Report[] }) {
             · {i ? "Comparado" : "Original"} · {x.origin || "Estructura"}{" "}
             {x.category && " · " + x.category}
             {x.number &&
-              (cl || py || x.origin === "ARCA · XML") &&
+              (uy || cl || py || x.origin === "ARCA · XML") &&
               " · Comprobante " + x.number}
             {x.item && " · Ítem " + x.item}
             {x.cdc && <p>CDC · {x.cdc}</p>}

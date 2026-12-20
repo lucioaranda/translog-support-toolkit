@@ -17,7 +17,15 @@ export function Reference({ source }: { source?: string }) {
     </a>
   );
 }
-function SearchPanel({ sifen, sii }: { sifen: boolean; sii: boolean }) {
+function SearchPanel({
+  sifen,
+  sii,
+  dgi,
+}: {
+  sifen: boolean;
+  sii: boolean;
+  dgi: boolean;
+}) {
   const [q, set] = useState("");
   const [items, show] = useState<CatalogItem[]>([]);
   const [status, notify] = useState("Buscando…");
@@ -26,7 +34,7 @@ function SearchPanel({ sifen, sii }: { sifen: boolean; sii: boolean }) {
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const data = await searchCatalog(q, controller.signal, sifen, sii);
+        const data = await searchCatalog(q, controller.signal, sifen, sii, dgi);
         if (!controller.signal.aborted) {
           show(data);
           notify(data.length ? "" : "Sin coincidencias");
@@ -43,7 +51,7 @@ function SearchPanel({ sifen, sii }: { sifen: boolean; sii: boolean }) {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [q, sifen, sii]);
+  }, [q, sifen, sii, dgi]);
   return (
     <section className="catalog">
       <label className="flex gap-3 items-center">
@@ -52,11 +60,13 @@ function SearchPanel({ sifen, sii }: { sifen: boolean; sii: boolean }) {
           autoFocus
           maxLength={120}
           aria-label={
-            sii
-              ? "Buscar código SII"
-              : sifen
-                ? "Buscar código SIFEN"
-                : "Buscar código ARCA"
+            dgi
+              ? "Buscar código DGI"
+              : sii
+                ? "Buscar código SII"
+                : sifen
+                  ? "Buscar código SIFEN"
+                  : "Buscar código ARCA"
           }
           placeholder="Código, descripción, categoría o campo XML"
           value={q}
@@ -66,11 +76,13 @@ function SearchPanel({ sifen, sii }: { sifen: boolean; sii: boolean }) {
       <p aria-live="polite">
         {status ||
           items.length +
-            (sii
-              ? " entradas · SII"
-              : sifen
-                ? " entradas · SIFEN 150"
-                : " entradas · WSFEv1")}
+            (dgi
+              ? " entradas · DGI"
+              : sii
+                ? " entradas · SII"
+                : sifen
+                  ? " entradas · SIFEN 150"
+                  : " entradas · WSFEv1")}
       </p>
       {items.slice(0, limit).map(({ entry: e, guide: g, source }, i) => (
         <details key={q + i} className="finding" open={items.length === 1}>
@@ -98,7 +110,8 @@ function SearchPanel({ sifen, sii }: { sifen: boolean; sii: boolean }) {
 export default function ArcaCatalog({
   sifen = false,
   sii = false,
-}: { sifen?: boolean; sii?: boolean } = {}) {
+  dgi = false,
+}: { sifen?: boolean; sii?: boolean; dgi?: boolean } = {}) {
   const [open, set] = useState(false);
   return (
     <>
@@ -110,13 +123,15 @@ export default function ArcaCatalog({
         <BookOpen size={18} />{" "}
         {open
           ? "Cerrar catálogo"
-          : sii
-            ? "Consultar códigos de SII"
-            : sifen
-              ? "Consultar códigos de SIFEN"
-              : "Consultar códigos de ARCA"}
+          : dgi
+            ? "Consultar códigos de DGI"
+            : sii
+              ? "Consultar códigos de SII"
+              : sifen
+                ? "Consultar códigos de SIFEN"
+                : "Consultar códigos de ARCA"}
       </button>
-      {open && <SearchPanel sii={sii} sifen={sifen} />}
+      {open && <SearchPanel dgi={dgi} sii={sii} sifen={sifen} />}
     </>
   );
 }

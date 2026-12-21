@@ -52,7 +52,7 @@ public class ParaguayTests(WebApplicationFactory<Program> app) : IClassFixture<W
         var data = catalog.Search(null).ToArray();
         Assert.Equal(570, data.Length); Assert.Equal(509, data.Select(e => e.Entry.Code).Distinct().Count());
         Assert.All(data, e => Assert.True(e.Entry.Description.Length > 0 && e.Source.Contains("#page=")));
-        Assert.Contains("Histórico", catalog.Lookup("1322").Entry.Scope); Assert.Null(catalog.Lookup("0421")); Assert.Null(catalog.Lookup("2419")); Assert.Empty(catalog.Search("9999"));
+        Assert.Null(catalog.Lookup("1322")); Assert.All(catalog.Search("1322"), i => Assert.Contains("Histórico", i.Entry.Scope)); Assert.Null(catalog.Lookup("0421")); Assert.Null(catalog.Lookup("2419")); Assert.Empty(catalog.Search("9999"));
         Assert.Equal(2, catalog.Search("2416").Count()); Assert.Contains("NT 10", catalog.Lookup("2441").Source);
     }
     [Fact]

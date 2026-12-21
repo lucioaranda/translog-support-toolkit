@@ -36,6 +36,10 @@ try {
   await page.goto("http://localhost:5173");
   await page.getByText("Analizar XML", { exact: true }).click();
   await page.getByText("Consultar códigos de ARCA").click();
+  await page
+    .getByText(/Evitá pegar información confidencial/)
+    .first()
+    .waitFor();
   await page.getByLabel("Buscar código ARCA").fill("10243");
   await page.locator(".catalog").getByText("10243 · Error").waitFor();
   await page.getByText("Cerrar catálogo").click();
@@ -205,6 +209,16 @@ try {
     await page.getByText("Analizar XML", { exact: true }).click();
     await page.getByText(marker).first().waitFor();
     if (name === "errores") {
+      await page
+        .locator(".signature")
+        .getByText(/No verificado/)
+        .first()
+        .click();
+      await page
+        .locator(".signature")
+        .getByText("Revocación", { exact: true })
+        .first()
+        .waitFor();
       await page.getByLabel("category").selectOption("CAE");
       await page.getByText("Número fuera del rango declarado").waitFor();
       const downloading = page.waitForEvent("download");

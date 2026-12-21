@@ -1,6 +1,7 @@
 export interface Report {
   country: string;
   dgi?: {
+    signatures?: DgiSignature[];
     documents: {
       kind: string;
       identity: string;
@@ -106,4 +107,29 @@ export interface SiiData {
     checks: string[];
     skipped: string[];
   }[];
+}
+
+export type SignatureState =
+  | "Verificado"
+  | "Invalido"
+  | "NoVerificado"
+  | "NoAplicable"
+  | "Ausente"
+  | "PerfilNoSoportado"
+  | "Indeterminado";
+export interface DgiSignature {
+  document: string;
+  count: number;
+  reason: string;
+  algorithm?: string | null;
+  structure: SignatureState;
+  coverage: SignatureState;
+  profile: SignatureState;
+  documentIntegrity: SignatureState;
+  signatureIntegrity: SignatureState;
+  certificateTime: SignatureState;
+  trust: SignatureState;
+  revocation: SignatureState;
+  signerIdentity: SignatureState;
+  authorization: SignatureState;
 }

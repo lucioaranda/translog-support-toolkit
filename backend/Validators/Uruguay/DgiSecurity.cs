@@ -1,4 +1,5 @@
 using System.Xml;
+using static SignatureState;
 using System.Xml.Schema;
 using System.Security.Cryptography.Xml;
 using System.Security.Cryptography.X509Certificates;
@@ -39,6 +40,7 @@ public static class DgiSecurity
     }
     public static void Inspect(XElement root, IFormFile file)
     {
+        int index = 0;
         foreach (var payload in Payloads(root))
         {
             var issues = new List<Issue>();
@@ -63,13 +65,26 @@ public static class DgiSecurity
                 catch (XmlSchemaException) { issues.Add(new("Advertencia", "No se pudo aplicar el esquema local.", "XSD")); }
             }
             else issues.Add(new("Advertencia", "XSD no aplicado. Falta el espacio de nombres DGI.", "XSD"));
-            foreach (var doc in payload.Name.LocalName == "EnvioCFE" ? payload.Elements(payload.Name.Namespace + "CFE") : new[] { payload })
+            var path = $"{payload.Name.LocalName}[{++index}]";
+            void Record(XElement doc, string label)
             {
-                var sig = doc.Element(XName.Get("Signature", SignedXml.XmlDsigNamespaceUrl));
-                string result = sig == null ? "Firma ausente" : doc != root ? "Firma anidada sin verificar" : Verify(file, sig);
-                InspectQr(doc, issues);
-                issues.Add(new(result.StartsWith("Firma no coincide") ? "Error" : sig == null ? "Advertencia" : "Información", result + ". Sin comprobación de confianza o revocación.", "Firma", Field: "Signature"));
+                var result = Verify(root, doc, label, file);
+                payload.AddAnnotation(result);
+                var level = result.SignatureIntegrity == Invalido ? "Error" :
+                    result.SignatureIntegrity == Verificado && result.CertificateTime == Verificado ? "Información" : "Advertencia";
+                issues.Add(new(level, result.Reason + ". Sin comprobación de confianza, revocación, titularidad ni autorización fiscal.", "Firma", label, "Signature", label + "/Signature"));
             }
+            Record(payload, path);
+            if (payload.Name.LocalName == "EnvioCFE")
+            {
+                int i = 0;
+                foreach (var doc in payload.Elements(payload.Name.Namespace + "CFE"))
+                {
+                    Record(doc, $"{path}/CFE[{++i}]");
+                    InspectQr(doc, issues);
+                }
+            }
+            else InspectQr(payload, issues);
         }
     }
     const string Link = "https://www.efactura.dgi.gub.uy/consultaQR/cfe?";
@@ -86,31 +101,89 @@ public static class DgiSecurity
             text.Value = "[QR oculto]";
         }
     }
-    static string Verify(IFormFile file, XElement sig)
+    // Solo se atribuye cobertura a una raíz completa con firma directa y única.
+    static DgiSignature Verify(XElement root, XElement doc, string label, IFormFile file)
     {
         XNamespace ds = SignedXml.XmlDsigNamespaceUrl;
-        var refs = sig.Descendants(ds + "Reference").ToArray();
-        var cert = sig.Descendants(ds + "X509Certificate").FirstOrDefault();
+        var signs = doc.Elements(ds + "Signature").ToArray();
+        var result = new DgiSignature(label, signs.Length, "Firma ausente");
+        if (signs.Length == 0 && doc.Name.LocalName != "EnvioCFE" && doc.Descendants(ds + "Signature").Any())
+            return result with { Coverage = Indeterminado, Reason = "Firma interna fuera de la posición esperada" };
+        if (signs.Length == 0)
+            return doc.Name.LocalName == "EnvioCFE"
+                ? result with { Structure = NoAplicable, Reason = "Sin firma directa de sobre. Revisar cada CFE" }
+                : result with { Structure = Ausente };
+        if (signs.Length != 1 || doc.Descendants(ds + "Signature").Skip(1).Any())
+            return result with { Coverage = Indeterminado, Reason = "Firmas múltiples. Cobertura ambigua" };
+        if (doc != root)
+            return result with { Coverage = Indeterminado, Reason = "Firma anidada sin verificar en el contexto original" };
+        if (root.DescendantsAndSelf().Attributes().Where(a => a.Name.LocalName.Equals("id", StringComparison.OrdinalIgnoreCase))
+            .GroupBy(a => a.Value).Any(g => g.Count() > 1))
+            return result with { Coverage = Indeterminado, Reason = "Identificadores duplicados" };
+
+        var sig = signs[0];
+        if (sig.Elements(ds + "SignedInfo").ToArray() is not [var info] ||
+            sig.Elements(ds + "SignatureValue").ToArray() is not [var value] || value.HasElements ||
+            sig.Descendants(ds + "Reference").ToArray() is not [var reference] || reference.Parent != info ||
+            reference.Elements(ds + "DigestValue").ToArray() is not [var digest] || digest.HasElements)
+            return result with { Structure = Invalido, Reason = "Estructura de firma incompleta o ambigua" };
+        if ((string?)reference.Attribute("URI") != "" || sig.Descendants(ds + "Object").Any() ||
+            sig.Descendants(ds + "RetrievalMethod").Any() || root.Descendants().Any(x => x.Name.LocalName == "Adenda"))
+            return result with { Coverage = Indeterminado, Reason = "Referencia o alcance fuera del perfil de raíz completa" };
+
+        static string? Algorithm(XElement parent, XName name) =>
+            parent.Elements(name).ToArray() is [var element] && !element.HasElements ? (string?)element.Attribute("Algorithm") : null;
+        static bool Canonical(string? algorithm) => algorithm is SignedXml.XmlDsigC14NTransformUrl or SignedXml.XmlDsigExcC14NTransformUrl;
         var transforms = sig.Descendants(ds + "Transform").ToArray();
-        if (cert == null || cert.Value.Length > 65536 || (string?)transforms.FirstOrDefault()?.Attribute("Algorithm") != SignedXml.XmlDsigEnvelopedSignatureTransformUrl || refs.Length != 1 || (string?)refs[0].Attribute("URI") != "" || transforms.Length is < 1 or > 2 ||
-           transforms.Any(t => t.HasElements || (string?)t.Attribute("Algorithm") is not (SignedXml.XmlDsigEnvelopedSignatureTransformUrl or SignedXml.XmlDsigC14NTransformUrl or SignedXml.XmlDsigExcC14NTransformUrl)) ||
-           sig.Descendants(ds + "RetrievalMethod").Any() || sig.Descendants(ds + "Object").Any()) return "Perfil de firma sin verificar";
+        var pair = (Algorithm(info, ds + "SignatureMethod"), Algorithm(reference, ds + "DigestMethod")) switch
+        {
+            (SignedXml.XmlDsigRSASHA256Url, SignedXml.XmlDsigSHA256Url) => "RSA-SHA256 / SHA256",
+            (SignedXml.XmlDsigRSASHA1Url, SignedXml.XmlDsigSHA1Url) => "RSA-SHA1 / SHA1 (histórico)",
+            _ => null
+        };
+        if (pair == null || !Canonical(Algorithm(info, ds + "CanonicalizationMethod")) ||
+            reference.Elements(ds + "Transforms").ToArray() is not [var list] ||
+            transforms.Length is < 1 or > 2 || list.Elements().Count() != transforms.Length ||
+            transforms.Any(t => t.Parent != list || t.HasElements) ||
+            (string?)transforms[0].Attribute("Algorithm") != SignedXml.XmlDsigEnvelopedSignatureTransformUrl ||
+            transforms.Length == 2 && !Canonical((string?)transforms[1].Attribute("Algorithm")))
+            return result with { Profile = PerfilNoSoportado, Reason = "Algoritmo o transformación fuera del perfil local" };
+
+        result = result with { Algorithm = pair, Profile = Verificado };
+        if (sig.Descendants(ds + "X509Certificate").ToArray() is not [var cert] || cert.HasElements || cert.Value.Length > 65536)
+            return result with { CertificateTime = sig.Descendants(ds + "X509Certificate").Any() ? Indeterminado : Ausente, Reason = "Se requiere un certificado público único y legible" };
         try
         {
             using var stream = file.OpenReadStream();
-            using var reader = XmlReader.Create(stream, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null });
+            using var reader = XmlReader.Create(stream, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null, MaxCharactersInDocument = 2097152 });
             var xml = new XmlDocument { PreserveWhitespace = true, XmlResolver = null };
             xml.Load(reader);
             var nodes = xml.GetElementsByTagName("Signature", ds.NamespaceName);
-            if (nodes.Count != 1) return "Firma múltiple sin verificar";
+            if (nodes.Count != 1 || nodes[0]!.ParentNode != xml.DocumentElement)
+                return result with { Coverage = Indeterminado, Reason = "Destino original ambiguo" };
             var signed = new SignedXml(xml) { Resolver = null! };
             signed.LoadXml((XmlElement)nodes[0]!);
+            result = result with { Structure = Verificado, Coverage = Verificado };
             var bytes = Convert.FromBase64String(cert.Value);
-            if (X509Certificate2.GetCertContentType(bytes) != X509ContentType.Cert) return "Certificado no admitido";
+            if (X509Certificate2.GetCertContentType(bytes) != X509ContentType.Cert) throw new FormatException();
             using var certificate = new X509Certificate2(bytes);
-            var validity = DateTime.UtcNow >= certificate.NotBefore.ToUniversalTime() && DateTime.UtcNow <= certificate.NotAfter.ToUniversalTime() ? "dentro" : "fuera";
-            return (signed.CheckSignature(certificate, true) ? "Firma íntegra localmente" : "Firma no coincide") + " · certificado " + validity + " de vigencia temporal al analizar";
+            if (!bytes.SequenceEqual(certificate.RawData)) throw new FormatException();
+            var now = DateTime.UtcNow;
+            var validity = now < certificate.NotBefore.ToUniversalTime() ? "todavía no vigente" :
+                now > certificate.NotAfter.ToUniversalTime() ? "vencido" : "vigente";
+            result = result with { CertificateTime = validity == "vigente" ? Verificado : Invalido };
+            // CheckSignature comprueba conjuntamente SignedInfo y los digest.
+            var ok = signed.CheckSignature(certificate, true);
+            return result with
+            {
+                DocumentIntegrity = ok ? Verificado : Indeterminado,
+                SignatureIntegrity = ok ? Verificado : Invalido,
+                Reason = (ok ? "Firma íntegra localmente" : "Firma no coincide con el documento o la clave") + " · certificado " + validity + " al analizar"
+            };
         }
-        catch (Exception e) when (e is not OutOfMemoryException) { return "Firma no verificable"; }
+        catch (Exception e) when (e is not OutOfMemoryException)
+        {
+            return result with { SignatureIntegrity = Indeterminado, Reason = "Firma o certificado no interpretable. Integridad sin verificar" };
+        }
     }
 }

@@ -73,6 +73,10 @@ function SearchPanel({
           onChange={(e) => set(e.target.value)}
         />
       </label>
+      <small>
+        Buscá códigos o descripciones genéricas. Evitá pegar información
+        confidencial.
+      </small>
       <p aria-live="polite">
         {status ||
           items.length +

@@ -29,11 +29,17 @@ public static class SiiComparator
         static string? Normalize(string key, string? value) => value != null && key is ("QtyItem" or "PrcItem" or "MontoItem" or "DescuentoPct" or "DescuentoMonto" or "RecargoPct" or "RecargoMonto") && Num(value) is decimal n ? n.ToString("G29", System.Globalization.CultureInfo.InvariantCulture) : value;
         static string Signature(Dictionary<string, string> line) => System.Text.Json.JsonSerializer.Serialize(line.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => new { p.Key, Value = Normalize(p.Key, p.Value) }));
         static string Line(Dictionary<string, string> item) => item.GetValueOrDefault("NroLinDet", "");
-        var left = new List<Dictionary<string, string>>(); var right = y.Items.ToHashSet();
+        static bool Same(Dictionary<string, string> a, Dictionary<string, string> b) =>
+            a.Count == b.Count && a.All(p => b.TryGetValue(p.Key, out var other) && (p.Value == other || Normalize(p.Key, p.Value) == Normalize(p.Key, other)));
         void Pair(Dictionary<string, string>? a, Dictionary<string, string>? b, bool uncertain = false)
         {
             var item = (a ?? b)!;
             var label = x.Number + " · Producto línea " + Line(item) + " · " + item.GetValueOrDefault("VlrCodigo", item.GetValueOrDefault("NmbItem", ""));
+            if (a != null && b != null && Same(a, b))
+            {
+                rows.Add(new(label, Line(a), Line(b), "Igual", "Registro completo coincidente. Ver detalle en ambos documentos."));
+                return;
+            }
             foreach (var k in item.Keys.Union(b?.Keys.AsEnumerable() ?? []))
             {
                 var p = a?.GetValueOrDefault(k); var q = b?.GetValueOrDefault(k);
@@ -41,22 +47,33 @@ public static class SiiComparator
                 rows.Add(new(label + "/" + k, p, q, status, uncertain ? "Correspondencia ambigua. Revisar líneas completas." : note ? "Revisar alcance de la nota y CodRef. Sin inferir saldo." : "Comparación de registro completo por línea"));
             }
         }
-        var exact = right.GroupBy(Signature).ToDictionary(g => g.Key, g => new Queue<Dictionary<string, string>>(g));
-        foreach (var a in x.Items)
-            if (exact.TryGetValue(Signature(a), out var matches) && matches.TryDequeue(out var b))
-            { Pair(a, b); right.Remove(b); }
-            else left.Add(a);
-        var l = left.ToLookup(Line); var r = y.Items.Where(right.Contains).ToLookup(Line);
-        foreach (var key in l.Select(g => g.Key).Union(r.Select(g => g.Key)))
+        var left = x.Items.ToLookup(Line);
+        var right = y.Items.ToLookup(Line);
+        foreach (var key in left.Select(g => g.Key).Union(right.Select(g => g.Key)))
         {
-            if (key != "" && l[key].Count() == 1 && r[key].Count() == 1)
+            var remaining = right[key].ToList();
+            var pending = left[key].ToList();
+            // Las líneas únicas no necesitan construir una clave de registro.
+            if (pending.Count > 1 || remaining.Count > 1 || key == "")
             {
-                var a = l[key].Single(); var b = r[key].Single();
-                if (!note || a.GetValueOrDefault("VlrCodigo") is { Length: > 0 } code && code == b.GetValueOrDefault("VlrCodigo") && a.GetValueOrDefault("TpoCodigo") == b.GetValueOrDefault("TpoCodigo")) { Pair(a, b); continue; }
+                var exact = remaining.GroupBy(Signature).ToDictionary(g => g.Key, g => new Queue<Dictionary<string, string>>(g));
+                var unmatched = new List<Dictionary<string, string>>();
+                foreach (var a in pending)
+                {
+                    if (exact.TryGetValue(Signature(a), out var matches) && matches.TryDequeue(out var match)) Pair(a, match);
+                    else unmatched.Add(a);
+                }
+                pending = unmatched;
+                remaining = exact.Values.SelectMany(q => q).ToList();
             }
-            var ambiguous = l[key].Any() && r[key].Any();
-            foreach (var a in l[key]) Pair(a, null, ambiguous);
-            foreach (var b in r[key]) Pair(null, b, ambiguous);
+            if (key != "" && pending is [var first] && remaining is [var second])
+            {
+                if (!note || Same(first, second) || first.GetValueOrDefault("VlrCodigo") is { Length: > 0 } code && code == second.GetValueOrDefault("VlrCodigo") && first.GetValueOrDefault("TpoCodigo") == second.GetValueOrDefault("TpoCodigo"))
+                { Pair(first, second); continue; }
+            }
+            var ambiguous = pending.Count > 0 && remaining.Count > 0;
+            foreach (var a in pending) Pair(a, null, ambiguous);
+            foreach (var b in remaining) Pair(null, b, ambiguous);
         }
     }
     public static List<Row> Compare(Document a, Document b)

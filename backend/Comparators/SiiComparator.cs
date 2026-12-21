@@ -21,8 +21,43 @@ public static class SiiComparator
                     values[name + " " + g.Key + "/" + field] = string.Join(" · ", g.Select(r => r.GetValueOrDefault(field, "—")).Order());
             }
         }
-        Group("Producto", d.Items, "TpoCodigo", "VlrCodigo", "NmbItem"); Group("Impuesto", d.Taxes, "TipoImp"); Group("Referencia", d.Links, "TpoDocRef", "FolioRef");
+        Group("Impuesto", d.Taxes, "TipoImp"); Group("Referencia", d.Links, "TpoDocRef", "FolioRef");
         return values;
+    }
+    static void Products(SiiDocument x, SiiDocument y, bool note, List<Row> rows)
+    {
+        static string? Normalize(string key, string? value) => value != null && key is ("QtyItem" or "PrcItem" or "MontoItem" or "DescuentoPct" or "DescuentoMonto" or "RecargoPct" or "RecargoMonto") && Num(value) is decimal n ? n.ToString("G29", System.Globalization.CultureInfo.InvariantCulture) : value;
+        static string Signature(Dictionary<string, string> line) => System.Text.Json.JsonSerializer.Serialize(line.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => new { p.Key, Value = Normalize(p.Key, p.Value) }));
+        static string Line(Dictionary<string, string> item) => item.GetValueOrDefault("NroLinDet", "");
+        var left = new List<Dictionary<string, string>>(); var right = y.Items.ToHashSet();
+        void Pair(Dictionary<string, string>? a, Dictionary<string, string>? b, bool uncertain = false)
+        {
+            var item = (a ?? b)!;
+            var label = x.Number + " · Producto línea " + Line(item) + " · " + item.GetValueOrDefault("VlrCodigo", item.GetValueOrDefault("NmbItem", ""));
+            foreach (var k in item.Keys.Union(b?.Keys.AsEnumerable() ?? []))
+            {
+                var p = a?.GetValueOrDefault(k); var q = b?.GetValueOrDefault(k);
+                var status = uncertain ? "Revisión manual" : Normalize(k, p) == Normalize(k, q) ? "Igual" : note ? "Esperable" : p == null ? "Adicional" : q == null ? "Faltante" : "Diferente";
+                rows.Add(new(label + "/" + k, p, q, status, uncertain ? "Correspondencia ambigua. Revisar líneas completas." : note ? "Revisar alcance de la nota y CodRef. Sin inferir saldo." : "Comparación de registro completo por línea"));
+            }
+        }
+        var exact = right.GroupBy(Signature).ToDictionary(g => g.Key, g => new Queue<Dictionary<string, string>>(g));
+        foreach (var a in x.Items)
+            if (exact.TryGetValue(Signature(a), out var matches) && matches.TryDequeue(out var b))
+            { Pair(a, b); right.Remove(b); }
+            else left.Add(a);
+        var l = left.ToLookup(Line); var r = y.Items.Where(right.Contains).ToLookup(Line);
+        foreach (var key in l.Select(g => g.Key).Union(r.Select(g => g.Key)))
+        {
+            if (key != "" && l[key].Count() == 1 && r[key].Count() == 1)
+            {
+                var a = l[key].Single(); var b = r[key].Single();
+                if (!note || a.GetValueOrDefault("VlrCodigo") is { Length: > 0 } code && code == b.GetValueOrDefault("VlrCodigo") && a.GetValueOrDefault("TpoCodigo") == b.GetValueOrDefault("TpoCodigo")) { Pair(a, b); continue; }
+            }
+            var ambiguous = l[key].Any() && r[key].Any();
+            foreach (var a in l[key]) Pair(a, null, ambiguous);
+            foreach (var b in r[key]) Pair(null, b, ambiguous);
+        }
     }
     public static List<Row> Compare(Document a, Document b)
     {
@@ -61,6 +96,7 @@ public static class SiiComparator
             used.Add(y.Number);
             bool note = x.Number != y.Number;
             rows.Add(new("Documento", x.Number, y.Number, "Vinculado", note ? "Nota vinculada por referencia" : "Emisor, tipo y folio coinciden"));
+            Products(x, y, note, rows);
             var l = Values(x); var r = Values(y);
             foreach (var k in l.Keys.Union(r.Keys))
             {

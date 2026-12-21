@@ -1,0 +1,1038 @@
+[
+  {
+    "id": "SEC-001",
+    "titulo": "Las búsquedas fiscales aparecen en los registros",
+    "categoria": "Seguridad y privacidad",
+    "pais": "Todos",
+    "gravedad": "Media",
+    "certeza": "Confirmado mediante reproducción",
+    "estado": "Abierto",
+    "fase": "6A",
+    "archivos": [
+      "backend/Program.cs",
+      "frontend/src/services/api.ts"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/Program.cs",
+        "lineas": "2-19"
+      },
+      {
+        "archivo": "frontend/src/services/api.ts",
+        "lineas": "43-58"
+      }
+    ],
+    "clase": "Program",
+    "metodo": "MapControllers",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "Las búsquedas fiscales aparecen en los registros. Una glosa pegada por soporte podría quedar en logs y proxies. No se observó información real.",
+    "evidencia": "Request starting y Request finished incluyen q=10243. El texto admite hasta 120 caracteres.",
+    "actual": "Request starting y Request finished incluyen q=10243. El texto admite hasta 120 caracteres.",
+    "esperado": "Ningún registro conserva el marcador y sí conserva ruta, estado y duración.",
+    "impacto": "Una glosa pegada por soporte podría quedar en logs y proxies. No se observó información real.",
+    "reproduccion": "En Production consultar /api/arca/errors?q=10243 y revisar la consola.",
+    "fuente": null,
+    "recomendacion": "Suprimir query en trazas HTTP y proxy, avisar qué buscar.",
+    "alternativa": "Buscar sobre un catálogo local en el navegador.",
+    "riesgo": "Perder contexto de diagnóstico.",
+    "esfuerzo": "S",
+    "dependencias": [],
+    "pruebas": "Marcador sintético en los cuatro GET, éxito y 400.",
+    "criterios_aceptacion": [
+      "Ningún registro conserva el marcador y sí conserva ruta, estado y duración."
+    ]
+  },
+  {
+    "id": "SEC-002",
+    "titulo": "El servicio presupone aislamiento de red",
+    "categoria": "Seguridad y privacidad",
+    "pais": "Todos",
+    "gravedad": "Media",
+    "certeza": "Confirmado mediante inspección de código",
+    "estado": "Abierto",
+    "fase": "6A",
+    "archivos": [
+      "backend/Program.cs",
+      "backend/Controllers/XmlController.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/Program.cs",
+        "lineas": "2-19"
+      },
+      {
+        "archivo": "backend/Controllers/XmlController.cs",
+        "lineas": "2-16"
+      }
+    ],
+    "clase": "Program",
+    "metodo": "UseSwagger",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "El servicio presupone aislamiento de red. Si se publica sin barrera externa, terceros podrían usar el procesador. No se constató exposición pública.",
+    "evidencia": "HTTP 200. Sin políticas de autenticación, autorización ni limitador de frecuencia propios.",
+    "actual": "HTTP 200. Sin políticas de autenticación, autorización ni limitador de frecuencia propios.",
+    "esperado": "El despliegue compartido impide acceso anónimo a documentos y Swagger y conserva el flujo local.",
+    "impacto": "Si se publica sin barrera externa, terceros podrían usar el procesador. No se constató exposición pública.",
+    "reproduccion": "Arrancar en Production y pedir /swagger/v1/swagger.json en localhost.",
+    "fuente": null,
+    "recomendacion": "Restringir escucha y acceso, TLS y límites de concurrencia antes de compartir.",
+    "alternativa": "Mantener uso exclusivo en loopback.",
+    "riesgo": "Bloquear el proxy de Vite.",
+    "esfuerzo": "M",
+    "dependencias": [],
+    "pruebas": "Perfiles local y compartido con y sin permisos.",
+    "criterios_aceptacion": [
+      "El despliegue compartido impide acceso anónimo a documentos y Swagger y conserva el flujo local."
+    ]
+  },
+  {
+    "id": "SEC-003",
+    "titulo": "DGI agrupa firmas no verificadas bajo Información",
+    "categoria": "Seguridad y privacidad",
+    "pais": "Uruguay",
+    "gravedad": "Media",
+    "certeza": "Confirmado mediante inspección de código",
+    "estado": "Abierto",
+    "fase": "6A",
+    "archivos": [
+      "backend/Validators/Uruguay/DgiSecurity.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/Validators/Uruguay/DgiSecurity.cs",
+        "lineas": "66-113"
+      }
+    ],
+    "clase": "DgiSecurity",
+    "metodo": "Inspect / Verify",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "DGI agrupa firmas no verificadas bajo Información. La revisión puede omitir la falta de comprobación. No se demostró aceptación de una firma inválida.",
+    "evidencia": "Solo Firma no coincide escala a Error. Firma anidada, múltiple o perfil sin verificar quedan como Información. No hay lista propia de algoritmos de firma y digest.",
+    "actual": "Solo Firma no coincide escala a Error. Firma anidada, múltiple o perfil sin verificar quedan como Información. No hay lista propia de algoritmos de firma y digest.",
+    "esperado": "Cada identidad muestra si se verificó y por qué, sin atribuir confianza al certificado incluido.",
+    "impacto": "La revisión puede omitir la falta de comprobación. No se demostró aceptación de una firma inválida.",
+    "reproduccion": "Seguir la rama de CFE firmado dentro de EnvioCFE y el retorno de perfil incompatible.",
+    "fuente": "Formato CFE 25.2 y perfil de firma por confirmar",
+    "recomendacion": "Separar presencia, cobertura, perfil permitido, integridad, vigencia y confianza por CFE.",
+    "alternativa": "Mantener solo raíz y destacar el resto como indeterminado.",
+    "riesgo": "Excluir documentos históricos compatibles.",
+    "esfuerzo": "M",
+    "dependencias": [
+      "Perfil oficial de firma y muestras sintéticas"
+    ],
+    "pruebas": "Raíz válida, firma múltiple, anidada y sin perfil reconocido.",
+    "criterios_aceptacion": [
+      "Cada identidad muestra si se verificó y por qué, sin atribuir confianza al certificado incluido."
+    ]
+  },
+  {
+    "id": "FIS-UY-001",
+    "titulo": "E04 orienta al CAE pese a la tabla de firmas de DGI",
+    "categoria": "Exactitud fiscal",
+    "pais": "Uruguay",
+    "gravedad": "Alta",
+    "certeza": "Confirmado mediante reproducción",
+    "estado": "Abierto",
+    "fase": "6B",
+    "archivos": [
+      "backend/Services/Uruguay/DgiCatalog.cs",
+      "backend/Catalogs/Uruguay/dgi-errors.json",
+      "backend/Schemas/Uruguay/DGITypes.xsd",
+      "Tests/UruguayTests.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/Services/Uruguay/DgiCatalog.cs",
+        "lineas": "9-22"
+      },
+      {
+        "archivo": "backend/Catalogs/Uruguay/dgi-errors.json",
+        "lineas": "217-264"
+      },
+      {
+        "archivo": "backend/Catalogs/Uruguay/dgi-errors.json",
+        "lineas": "433-458"
+      },
+      {
+        "archivo": "backend/Schemas/Uruguay/DGITypes.xsd",
+        "lineas": "1158-1165"
+      },
+      {
+        "archivo": "Tests/UruguayTests.cs",
+        "lineas": "68-86"
+      }
+    ],
+    "clase": "DgiCatalog",
+    "metodo": "Advice / Find",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "E04 orienta al CAE pese a la tabla de firmas de DGI. Soporte puede pedir una corrección ajena al rechazo.",
+    "evidencia": "El diagnóstico recomienda contrastar CAE. E04 en v19 significa firma inválida. La anotación XSD local y las pruebas usan CAE. También divergen E02, E03, E05, E07 y motivos comerciales.",
+    "actual": "El diagnóstico recomienda contrastar CAE. E04 en v19 significa firma inválida. La anotación XSD local y las pruebas usan CAE. También divergen E02, E03, E05, E07 y motivos comerciales.",
+    "esperado": "E04 v19 indica firma, E03 v19 refiere al CAE y una revisión incierta no da consejo concluyente.",
+    "impacto": "Soporte puede pedir una corrección ajena al rechazo.",
+    "reproduccion": "Analizar uy-rechazado.xml y buscar E04 CAE en DGI. Comparar con tabla 4.3 v19.",
+    "fuente": "DGI Mensajes v19 §§4.2–4.4 frente a DGITypes 1.44.2",
+    "recomendacion": "Versionar motivos por emisor y contexto, mostrar el conflicto y conservar la glosa. Revisar las pruebas y guías.",
+    "alternativa": "Suspender consejos incompatibles hasta aclaración.",
+    "riesgo": "Reinterpretar acuses antiguos.",
+    "esfuerzo": "M",
+    "dependencias": [
+      "Acuses anonimizados con versión y remitente"
+    ],
+    "pruebas": "Tablas 4.2 a 4.4, ambos remitentes, códigos sin definición y versiones desconocidas.",
+    "criterios_aceptacion": [
+      "E04 v19 indica firma, E03 v19 refiere al CAE y una revisión incierta no da consejo concluyente."
+    ]
+  },
+  {
+    "id": "CMP-001",
+    "titulo": "La agrupación de productos pierde la relación entre columnas",
+    "categoria": "Comparación",
+    "pais": "Chile",
+    "gravedad": "Alta",
+    "certeza": "Confirmado mediante reproducción",
+    "estado": "Abierto",
+    "fase": "6B",
+    "archivos": [
+      "backend/Comparators/SiiComparator.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/Comparators/SiiComparator.cs",
+        "lineas": "13-26"
+      }
+    ],
+    "clase": "SiiComparator",
+    "metodo": "Values / Group",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "La agrupación de productos pierde la relación entre columnas. Se oculta una diferencia fiscal de línea al filtrar.",
+    "evidencia": "Las siete filas Producto indican Igual. Cada columna se ordena por separado. Los diagnósticos aritméticos y las filas XML son independientes.",
+    "actual": "Las siete filas Producto indican Igual. Cada columna se ordena por separado. Los diagnósticos aritméticos y las filas XML son independientes.",
+    "esperado": "Una permuta de cantidades entre líneas distintas nunca figura como igualdad completa.",
+    "impacto": "Se oculta una diferencia fiscal de línea al filtrar.",
+    "reproduccion": "En cl-factura.xml duplicar Detalle con NroLinDet 2 e igual código y nombre. Usar cantidades 1 y 2, precios y montos 10000 y 5000. En la copia intercambiar solo cantidades. Comparar.",
+    "fuente": null,
+    "recomendacion": "Comparar multiconjuntos de filas completas y declarar ambigüedad si no hay clave.",
+    "alternativa": "Mostrar ambos grupos sin cruzarlos.",
+    "riesgo": "Cambiar el tratamiento de reordenamientos.",
+    "esfuerzo": "M",
+    "dependencias": [],
+    "pruebas": "Permutar filas completas, luego una columna y repetir con impuestos.",
+    "criterios_aceptacion": [
+      "Una permuta de cantidades entre líneas distintas nunca figura como igualdad completa."
+    ]
+  },
+  {
+    "id": "FIS-UY-002",
+    "titulo": "El IVA de cabecera puede cuadrar con una base distinta del detalle",
+    "categoria": "Exactitud fiscal",
+    "pais": "Uruguay",
+    "gravedad": "Alta",
+    "certeza": "Confirmado mediante reproducción",
+    "estado": "Abierto",
+    "fase": "6B",
+    "archivos": [
+      "backend/Validators/Uruguay/DgiValidator.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/Validators/Uruguay/DgiValidator.cs",
+        "lineas": "74-120"
+      }
+    ],
+    "clase": "DgiValidator",
+    "metodo": "Analyze",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "El IVA de cabecera puede cuadrar con una base distinta del detalle. Puede pasar inadvertido un neto incorrecto aunque cuadre el IVA declarado.",
+    "evidencia": "No aparece aviso de base. Se comprueban ítem y cabecera por separado.",
+    "actual": "No aparece aviso de base. Se comprueban ítem y cabecera por separado.",
+    "esperado": "El caso señala base declarada 100 frente a 200 en modalidad neta sin ajustes y explica los casos incompletos.",
+    "impacto": "Puede pasar inadvertido un neto incorrecto aunque cuadre el IVA declarado.",
+    "reproduccion": "En uy-factura.xml cambiar Cantidad de 2 a 4 y MontoItem de 100 a 200. Conservar precio 50, IndFact 3 y base 100.",
+    "fuente": "DGI CFE 25.2 pp. 41–42, A116–117",
+    "recomendacion": "Reconstruir A116 y A117 desde B24 por indicador con ajustes globales y modo bruto.",
+    "alternativa": "Informar expresamente que falta conciliación.",
+    "riesgo": "Tratar como netos importes brutos o fictos.",
+    "esfuerzo": "L",
+    "dependencias": [
+      "Casos de modalidad bruta y descuentos"
+    ],
+    "pruebas": "Tasas mínima y básica, mixto, ajustes y redondeo.",
+    "criterios_aceptacion": [
+      "El caso señala base declarada 100 frente a 200 en modalidad neta sin ajustes y explica los casos incompletos."
+    ]
+  },
+  {
+    "id": "FIS-AR-001",
+    "titulo": "Una factura en pesos sin cotización válida queda sin aviso",
+    "categoria": "Exactitud fiscal",
+    "pais": "Argentina",
+    "gravedad": "Alta",
+    "certeza": "Confirmado mediante reproducción",
+    "estado": "Abierto",
+    "fase": "6B",
+    "archivos": [
+      "backend/CountryAnalyzers/Argentina.cs",
+      "backend/Validators/Argentina/ArcaArithmeticValidator.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/CountryAnalyzers/Argentina.cs",
+        "lineas": "21-45"
+      },
+      {
+        "archivo": "backend/Validators/Argentina/ArcaArithmeticValidator.cs",
+        "lineas": "5-42"
+      }
+    ],
+    "clase": "Argentina",
+    "metodo": "Inspect",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "Una factura en pesos sin cotización válida queda sin aviso. Se omite una inconsistencia explícita de WSFEv1.",
+    "evidencia": "Ambas variantes solo devuelven información y controles correctos, sin diagnóstico de MonCotiz.",
+    "actual": "Ambas variantes solo devuelven información y controles correctos, sin diagnóstico de MonCotiz.",
+    "esperado": "PES requiere 1 en v4.8 y no se infiere cotización externa.",
+    "impacto": "Se omite una inconsistencia explícita de WSFEv1.",
+    "reproduccion": "En arca-factura.xml mantener MonId PES y eliminar MonCotiz o sustituir 1 por 0.",
+    "fuente": "ARCA WSFEv1 4.8 códigos 10038, 10039 y 10119",
+    "recomendacion": "Aplicar 10039 en solicitudes pertinentes y separar 10038 y 10119.",
+    "alternativa": "Mostrar una advertencia de revisión si la versión es incierta.",
+    "riesgo": "Aplicar PES a moneda extranjera o a respuestas.",
+    "esfuerzo": "S",
+    "dependencias": [],
+    "pruebas": "PES con 0, 1 y ausente, divisa con y sin CanMisMonExt.",
+    "criterios_aceptacion": [
+      "PES requiere 1 en v4.8 y no se infiere cotización externa."
+    ]
+  },
+  {
+    "id": "ARC-001",
+    "titulo": "Un marcador genérico desplaza al perfil del documento",
+    "categoria": "Arquitectura",
+    "pais": "Todos",
+    "gravedad": "Alta",
+    "certeza": "Confirmado mediante reproducción",
+    "estado": "Abierto",
+    "fase": "6B",
+    "archivos": [
+      "backend/Services/Analysis.cs",
+      "backend/CountryAnalyzers/Argentina.cs",
+      "backend/Program.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/Services/Analysis.cs",
+        "lineas": "3-10"
+      },
+      {
+        "archivo": "backend/CountryAnalyzers/Argentina.cs",
+        "lineas": "5-6"
+      },
+      {
+        "archivo": "backend/Program.cs",
+        "lineas": "10-14"
+      }
+    ],
+    "clase": "Analysis",
+    "metodo": "Read / Argentina.Matches",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "Un marcador genérico desplaza al perfil del documento. Un sobre ambiguo puede ocultar controles completos y errores de esquema.",
+    "evidencia": "El CFE de ejemplo pasa de DGI a ARCA y pierde el informe DGI. Es una extensión sintética, sin afirmar validez XSD.",
+    "actual": "El CFE de ejemplo pasa de DGI a ARCA y pierde el informe DGI. Es una extensión sintética, sin afirmar validez XSD.",
+    "esperado": "La detección no depende del orden y nunca descarta silenciosamente el CFE.",
+    "impacto": "Un sobre ambiguo puede ocultar controles completos y errores de esquema.",
+    "reproduccion": "Añadir un hijo Obs con Code 1 a la raíz de uy-factura.xml.",
+    "fuente": null,
+    "recomendacion": "Priorizar raíz y espacio reconocidos y registrar conflictos antes de elegir.",
+    "alternativa": "Requerir selección de perfil ante empate.",
+    "riesgo": "Perder fragmentos heredados sin namespace.",
+    "esfuerzo": "M",
+    "dependencias": [],
+    "pruebas": "Permutar el registro, probar SOAP y fragmentos mixtos.",
+    "criterios_aceptacion": [
+      "La detección no depende del orden y nunca descarta silenciosamente el CFE."
+    ]
+  },
+  {
+    "id": "FIS-PY-001",
+    "titulo": "No se exige la descripción del distrito del receptor cuando se informa su código",
+    "categoria": "Exactitud fiscal",
+    "pais": "Paraguay",
+    "gravedad": "Media",
+    "certeza": "Confirmado mediante reproducción",
+    "estado": "Abierto",
+    "fase": "6B",
+    "archivos": [
+      "backend/Validators/Paraguay/SifenParties.cs",
+      "backend/Schemas/Paraguay/150/DE_v150.xsd"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/Validators/Paraguay/SifenParties.cs",
+        "lineas": "24-68"
+      },
+      {
+        "archivo": "backend/Schemas/Paraguay/150/DE_v150.xsd",
+        "lineas": "152-162"
+      }
+    ],
+    "clase": "SifenValidator",
+    "metodo": "Parties",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "No se exige la descripción del distrito del receptor cuando se informa su código. Se omite la condición D222 de NT 28.",
+    "evidencia": "Con y sin código aparece únicamente la falta de Signature además de XML bien formado. El XSD permite omitir ambos campos por separado.",
+    "actual": "Con y sin código aparece únicamente la falta de Signature además de XML bien formado. El XSD permite omitir ambos campos por separado.",
+    "esperado": "Un código sin descripción señala D222 en NT 28 sin afirmar validez territorial.",
+    "impacto": "Se omite la condición D222 de NT 28.",
+    "reproduccion": "En py-factura.xml cambiar emisión y firma al 10/12/2026, segmento CDC a 20261210 y ambos DV del CDC a 8. Agregar cDisRec=1 al final de gDatRec.",
+    "fuente": "DNIT NT 28 §1.2, producción 04/12/2026",
+    "recomendacion": "Evaluar D221 y D222 según vigencia y distinguir existencia de correspondencia territorial.",
+    "alternativa": "Advertencia contextual hasta conocer fecha de procesamiento.",
+    "riesgo": "Aplicar la edición a envíos anteriores.",
+    "esfuerzo": "S",
+    "dependencias": [],
+    "pruebas": "Pares completos e incompletos y fecha previa.",
+    "criterios_aceptacion": [
+      "Un código sin descripción señala D222 en NT 28 sin afirmar validez territorial."
+    ]
+  },
+  {
+    "id": "FIS-AR-002",
+    "titulo": "La búsqueda de un código único ignora el servicio",
+    "categoria": "Exactitud fiscal",
+    "pais": "Argentina",
+    "gravedad": "Media",
+    "certeza": "Confirmado mediante reproducción",
+    "estado": "Abierto",
+    "fase": "6B",
+    "archivos": [
+      "backend/Services/Argentina/ArcaCatalog.cs",
+      "backend/Validators/Argentina/ArcaResponseValidator.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/Services/Argentina/ArcaCatalog.cs",
+        "lineas": "20-30"
+      },
+      {
+        "archivo": "backend/Validators/Argentina/ArcaResponseValidator.cs",
+        "lineas": "8-25"
+      }
+    ],
+    "clase": "ArcaCatalog",
+    "metodo": "Lookup",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "La búsqueda de un código único ignora el servicio. La explicación puede corresponder a otra operación.",
+    "evidencia": "Se muestra la descripción de 700 de CAEA aunque el contexto detectado es CAE.",
+    "actual": "Se muestra la descripción de 700 de CAEA aunque el contexto detectado es CAE.",
+    "esperado": "Un contexto incompatible mantiene el mensaje y evita atribución automática.",
+    "impacto": "La explicación puede corresponder a otra operación.",
+    "reproduccion": "Analizar FECAESolicitarResponse con Errors/Err, Code 700 y Msg Demo.",
+    "fuente": "Catálogo ARCA local, entrada 700 p. 141",
+    "recomendacion": "Resolver primero por servicio y admitir solo entradas generales explícitas fuera de él.",
+    "alternativa": "Presentar candidatos con su contexto.",
+    "riesgo": "Dejar sin glosa mensajes incompletos.",
+    "esfuerzo": "S",
+    "dependencias": [],
+    "pruebas": "Código 700 en CAE, CAEA y fragmento aislado.",
+    "criterios_aceptacion": [
+      "Un contexto incompatible mantiene el mensaje y evita atribución automática."
+    ]
+  },
+  {
+    "id": "CMP-002",
+    "titulo": "Una factura única se coteja aunque no coincida la referencia",
+    "categoria": "Comparación",
+    "pais": "Argentina",
+    "gravedad": "Media",
+    "certeza": "Confirmado mediante reproducción",
+    "estado": "Abierto",
+    "fase": "6B",
+    "archivos": [
+      "backend/Comparators/ArcaComparator.cs",
+      "Tests/ArgentinaTests.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/Comparators/ArcaComparator.cs",
+        "lineas": "34-73"
+      },
+      {
+        "archivo": "Tests/ArgentinaTests.cs",
+        "lineas": "155-159"
+      }
+    ],
+    "clase": "ArcaComparator",
+    "metodo": "Compare",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "Una factura única se coteja aunque no coincida la referencia. Una comparación exploratoria puede interpretarse como un vínculo.",
+    "evidencia": "Asociado/Nro dice Revisar, pero aparecen coincidencias de DocNro y moneda bajo Factura 503 ↔ nota 90.",
+    "actual": "Asociado/Nro dice Revisar, pero aparecen coincidencias de DocNro y moneda bajo Factura 503 ↔ nota 90.",
+    "esperado": "El candidato 503 no se presenta como contraparte confirmada de 504.",
+    "impacto": "Una comparación exploratoria puede interpretarse como un vínculo.",
+    "reproduccion": "Cambiar Nro 503 por 504 en arca-nota.xml y comparar con arca-factura.xml.",
+    "fuente": null,
+    "recomendacion": "Separar candidatos de vínculos probados, comprobar emisor y clave.",
+    "alternativa": "Conservar cotejo manual marcado en cada fila.",
+    "riesgo": "Perder ayuda para referencias erróneas.",
+    "esfuerzo": "S",
+    "dependencias": [],
+    "pruebas": "En ambos órdenes con referencia equivocada, múltiple y parcial.",
+    "criterios_aceptacion": [
+      "El candidato 503 no se presenta como contraparte confirmada de 504."
+    ]
+  },
+  {
+    "id": "FIS-PY-002",
+    "titulo": "Las revisiones de código se resuelven por orden del archivo",
+    "categoria": "Exactitud fiscal",
+    "pais": "Paraguay",
+    "gravedad": "Media",
+    "certeza": "Confirmado mediante inspección de código",
+    "estado": "Abierto",
+    "fase": "6B",
+    "archivos": [
+      "backend/Services/Paraguay/SifenCatalog.cs",
+      "backend/Validators/Paraguay/SifenResponses.cs",
+      "backend/Catalogs/Paraguay/sifen-errors.json"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/Services/Paraguay/SifenCatalog.cs",
+        "lineas": "30-51"
+      },
+      {
+        "archivo": "backend/Validators/Paraguay/SifenResponses.cs",
+        "lineas": "17-44"
+      },
+      {
+        "archivo": "backend/Catalogs/Paraguay/sifen-errors.json",
+        "lineas": "1561-1592"
+      }
+    ],
+    "clase": "SifenCatalog",
+    "metodo": "Lookup",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "Las revisiones de código se resuelven por orden del archivo. Una glosa moderna puede explicar una respuesta histórica.",
+    "evidencia": "Existen tres fuentes para 1321. Lookup toma LastOrDefault sin recibir fecha de proceso.",
+    "actual": "Existen tres fuentes para 1321. Lookup toma LastOrDefault sin recibir fecha de proceso.",
+    "esperado": "La interpretación es estable al reordenar el catálogo y explica empates.",
+    "impacto": "Una glosa moderna puede explicar una respuesta histórica.",
+    "reproduccion": "Buscar 1321 y seguir la llamada desde una respuesta con dFecProc.",
+    "fuente": "MT 150 y NT 21 y 24",
+    "recomendacion": "Seleccionar contexto y vigencia efectiva documentada.",
+    "alternativa": "Mostrar todas las revisiones si faltan datos.",
+    "riesgo": "Confundir publicación con producción.",
+    "esfuerzo": "M",
+    "dependencias": [
+      "Cronología por ambiente"
+    ],
+    "pruebas": "Invertir orden, probar fecha previa, posterior y ausente.",
+    "criterios_aceptacion": [
+      "La interpretación es estable al reordenar el catálogo y explica empates."
+    ]
+  },
+  {
+    "id": "FIS-UY-003",
+    "titulo": "Quedan sin conciliar rangos diarios y contingencia",
+    "categoria": "Exactitud fiscal",
+    "pais": "Uruguay",
+    "gravedad": "Media",
+    "certeza": "Confirmado mediante inspección de código",
+    "estado": "Abierto",
+    "fase": "6C",
+    "archivos": [
+      "backend/CountryAnalyzers/Uruguay.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/CountryAnalyzers/Uruguay.cs",
+        "lineas": "27-40"
+      }
+    ],
+    "clase": "Uruguay",
+    "metodo": "Inspect",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "Quedan sin conciliar rangos diarios y contingencia. El recuento puede cuadrar sin corresponder a las series utilizadas.",
+    "evidencia": "Se revisan utilizados frente a emitidos más anulados y extremos invertidos. Falta la suma C43−C42+1 y la distinción CFC en esa rama.",
+    "actual": "Se revisan utilizados frente a emitidos más anulados y extremos invertidos. Falta la suma C43−C42+1 y la distinción CFC en esa rama.",
+    "esperado": "Se explica cualquier diferencia contra rangos y se conserva la excepción CFC.",
+    "impacto": "El recuento puede cuadrar sin corresponder a las series utilizadas.",
+    "reproduccion": "Seguir Reporte con un RDU_Item y contrastar C26 con la longitud inclusiva del rango.",
+    "fuente": "DGI Reporte 13.2 C26 y C41–43",
+    "recomendacion": "Validar por tipo y serie, incluyendo la excepción de CFC.",
+    "alternativa": "Mostrar conciliación pendiente.",
+    "riesgo": "Contar rangos duplicados dos veces.",
+    "esfuerzo": "M",
+    "dependencias": [],
+    "pruebas": "Rangos disjuntos, superpuestos, CFC sin C26 y CFE con hueco.",
+    "criterios_aceptacion": [
+      "Se explica cualquier diferencia contra rangos y se conserva la excepción CFC."
+    ]
+  },
+  {
+    "id": "FIS-CL-001",
+    "titulo": "La autenticidad del CAF queda pendiente",
+    "categoria": "Exactitud fiscal",
+    "pais": "Chile",
+    "gravedad": "Informativa",
+    "certeza": "Limitación conocida",
+    "estado": "Pendiente de validación",
+    "fase": "6C",
+    "archivos": [
+      "backend/Validators/Chile/SiiValidator.cs",
+      "backend/Validators/Chile/SiiSecurity.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/Validators/Chile/SiiValidator.cs",
+        "lineas": "131-158"
+      },
+      {
+        "archivo": "backend/Validators/Chile/SiiSecurity.cs",
+        "lineas": "116-142"
+      }
+    ],
+    "clase": "SiiValidator",
+    "metodo": "Stamp",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "La autenticidad del CAF queda pendiente. El operador debe distinguir rango declarado de autorización.",
+    "evidencia": "FRMA carece de verificación de confianza. FRMT utiliza la clave declarada.",
+    "actual": "FRMA carece de verificación de confianza. FRMT utiliza la clave declarada.",
+    "esperado": "El resultado de rango nunca acredita autenticidad ni autorización.",
+    "impacto": "El operador debe distinguir rango declarado de autorización.",
+    "reproduccion": "Revisar cl-caf.xml y el texto de Skipped incluso con folio en rango.",
+    "fuente": "SII Instructivo emisión",
+    "recomendacion": "Mantener explícito el límite y evaluar material oficial por versión.",
+    "alternativa": "Conservar revisión manual.",
+    "riesgo": "Confundir integridad con confianza.",
+    "esfuerzo": "L",
+    "dependencias": [
+      "Material oficial verificable de SII"
+    ],
+    "pruebas": "CAF con y sin material de confianza verificado.",
+    "criterios_aceptacion": [
+      "El resultado de rango nunca acredita autenticidad ni autorización."
+    ]
+  },
+  {
+    "id": "ARC-002",
+    "titulo": "El contrato exige conocer los cuatro países en varias capas",
+    "categoria": "Arquitectura",
+    "pais": "Todos",
+    "gravedad": "Media",
+    "certeza": "Confirmado mediante inspección de código",
+    "estado": "Abierto",
+    "fase": "6D",
+    "archivos": [
+      "backend/DTOs/Reports.cs",
+      "backend/Comparators/Comparator.cs",
+      "backend/Services/Analysis.cs",
+      "frontend/src/components/Results.tsx"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/DTOs/Reports.cs",
+        "lineas": "1-6"
+      },
+      {
+        "archivo": "backend/Comparators/Comparator.cs",
+        "lineas": "4-43"
+      },
+      {
+        "archivo": "backend/Services/Analysis.cs",
+        "lineas": "3-13"
+      },
+      {
+        "archivo": "frontend/src/components/Results.tsx",
+        "lineas": "127-158"
+      }
+    ],
+    "clase": "Comparator",
+    "metodo": "Compare",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "El contrato exige conocer los cuatro países en varias capas. Un cambio de nombre o contrato exige ediciones coordinadas.",
+    "evidencia": "Report tiene cuatro propiedades y el despacho mezcla tipos, rótulos y filas ARCA en rows.",
+    "actual": "Report tiene cuatro propiedades y el despacho mezcla tipos, rótulos y filas ARCA en rows.",
+    "esperado": "El despacho deja de depender de rótulos traducidos y los clientes actuales siguen leyendo los resultados.",
+    "impacto": "Un cambio de nombre o contrato exige ediciones coordinadas.",
+    "reproduccion": "Seguir el agregado de un quinto perfil desde DI hasta la exportación.",
+    "fuente": null,
+    "recomendacion": "Definir adaptadores con clave estable y diagnóstico común opcional.",
+    "alternativa": "Conservar propiedades y extraer solo el despacho.",
+    "riesgo": "Romper consumidores de rows.",
+    "esfuerzo": "L",
+    "dependencias": [
+      "ARC-001"
+    ],
+    "pruebas": "Instantáneas HTTP y CSV de los cuatro perfiles.",
+    "criterios_aceptacion": [
+      "El despacho deja de depender de rótulos traducidos y los clientes actuales siguen leyendo los resultados."
+    ]
+  },
+  {
+    "id": "CMP-003",
+    "titulo": "DGI coteja texto y posición sin distinguir cambio de representación",
+    "categoria": "Comparación",
+    "pais": "Uruguay",
+    "gravedad": "Media",
+    "certeza": "Confirmado mediante inspección de código",
+    "estado": "Abierto",
+    "fase": "6D",
+    "archivos": [
+      "backend/Comparators/DgiComparator.cs",
+      "backend/Services/Uruguay/DgiXml.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/Comparators/DgiComparator.cs",
+        "lineas": "43-64"
+      },
+      {
+        "archivo": "backend/Services/Uruguay/DgiXml.cs",
+        "lineas": "5-21"
+      }
+    ],
+    "clase": "DgiComparator",
+    "metodo": "Pair / Fields",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "DGI coteja texto y posición sin distinguir cambio de representación. Diferencias de orden o escala pueden confundirse con cambios de importe.",
+    "evidencia": "La unión compara cadenas y empareja por índice. Las referencias múltiples no se resuelven como nota única.",
+    "actual": "La unión compara cadenas y empareja por índice. Las referencias múltiples no se resuelven como nota única.",
+    "esperado": "La equivalencia decimal no elimina diferencias XML y la identidad dudosa queda explícita.",
+    "impacto": "Diferencias de orden o escala pueden confundirse con cambios de importe.",
+    "reproduccion": "Seguir dos ítems intercambiados y cambiar una representación 100 por 100.00.",
+    "fuente": null,
+    "recomendacion": "Usar claves fiables y decimales tipados, conservar el valor literal.",
+    "alternativa": "Indicar cruce posicional y revisión.",
+    "riesgo": "Unificar artículos repetidos indebidamente.",
+    "esfuerzo": "M",
+    "dependencias": [
+      "CMP-001"
+    ],
+    "pruebas": "Productos duplicados, permutados y referencias globales.",
+    "criterios_aceptacion": [
+      "La equivalencia decimal no elimina diferencias XML y la identidad dudosa queda explícita."
+    ]
+  },
+  {
+    "id": "UI-001",
+    "titulo": "Una selección inválida deja disponible el archivo anterior",
+    "categoria": "Interfaz",
+    "pais": "Todos",
+    "gravedad": "Media",
+    "certeza": "Confirmado mediante reproducción",
+    "estado": "Abierto",
+    "fase": "6E",
+    "archivos": [
+      "frontend/src/pages/Tool.tsx"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "frontend/src/pages/Tool.tsx",
+        "lineas": "36-51"
+      },
+      {
+        "archivo": "frontend/src/pages/Tool.tsx",
+        "lineas": "95-114"
+      }
+    ],
+    "clase": "Tool",
+    "metodo": "choose",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "Una selección inválida deja disponible el archivo anterior. Se puede procesar otro documento por error.",
+    "evidencia": "Aparece la alerta, el nombre anterior permanece visible y Analizar sigue habilitado.",
+    "actual": "Aparece la alerta, el nombre anterior permanece visible y Analizar sigue habilitado.",
+    "esperado": "La acción queda bloqueada hasta resolver el rechazo.",
+    "impacto": "Se puede procesar otro documento por error.",
+    "reproduccion": "Seleccionar uy-factura.xml y sustituir por fallo.txt en el selector de archivos mediante Playwright.",
+    "fuente": null,
+    "recomendacion": "Invalidar el slot rechazado y exigir selección válida.",
+    "alternativa": "Solicitar confirmación visible para reutilizarlo.",
+    "riesgo": "Descartar el otro archivo válido del par.",
+    "esfuerzo": "S",
+    "dependencias": [],
+    "pruebas": "Selector, arrastre y reemplazo de uno o dos ficheros.",
+    "criterios_aceptacion": [
+      "La acción queda bloqueada hasta resolver el rechazo."
+    ]
+  },
+  {
+    "id": "UI-002",
+    "titulo": "Los filtros usan nombres internos y la búsqueda XML depende del placeholder",
+    "categoria": "Interfaz",
+    "pais": "Todos",
+    "gravedad": "Baja",
+    "certeza": "Confirmado mediante inspección de código",
+    "estado": "Abierto",
+    "fase": "6E",
+    "archivos": [
+      "frontend/src/components/ArcaDetails.tsx",
+      "frontend/src/components/Results.tsx",
+      "frontend/smoke.mjs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "frontend/src/components/ArcaDetails.tsx",
+        "lineas": "225-247"
+      },
+      {
+        "archivo": "frontend/src/components/Results.tsx",
+        "lineas": "32-47"
+      },
+      {
+        "archivo": "frontend/smoke.mjs",
+        "lineas": "48-61"
+      }
+    ],
+    "clase": "Diagnostics",
+    "metodo": "render / Source",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "Los filtros usan nombres internos y la búsqueda XML depende del placeholder. La navegación asistida pierde contexto en español.",
+    "evidencia": "aria-label usa level o category y el buscador pierde su texto visible al escribir.",
+    "actual": "aria-label usa level o category y el buscador pierde su texto visible al escribir.",
+    "esperado": "Todos los controles tienen nombre en español y se distinguen los dos XML.",
+    "impacto": "La navegación asistida pierde contexto en español.",
+    "reproduccion": "Inspeccionar el nombre accesible de los selectores y escribir una búsqueda.",
+    "fuente": null,
+    "recomendacion": "Etiquetas persistentes con rol y documento.",
+    "alternativa": "aria-labelledby con texto oculto accesible.",
+    "riesgo": "Actualizar selectores de smoke.",
+    "esfuerzo": "S",
+    "dependencias": [],
+    "pruebas": "Tabulador, lector y dos archivos.",
+    "criterios_aceptacion": [
+      "Todos los controles tienen nombre en español y se distinguen los dos XML."
+    ]
+  },
+  {
+    "id": "PERF-001",
+    "titulo": "Mostrar cien filas no limita el trabajo previo",
+    "categoria": "Rendimiento",
+    "pais": "Todos",
+    "gravedad": "Media",
+    "certeza": "Confirmado mediante reproducción",
+    "estado": "Abierto",
+    "fase": "6E",
+    "archivos": [
+      "frontend/src/components/Results.tsx",
+      "backend/Comparators/Comparator.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "frontend/src/components/Results.tsx",
+        "lineas": "13-56"
+      },
+      {
+        "archivo": "frontend/src/components/Results.tsx",
+        "lineas": "80-123"
+      },
+      {
+        "archivo": "frontend/src/components/Results.tsx",
+        "lineas": "150-210"
+      },
+      {
+        "archivo": "backend/Comparators/Comparator.cs",
+        "lineas": "7-43"
+      }
+    ],
+    "clase": "Results",
+    "metodo": "render / Comparator.Compare",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "Mostrar cien filas no limita el trabajo previo. Más memoria y trabajo por actualización. La latencia visual no se midió.",
+    "evidencia": "70 798 bytes de entrada producen 347 275 bytes JSON. Se crean detalles y mensajes completos antes de copiar.",
+    "actual": "70 798 bytes de entrada producen 347 275 bytes JSON. Se crean detalles y mensajes completos antes de copiar.",
+    "esperado": "No se materializa el texto de copia hasta solicitarlo y el CSV conserva filas no visibles.",
+    "impacto": "Más memoria y trabajo por actualización. La latencia visual no se midió.",
+    "reproduccion": "Repetir la comparación de 150 líneas del informe de rendimiento.",
+    "fuente": null,
+    "recomendacion": "Preparar copia bajo demanda, medir render y virtualizar XML si procede.",
+    "alternativa": "Mantener JSON y diferir paneles cerrados.",
+    "riesgo": "Perder contenido al exportar.",
+    "esfuerzo": "M",
+    "dependencias": [],
+    "pruebas": "Comparar tiempo y tamaño con la misma serie y validar CSV íntegro.",
+    "criterios_aceptacion": [
+      "No se materializa el texto de copia hasta solicitarlo y el CSV conserva filas no visibles."
+    ]
+  },
+  {
+    "id": "TEST-001",
+    "titulo": "Las pruebas de diagnóstico no siempre fijan contexto y gravedad",
+    "categoria": "Pruebas",
+    "pais": "Todos",
+    "gravedad": "Media",
+    "certeza": "Confirmado mediante inspección de código",
+    "estado": "Abierto",
+    "fase": "6F",
+    "archivos": [
+      "Tests/UruguayTests.cs",
+      "Tests/ParaguayTests.cs",
+      "Tests/ArgentinaTests.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "Tests/UruguayTests.cs",
+        "lineas": "44-86"
+      },
+      {
+        "archivo": "Tests/ParaguayTests.cs",
+        "lineas": "182-187"
+      },
+      {
+        "archivo": "Tests/ArgentinaTests.cs",
+        "lineas": "39-44"
+      }
+    ],
+    "clase": "UruguayTests",
+    "metodo": "Finding / Context",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "Las pruebas de diagnóstico no siempre fijan contexto y gravedad. Una guía semánticamente discutible pasa en verde.",
+    "evidencia": "Finding acepta cualquier incidencia del campo. Context exige CAE para E04 y Catalog fija 106 entradas.",
+    "actual": "Finding acepta cualquier incidencia del campo. Context exige CAE para E04 y Catalog fija 106 entradas.",
+    "esperado": "Un cambio de significado o asociación falla aunque coincidan el campo y el recuento.",
+    "impacto": "Una guía semánticamente discutible pasa en verde.",
+    "reproduccion": "Leer aserciones para E04 y las teorías por campo.",
+    "fuente": null,
+    "recomendacion": "Añadir oráculos independientes con versión, valor, ruta, gravedad y ausencia de diagnósticos incompatibles.",
+    "alternativa": "Pruebas de contrato por familia con casos dorados.",
+    "riesgo": "Fijar textos incidentales.",
+    "esfuerzo": "M",
+    "dependencias": [
+      "FIS-UY-001"
+    ],
+    "pruebas": "Pares positivo y negativo y fecha límite por regla.",
+    "criterios_aceptacion": [
+      "Un cambio de significado o asociación falla aunque coincidan el campo y el recuento."
+    ]
+  },
+  {
+    "id": "DOC-001",
+    "titulo": "El expediente DGI carece de cotejo binario oficial",
+    "categoria": "Fuentes",
+    "pais": "Uruguay",
+    "gravedad": "Baja",
+    "certeza": "Limitación conocida",
+    "estado": "Pendiente de validación",
+    "fase": "6F",
+    "archivos": [
+      "docs/uruguay/official-sources.md",
+      "backend/Services/Uruguay/DgiCatalog.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "docs/uruguay/official-sources.md",
+        "lineas": "1-30"
+      },
+      {
+        "archivo": "backend/Services/Uruguay/DgiCatalog.cs",
+        "lineas": "4-6"
+      }
+    ],
+    "clase": "DgiCatalog",
+    "metodo": "Schema / Format",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "El expediente DGI carece de cotejo binario oficial. No se acredita que esos bytes coincidan con producción.",
+    "evidencia": "El índice confirma las versiones, pero los diez archivos provienen de copias y no se pudo comparar el ZIP oficial.",
+    "actual": "El índice confirma las versiones, pero los diez archivos provienen de copias y no se pudo comparar el ZIP oficial.",
+    "esperado": "Cada diferencia queda explicada por archivo o se conserva el estado pendiente.",
+    "impacto": "No se acredita que esos bytes coincidan con producción.",
+    "reproduccion": "Contrastar los enlaces del expediente con Documentos de interés de DGI.",
+    "fuente": "DGI Documentos de interés",
+    "recomendacion": "Registrar descarga oficial, hash por miembro, edición y fecha.",
+    "alternativa": "Mantener aviso de procedencia secundaria.",
+    "riesgo": "Confundir metadatos del ZIP con cambios funcionales.",
+    "esfuerzo": "S",
+    "dependencias": [
+      "ZIP oficial 1.44.2"
+    ],
+    "pruebas": "Comparación binaria y recompilación de esquemas aislada.",
+    "criterios_aceptacion": [
+      "Cada diferencia queda explicada por archivo o se conserva el estado pendiente."
+    ]
+  },
+  {
+    "id": "DEP-001",
+    "titulo": "Herramientas de desarrollo comparten el manifiesto de ejecución",
+    "categoria": "Dependencias",
+    "pais": "Todos",
+    "gravedad": "Baja",
+    "certeza": "Confirmado mediante inspección de código",
+    "estado": "Abierto",
+    "fase": "6F",
+    "archivos": [
+      "frontend/package.json"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "frontend/package.json",
+        "lineas": "13-29"
+      }
+    ],
+    "clase": "frontend",
+    "metodo": "scripts.build",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "Herramientas de desarrollo comparten el manifiesto de ejecución. Una instalación omitiendo desarrollo arrastra herramientas. No implica exposición del bundle.",
+    "evidencia": "TypeScript, Prettier y Playwright están en dependencies. Vite y TypeScript muestran versiones mayores disponibles.",
+    "actual": "TypeScript, Prettier y Playwright están en dependencies. Vite y TypeScript muestran versiones mayores disponibles.",
+    "esperado": "La entrega estática no necesita herramientas de prueba ni compilador.",
+    "impacto": "Una instalación omitiendo desarrollo arrastra herramientas. No implica exposición del bundle.",
+    "reproduccion": "Revisar dependencies y ejecutar npm outdated.",
+    "fuente": null,
+    "recomendacion": "Clasificar dependencias por etapa y documentar la construcción reproducible.",
+    "alternativa": "Desplegar únicamente dist.",
+    "riesgo": "Omitir herramientas durante el build.",
+    "esfuerzo": "S",
+    "dependencias": [],
+    "pruebas": "Instalación limpia, compilación y smoke.",
+    "criterios_aceptacion": [
+      "La entrega estática no necesita herramientas de prueba ni compilador."
+    ]
+  },
+  {
+    "id": "MAP-001",
+    "titulo": "Falta evidencia para unir XML con pantallas y registros",
+    "categoria": "Integración",
+    "pais": "Todos",
+    "gravedad": "Informativa",
+    "certeza": "Limitación conocida",
+    "estado": "Pendiente de validación",
+    "fase": "7",
+    "archivos": [
+      "backend/DTOs/Reports.cs",
+      "backend/Services/Uruguay/DgiXml.cs"
+    ],
+    "ubicaciones": [
+      {
+        "archivo": "backend/DTOs/Reports.cs",
+        "lineas": "1-4"
+      },
+      {
+        "archivo": "backend/Services/Uruguay/DgiXml.cs",
+        "lineas": "4-17"
+      }
+    ],
+    "clase": "Issue",
+    "metodo": "Path / DgiXml.PathOf",
+    "commit": "2f6f7fbdf289aebc2092ad8b10e38b3c43ffd4dd",
+    "descripcion": "Falta evidencia para unir XML con pantallas y registros. No puede inferirse una columna fiable desde el nombre local.",
+    "evidencia": "La ruta DGI no lleva índices y la posición se guarda aparte. No hay identificador de equivalencia ni versión de pantalla.",
+    "actual": "La ruta DGI no lleva índices y la posición se guarda aparte. No hay identificador de equivalencia ni versión de pantalla.",
+    "esperado": "Ninguna relación se considera confirmada sin evidencia y alcance de versión.",
+    "impacto": "No puede inferirse una columna fiable desde el nombre local.",
+    "reproduccion": "Comparar dos Item hermanos y examinar los datos de diagnóstico.",
+    "fuente": null,
+    "recomendacion": "Registrar equivalencias versionadas, cardinalidad y evidencia.",
+    "alternativa": "Iniciar con diccionario documental sin conexiones.",
+    "riesgo": "Confundir posición con clave persistente.",
+    "esfuerzo": "XL",
+    "dependencias": [
+      "ARC-002",
+      "Muestras anonimizadas y diccionario autorizado"
+    ],
+    "pruebas": "Muestras anonimizadas trazadas en ambos sentidos.",
+    "criterios_aceptacion": [
+      "Ninguna relación se considera confirmada sin evidencia y alcance de versión."
+    ]
+  }
+]

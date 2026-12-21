@@ -118,9 +118,22 @@ public static class SiiSecurity
             var dd = nodes[i]; if (dd.Parent?.Name.LocalName != "TED") continue;
             string? number = Identity(dd.Parent.Parent);
             void Log(string level, string msg) => issues.Add(new(level, msg, "TED", number, "FRMT", PathOf(dd.Parent) + "/FRMT", Source: SiiCatalog.Stamp));
-            var da = dd.Cl("CAF").Cl("DA"); var key = da.Cl("RSAPK");
+            var caf = dd.Cl("CAF");
+            var da = caf.Cl("DA"); var key = da.Cl("RSAPK");
+            if (dd.Parent.Parent.Many("TED").Length > 1 || dd.Parent.Many("DD").Length != 1 || dd.Parent.Many("FRMT").Length > 1 || dd.Many("CAF").Length != 1 || caf.Many("DA").Length != 1 || caf.Many("FRMA").Length > 1 || da.Many("RSAPK").Length > 1 || key.Many("M").Length > 1 || key.Many("E").Length > 1)
+            { Log("Advertencia", "FRMT indeterminado. Estructura TED o CAF ausente o ambigua."); continue; }
+            void Authority(string level, string message) => issues.Add(new(level, message, "CAF", number, "FRMA", PathOf(caf) + "/FRMA", Source: SiiCatalog.Stamp, Origin: "Control local"));
             if (dd.Cl("CAF").Read("FRMA") == "" || da == null || da.Read("IDK") == "" || dd.Cl("CAF").Cl("FRMA")?.Attribute("algoritmo")?.Value is not ("SHA1withRSA" or "SHA1withDSA"))
-                Log("Error", "CAF incompleto o algoritmo FRMA no reconocido.");
+                Authority("Error", "CAF incompleto o algoritmo FRMA no reconocido. Autenticidad indeterminada.");
+            else
+            {
+                try
+                {
+                    Convert.FromBase64String(caf.Read("FRMA"));
+                    Authority("Información", "FRMA presente en Base64. Autenticidad indeterminada sin clave oficial de confianza. Autorización fiscal sin verificar.");
+                }
+                catch (FormatException) { Authority("Error", "FRMA con Base64 inválido. Autenticidad indeterminada."); }
+            }
             if (dd.Parent.Read("FRMT") == "" || key == null || dd.Parent.Cl("FRMT")?.Attribute("algoritmo")?.Value != "SHA1withRSA") { Log("Advertencia", "FRMT o clave pública RSA ausente o incompatible."); continue; }
             if (dd.DescendantsAndSelf().Any(e => e.Name.LocalName == "DD" && e != dd || e.HasElements && e.Nodes().OfType<XText>().Any(t => !string.IsNullOrWhiteSpace(t.Value))) || matches.Count != nodes.Length || uncertain || dd.Descendants().Any(e => e.Name.Namespace != dd.Name.Namespace) || matches[i].Value.Any(c => c > 127) && !raw.StartsWith("<?xml", StringComparison.OrdinalIgnoreCase))
             {
@@ -136,7 +149,7 @@ public static class SiiSecurity
                 var compact = Regex.Replace(literal, @"(</[a-zA-Z0-9]+>|<(?:DD|CAF|DA|RNG|RSAPK)(?: [^>]*)?>)[ \r\n\t]+(?=<)", "$1");
                 var bytes = Encoding.Latin1.GetBytes(compact);
                 bool ok = rsa.VerifyData(bytes, Convert.FromBase64String(dd.Parent.Read("FRMT")), HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1);
-                Log(ok ? "Información" : "Error", ok ? "Integridad TED verificada con la clave declarada en CAF." : "Firma TED no coincide.");
+                Log(ok ? "Información" : "Error", ok ? "Integridad TED verificada con la clave declarada en CAF. No acredita autenticidad del CAF ni autorización fiscal." : "Firma TED no coincide.");
             }
             catch (Exception e) when (e is CryptographicException or FormatException or ArgumentException) { Log("Advertencia", "FRMT o clave pública no interpretable."); }
         }

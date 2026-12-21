@@ -15,7 +15,9 @@ public static class SifenResponses
             var identifiers = new[] { group, parent }.Distinct().SelectMany(e => e.Elements()).Where(n => n.Name.LocalName is "id" or "Id" or "dCDC" or "CDC").Select(n => Short(n.Value.Trim())).Distinct().ToList();
             var cdc = lot || ev || identifiers.Count != 1 ? "" : identifiers[0];
             var state = Near("dEstRes");
-            var date = Short(group.AncestorsAndSelf().Select(a => a.Read("dFecProc")).FirstOrDefault(s => s != ""));
+            var dates = group.AncestorsAndSelf().FirstOrDefault(a => a.Elements().Any(e => e.Name.LocalName == "dFecProc"))?.Elements().Where(e => e.Name.LocalName == "dFecProc").ToArray() ?? [];
+            var date = dates is [{ HasElements: false } single] ? Short(single.Value.Trim()) : "";
+            if (dates.Length > 1) report.Issues.Add(new("Advertencia", "Fecha de procesamiento repetida. No se atribuye vigencia.", "Fechas", Field: "dFecProc", Path: PathOf(dates[0]), Origin: "Control local"));
             var protocol = lot ? Near("dProtConsLote") : Near("dProtAut");
             var msg = group.Read(n.Name.LocalName == "dCodResLot" ? "dMsgResLot" : "dMsgRes");
             if (msg.Length > 2048) throw new InvalidDataException("Mensaje SIFEN demasiado largo.");
@@ -31,7 +33,7 @@ public static class SifenResponses
                 DateTimeOffset.TryParseExact(date, "yyyy-MM-dd'T'HH:mm:sszzz", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var stamp) ? DateOnly.FromDateTime(stamp.DateTime) : null;
             var entry = catalog.Lookup(code, service, processed);
             var version = group.AncestorsAndSelf().Select(a => a.Read("dVerFor")).FirstOrDefault(v => v != "");
-            if (version is not (null or "150")) entry = null;
+            if (version is not (null or "150") || dates.Length > 1) entry = null;
             var outcome = (service != null && entry == null || version is not (null or "150")) ? (state != "" ? state : "Sin estado concluyente") : code switch
             {
                 "0300" => "Lote recibido, sin autorización individual",
@@ -51,7 +53,7 @@ public static class SifenResponses
             var scope = lot ? "Lote" : ev ? "Evento" : entry?.Entry.Scope ?? "Resultado";
             report.Sifen!.Results.Add(new(code, msg, state, cdc, protocol, date, scope, outcome));
             var level = state.Contains("rechaz", StringComparison.OrdinalIgnoreCase) ? "Error" : ev && code == "0600" ? "Evento" : state.Contains("observ", StringComparison.OrdinalIgnoreCase) ? "Observación" : entry?.Entry.Level ?? "Información";
-            var fallback = version is not (null or "150") ? "Versión sin soporte. Sin interpretación fiscal." : code == "" ? "Sin código" : catalog.Alternatives(code);
+            var fallback = dates.Length > 1 ? "Fecha de procesamiento ambigua. Sin selección de vigencia." : version is not (null or "150") ? "Versión sin soporte. Sin interpretación fiscal." : code == "" ? "Sin código" : catalog.Alternatives(code);
             report.Issues.Add(new(level, msg != "" ? msg : outcome, entry?.Entry.Category ?? scope, Field: entry?.Entry.Fields ?? n.Name.LocalName, Path: PathOf(n), Code: code, Description: entry?.Entry.Description ?? fallback, Cause: entry?.Guide.Cause, Recommendation: entry?.Guide.Recommendation, Source: entry?.Source, Origin: "SIFEN · XML", Cdc: cdc));
             if (date != "" && !SifenValidator.Time(date).HasValue && !DateTimeOffset.TryParseExact(date, "yyyy-MM-dd'T'HH:mm:sszzz", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out _)) report.Issues.Add(new("Advertencia", "Fecha de procesamiento inválida.", "Fechas", Field: "dFecProc", Value: date, Cdc: cdc));
         }

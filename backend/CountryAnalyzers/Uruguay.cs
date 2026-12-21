@@ -27,14 +27,13 @@ public class Uruguay(DgiCatalog catalog) : ICountryAnalyzer
             }
             else if (kind == "Reporte")
             {
-                foreach (var group in p.Elements().Where(x => x.Name.LocalName.StartsWith("Rsmn_")))
+                var seen = new HashSet<string>();
+                foreach (var group in p.Elements().Where(x => x.Name.Namespace == p.Name.Namespace && x.Name.LocalName.StartsWith("Rsmn_")))
                 {
                     var summary = Read(group, group.UyChild("RsmnData"));
                     summary["Grupo"] = group.Name.LocalName;
                     dgi.Results.Add(summary);
-                    if (summary.Num("CantDocsUtil") is decimal used && summary.Num("CantDocsEmi") is decimal count && summary.Num("CantDocsAnulados") is decimal voided && used != count + voided) report.Issues.Add(new("Advertencia", "Utilizados distintos de emitidos más anulados.", "Reporte", Field: "CantDocsUtil"));
-                    foreach (var range in group.Nodes("RDU_Item", "RDA_Item"))
-                        if (Read(range).Num("NroDesde") > Read(range).Num("NroHasta")) report.Issues.Add(new("Advertencia", "Rango invertido en reporte diario.", "Reporte", Field: "NroHasta", Path: PathOf(range) + "/NroHasta", Source: "DGI · Reporte v13.2 · https://www.efactura.dgi.gub.uy/files/formato_reporte_cfe_v13_2-pdf?es"));
+                    DailyReport.Check(group, seen, report);
                 }
             }
             else

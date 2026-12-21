@@ -154,7 +154,7 @@ public partial class SiiValidator
         else if (Folio(folio))
         {
             if (Num(folio) < range.Amount("D") || Num(folio) > range.Amount("H")) Flag(id, "Folio", "Folio fuera del rango CAF", range.Read("D") + "…" + range.Read("H"), "CAF");
-            else doc.Checks.Add("Folio dentro del rango CAF informado");
+            else doc.Checks.Add("Folio dentro del rango CAF informado. Autenticidad y autorización sin verificar.");
         }
     }
 }

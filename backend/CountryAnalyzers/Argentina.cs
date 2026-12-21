@@ -7,6 +7,20 @@ public class Argentina(ArcaCatalog catalog) : ICountryAnalyzer
     public void Inspect(XElement root, Report report)
     {
         var ar = report.Arca = new([], []);
+        foreach (var request in root.Nodes("FECAESolicitar").SelectMany(x => x.Children("FeCAEReq")))
+        {
+            if (request.Children("FeCabReq").ToArray() is not [var cab] || request.Children("FeDetReq").ToArray() is not [var details]) continue;
+            if (cab.Children("CantReg").Count() != 1)
+            {
+                report.Issues.Add(new("Advertencia", "CantReg ausente o repetido. No se puede conciliar la cabecera con el detalle.", "Solicitud CAE", Field: "CantReg", Path: PathOf(cab) + "/CantReg", Source: catalog.Source(40), Origin: "Comprobación parcial"));
+                continue;
+            }
+            var value = cab.Field("CantReg");
+            int count = details.Children("FECAEDetRequest").Count();
+            var code = !int.TryParse(value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int declared) || declared is < 1 or > 9998 ? "10001" : declared != count ? "10002" : null;
+            if (code != null && catalog.Lookup(code) is { } rule)
+                report.Issues.Add(new("Error", rule.Description, "Solicitud CAE", Field: "CantReg", Path: PathOf(cab) + "/CantReg", Value: value, Expected: code == "10001" ? "1 a 9998" : count.ToString(), Code: code, Recommendation: "Revisar la cabecera y los detalles de esta solicitud.", Source: catalog.Source(rule.Page), Origin: "WSFEv1 · control local"));
+        }
         var contexts = new Dictionary<XElement, ArcaVoucher>();
         foreach (var h in root.Nodes("FeCabResp", "FECAECabResponse", "FECAESolicitarResult", "FECAESolicitarResponse", "FECAEResponse"))
             if (h.Field("Resultado") != "") ar.Results.Add(h.Field("Resultado"));

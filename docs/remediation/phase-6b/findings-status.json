@@ -1,0 +1,256 @@
+[
+  {
+    "id": "FIS-UY-001",
+    "gravedad": "Alta",
+    "estado_anterior": "Abierto",
+    "estado_actual": "Mitigado",
+    "problema": "E04 orienta al CAE pese a la tabla de firmas de DGI",
+    "causa": "El diagnóstico recomienda contrastar CAE. E04 en v19 significa firma inválida. La anotación XSD local y las pruebas usan CAE. También divergen E02, E03, E05, E07 y motivos comerciales.",
+    "reproduccion": "Analizar uy-rechazado.xml y buscar E04 CAE en DGI. Comparar con tabla 4.3 v19.",
+    "correccion": "Interpretación condicional separada de la glosa y del esquema.",
+    "archivos": [
+      "Tests/FiscalRegressionTests.cs",
+      "backend/Catalogs/Uruguay/dgi-errors.json",
+      "backend/CountryAnalyzers/Uruguay.cs",
+      "backend/Services/Uruguay/DgiCatalog.cs"
+    ],
+    "fuentes": [
+      "Mensajes v19 §§4.1–4.4 y v18 §4.3",
+      "source-verification.md"
+    ],
+    "pruebas": "MessageVersion, Commercial",
+    "evidencia": "E04 firma y E03 CAE. Una glosa diferente suspende el consejo específico.",
+    "limitaciones": "Faltan acuses históricos etiquetados y remitente autenticado.",
+    "dependencias": [
+      "Acuses anonimizados con versión y remitente"
+    ],
+    "pendiente": "Verificar otras ediciones y homologar acuses."
+  },
+  {
+    "id": "CMP-001",
+    "gravedad": "Alta",
+    "estado_anterior": "Abierto",
+    "estado_actual": "Resuelto",
+    "problema": "La agrupación de productos pierde la relación entre columnas",
+    "causa": "Las siete filas Producto indican Igual. Cada columna se ordena por separado. Los diagnósticos aritméticos y las filas XML son independientes.",
+    "reproduccion": "En cl-factura.xml duplicar Detalle con NroLinDet 2 e igual código y nombre. Usar cantidades 1 y 2, precios y montos 10000 y 5000. En la copia intercambiar solo cantidades. Comparar.",
+    "correccion": "Emparejamiento por línea y registro completo con multiplicidad.",
+    "archivos": [
+      "Tests/FiscalRegressionTests.cs",
+      "backend/Comparators/SiiComparator.cs"
+    ],
+    "fuentes": [
+      "SII DTE 2.2, detalle",
+      "source-verification.md"
+    ],
+    "pruebas": "Repeated, RepeatedMultiplicity",
+    "evidencia": "La permuta genera dos diferencias QtyItem. 1 y 1.00 conservan diferencia estructural.",
+    "limitaciones": "No rastrea identidad comercial tras renumerar.",
+    "dependencias": [],
+    "pendiente": "Revisar manualmente pares ambiguos."
+  },
+  {
+    "id": "FIS-UY-002",
+    "gravedad": "Alta",
+    "estado_anterior": "Abierto",
+    "estado_actual": "Mitigado",
+    "problema": "El IVA de cabecera puede cuadrar con una base distinta del detalle",
+    "causa": "No aparece aviso de base. Se comprueban ítem y cabecera por separado.",
+    "reproduccion": "En uy-factura.xml cambiar Cantidad de 2 a 4 y MontoItem de 100 a 200. Conservar precio 50, IndFact 3 y base 100.",
+    "correccion": "Agrupación por indicador, ajustes asignados y división para bruto.",
+    "archivos": [
+      "Tests/FiscalRegressionTests.cs",
+      "backend/Validators/Uruguay/DgiBases.cs",
+      "backend/Validators/Uruguay/DgiValidator.cs"
+    ],
+    "fuentes": [
+      "CFE 25.2 A112–130, B4/B24, D2/D6/D7",
+      "source-verification.md"
+    ],
+    "pruebas": "TaxBases, Gross, Mixed, Global, UnsupportedTax",
+    "evidencia": "Base 100 frente a 200 e IVA 22 frente a 44. Ajustes de 10 dan 90 y 110.",
+    "limitaciones": "Perfiles especiales e indicadores no soportados se omiten con aviso.",
+    "dependencias": [
+      "Casos de modalidad bruta y descuentos"
+    ],
+    "pendiente": "Validar perfiles especiales y tolerancias con casos oficiales."
+  },
+  {
+    "id": "FIS-AR-001",
+    "gravedad": "Alta",
+    "estado_anterior": "Abierto",
+    "estado_actual": "Resuelto",
+    "problema": "Una factura en pesos sin cotización válida queda sin aviso",
+    "causa": "Ambas variantes solo devuelven información y controles correctos, sin diagnóstico de MonCotiz.",
+    "reproduccion": "En arca-factura.xml mantener MonId PES y eliminar MonCotiz o sustituir 1 por 0.",
+    "correccion": "Control decimal en solicitudes, sin exigir cotización en respuestas.",
+    "archivos": [
+      "Tests/ArgentinaTests.cs",
+      "Tests/FiscalRegressionTests.cs",
+      "backend/CountryAnalyzers/Argentina.cs",
+      "backend/Validators/Argentina/Currency.cs"
+    ],
+    "fuentes": [
+      "WSFEv1 4.8, 10037–10039, 10119",
+      "source-verification.md"
+    ],
+    "pruebas": "Pes, ValidRates, Service",
+    "evidencia": "PES con 2 declara 10039 y esperado 1. Se cubren cero, ausencia y texto.",
+    "limitaciones": "Sin cotización oficial ni historia completa.",
+    "dependencias": [],
+    "pendiente": "Contrastar cotización externamente cuando corresponda."
+  },
+  {
+    "id": "ARC-001",
+    "gravedad": "Alta",
+    "estado_anterior": "Abierto",
+    "estado_actual": "Resuelto",
+    "problema": "Un marcador genérico desplaza al perfil del documento",
+    "causa": "El CFE de ejemplo pasa de DGI a ARCA y pierde el informe DGI. Es una extensión sintética, sin afirmar validez XSD.",
+    "reproduccion": "Añadir un hijo Obs con Code 1 a la raíz de uy-factura.xml.",
+    "correccion": "Selección por evidencias y suspensión ante conflictos.",
+    "archivos": [
+      "Tests/FiscalRegressionTests.cs",
+      "backend/Comparators/ArcaComparator.cs",
+      "backend/Comparators/Comparator.cs",
+      "backend/Comparators/SiiComparator.cs",
+      "backend/CountryAnalyzers/Argentina.cs",
+      "backend/Services/Analysis.cs"
+    ],
+    "fuentes": [
+      "Estructuras de los cuatro perfiles y namespaces locales",
+      "source-verification.md"
+    ],
+    "pruebas": "Priority, NoGuess, DifferentCountries",
+    "evidencia": "Obs no desplaza al CFE en ningún orden. Mezcla CFE/DTE sin análisis fiscal.",
+    "limitaciones": "Identificación heurística de formatos soportados.",
+    "dependencias": [],
+    "pendiente": "Contrastar extensiones reales anonimizadas."
+  },
+  {
+    "id": "FIS-PY-001",
+    "gravedad": "Media",
+    "estado_anterior": "Abierto",
+    "estado_actual": "Resuelto",
+    "problema": "No se exige la descripción del distrito del receptor cuando se informa su código",
+    "causa": "Con y sin código aparece únicamente la falta de Signature además de XML bien formado. El XSD permite omitir ambos campos por separado.",
+    "reproduccion": "En py-factura.xml cambiar emisión y firma al 10/12/2026, segmento CDC a 20261210 y ambos DV del CDC a 8. Agregar cDisRec=1 al final de gDatRec.",
+    "correccion": "Advertencia por presencia, formato y vigencia contextual.",
+    "archivos": [
+      "Tests/FiscalRegressionTests.cs",
+      "backend/Validators/Paraguay/SifenParties.cs"
+    ],
+    "fuentes": [
+      "MT 150 D221/D222 y NT 28 §1.2",
+      "source-verification.md"
+    ],
+    "pruebas": "District, IncompleteDistrict",
+    "evidencia": "D221 sin D222 señala ruta y fuente. Par completo sin advertencia de presencia.",
+    "limitaciones": "Sin tabla territorial verificada ni certeza de fecha de procesamiento.",
+    "dependencias": [],
+    "pendiente": "Obtener tabla 2.1 versionada antes de cotejar nombres."
+  },
+  {
+    "id": "FIS-AR-002",
+    "gravedad": "Media",
+    "estado_anterior": "Abierto",
+    "estado_actual": "Resuelto",
+    "problema": "La búsqueda de un código único ignora el servicio",
+    "causa": "Se muestra la descripción de 700 de CAEA aunque el contexto detectado es CAE.",
+    "reproduccion": "Analizar FECAESolicitarResponse con Errors/Err, Code 700 y Msg Demo.",
+    "correccion": "Se elimina la coincidencia universal por código único.",
+    "archivos": [
+      "Tests/FiscalRegressionTests.cs",
+      "backend/CountryAnalyzers/Argentina.cs",
+      "backend/Services/Argentina/ArcaCatalog.cs",
+      "backend/Validators/Argentina/ArcaResponseValidator.cs"
+    ],
+    "fuentes": [
+      "WSFEv1 4.8 p. 141 y ámbitos del catálogo",
+      "source-verification.md"
+    ],
+    "pruebas": "Service, NoGuess",
+    "evidencia": "700 se interpreta en CAEA informativo y no en CAE, consulta o fragmento genérico.",
+    "limitaciones": "Operaciones no reconocidas requieren revisión.",
+    "dependencias": [],
+    "pendiente": "Mantener matriz de servicios por edición."
+  },
+  {
+    "id": "CMP-002",
+    "gravedad": "Media",
+    "estado_anterior": "Abierto",
+    "estado_actual": "Resuelto",
+    "problema": "Una factura única se coteja aunque no coincida la referencia",
+    "causa": "Asociado/Nro dice Revisar, pero aparecen coincidencias de DocNro y moneda bajo Factura 503 ↔ nota 90.",
+    "reproduccion": "Cambiar Nro 503 por 504 en arca-nota.xml y comparar con arca-factura.xml.",
+    "correccion": "Se elimina la asociación por existir una sola factura.",
+    "archivos": [
+      "Tests/FiscalRegressionTests.cs",
+      "backend/Comparators/ArcaComparator.cs"
+    ],
+    "fuentes": [
+      "WSFEv1 CbtesAsoc, normativa citada en docs/argentina",
+      "source-verification.md"
+    ],
+    "pruebas": "WrongNote, IncompatibleIssuer, ArgentinaTests.Compare",
+    "evidencia": "503 frente a 504 sin cotejo fiscal en ambos órdenes.",
+    "limitaciones": "Una clave sin emisor verificado solo identifica candidato. Sin saldo histórico.",
+    "dependencias": [],
+    "pendiente": "Revisar manualmente períodos y vínculos múltiples."
+  },
+  {
+    "id": "FIS-PY-002",
+    "gravedad": "Media",
+    "estado_anterior": "Abierto",
+    "estado_actual": "Mitigado",
+    "problema": "Las revisiones de código se resuelven por orden del archivo",
+    "causa": "Existen tres fuentes para 1321. Lookup toma LastOrDefault sin recibir fecha de proceso.",
+    "reproduccion": "Buscar 1321 y seguir la llamada desde una respuesta con dFecProc.",
+    "correccion": "Resolución por servicio y dFecProc con alternativas ante empate.",
+    "archivos": [
+      "Tests/FiscalRegressionTests.cs",
+      "Tests/ParaguayTests.cs",
+      "backend/Services/Paraguay/SifenCatalog.cs",
+      "backend/Validators/Paraguay/SifenResponses.cs"
+    ],
+    "fuentes": [
+      "MT 150 y NT 21/24 §1.1",
+      "source-verification.md"
+    ],
+    "pruebas": "History, HistoryConflict, catálogo invertido por HTTP",
+    "evidencia": "1321 selecciona NT 21 en 2024 y NT 24 desde 2025. Sin fecha no elige revisión.",
+    "limitaciones": "Sin cronología exhaustiva por servicio y ambiente.",
+    "dependencias": [
+      "Cronología por ambiente"
+    ],
+    "pendiente": "Completar vigencias oficiales y probar protocolos históricos."
+  },
+  {
+    "id": "TEST-001",
+    "gravedad": "Media",
+    "estado_anterior": "Abierto",
+    "estado_actual": "Parcialmente resuelto",
+    "problema": "Las pruebas de diagnóstico no siempre fijan contexto y gravedad",
+    "causa": "Finding acepta cualquier incidencia del campo. Context exige CAE para E04 y Catalog fija 106 entradas.",
+    "reproduccion": "Leer aserciones para E04 y las teorías por campo.",
+    "correccion": "Aserciones por significado, campos, rutas, vigencia y ausencia de atribuciones erróneas.",
+    "archivos": [
+      "Tests/ArgentinaTests.cs",
+      "Tests/FiscalRegressionTests.cs",
+      "Tests/ParaguayTests.cs",
+      "Tests/UruguayTests.cs",
+      "frontend/smoke.mjs"
+    ],
+    "fuentes": [
+      "Oráculos de los nueve casos y ejemplos sintéticos",
+      "source-verification.md"
+    ],
+    "pruebas": "FiscalRegressionTests, UruguayTests, smoke",
+    "evidencia": "31 de 33 casos iniciales fallaron en la base. La rama final incluye 45 casos nuevos.",
+    "limitaciones": "Se cubrió el alcance 6B. Persisten pruebas históricas de otras reglas.",
+    "dependencias": [
+      "FIS-UY-001"
+    ],
+    "pendiente": "Ampliar oráculos independientes fuera de 6B."
+  }
+]

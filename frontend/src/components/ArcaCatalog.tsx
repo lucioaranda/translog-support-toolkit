@@ -75,7 +75,14 @@ function SearchPanel({
       </label>
       <small>
         Buscá códigos o descripciones genéricas. Evitá pegar información
-        confidencial.
+        confidencial.{" "}
+        {dgi
+          ? "Los motivos v19 requieren confirmar remitente y edición. Las anotaciones XSD pueden diferir."
+          : sifen
+            ? "Compará la fecha de procesamiento con la vigencia de cada revisión."
+            : !sii
+              ? "Verificá el servicio indicado en cada coincidencia."
+              : ""}
       </small>
       <p aria-live="polite">
         {status ||

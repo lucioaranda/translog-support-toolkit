@@ -22,9 +22,16 @@ public class ArcaCatalog
     public Entry? Lookup(string code, string scope = "CAE", string? level = null)
     {
         var list = index[code].ToList();
-        if (list.Count == 1) return list[0];
+        if (list.Count == 1 && list[0].Scope == "General") return list[0];
         var matches = list.Where(e => e.Scope == scope).ToArray();
-        return matches.Length == 1 ? matches[0] : matches.FirstOrDefault(e => e.Level == level);
+        return matches.Length == 1 ? matches[0] : matches.Where(e => e.Level == level).ToArray() is [var unique] ? unique : null;
+    }
+    public string Context(string code, string scope)
+    {
+        var options = index[code].Select(e => e.Scope).Distinct().Order(StringComparer.Ordinal).ToArray();
+        if (options.Length == 0) return "Sin información adicional. Código desconocido en WSFEv1.";
+        var state = scope == "Sin servicio" ? "Contexto desconocido" : options.Contains(scope) ? "Código ambiguo" : "Código de otro servicio";
+        return $"{state} · {scope}. Revisar ámbito antes de interpretar: {string.Join(", ", options)}.";
     }
     public Guide Guide(Entry entry) => data.Guides[entry.Category];
     public IEnumerable<CatalogItem> Search(string? q)

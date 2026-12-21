@@ -1,0 +1,12 @@
+<FECAESolicitar>
+ <FeCAEReq>
+  <FeCabReq><CantReg>1</CantReg><PtoVta>4</PtoVta><CbteTipo>1</CbteTipo></FeCabReq>
+  <FeDetReq><FECAEDetRequest>
+   <DocTipo>80</DocTipo><DocNro>00000000000</DocNro><CondicionIVAReceptorId>6</CondicionIVAReceptorId>
+   <CbteDesde>503</CbteDesde><CbteHasta>503</CbteHasta><CbteFch>20261202</CbteFch>
+   <MonId>PES</MonId><MonCotiz>2</MonCotiz>
+   <ImpTotal>242</ImpTotal><ImpNeto>200</ImpNeto><ImpIVA>42</ImpIVA><ImpTrib>0</ImpTrib><ImpOpEx>0</ImpOpEx><ImpTotConc>0</ImpTotConc>
+   <Iva><AlicIva><Id>5</Id><BaseImp>200</BaseImp><Importe>42</Importe></AlicIva></Iva>
+  </FECAEDetRequest></FeDetReq>
+ </FeCAEReq>
+</FECAESolicitar>

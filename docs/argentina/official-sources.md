@@ -46,3 +46,7 @@ La validación fiscal se aplica por FECAEDetRequest. FECAEDetResponse, FEDetResp
 Quedan pendientes la verificación de padrones, actividades, topes, saldos, cotizaciones, modalidad del punto de venta, padrón de remitos, percepciones especiales de 10209, fechas efectivas de cambios operativos y reglas históricas ajenas a los cortes indicados. CAEA se cubre como catálogo y lectura de mensajes, sin simular sus validaciones fiscales.
 
 Para actualizar, comparar el hash y la revisión con el índice oficial. Modificar version, source, entries (code como texto, scope, level, category, fields, description y page) y guides por categoría. Conservar códigos repetidos de operaciones distintas. En voucher-types.json mantener name, group, kind y fce. En vat-conditions.json mantener names, allowed y las fechas ISO. En association-rules.json actualizar groups, special, cancellations y since. Para lógica nueva agregar un validador específico con enlace a su código, fuente y caso de prueba positivo y negativo. Reiniciar la API para recargar el catálogo y ejecutar las pruebas del README. No usar comprobantes reales como pruebas.
+
+## Aplicación en 6B
+
+WSFEv1 v4.8, FECAESolicitar, códigos 10037–10039 y 10119. La cotización de PES es 1. No se infiere el valor de la divisa. El 700 de CAEA (p. 141) no se aplica a CAE por ser único. Ver [criterios de identificación y asociación](../remediation/phase-6b/source-verification.md).

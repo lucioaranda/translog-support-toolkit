@@ -8,9 +8,11 @@ public class SifenCatalog
     record Registry(Dictionary<int, Publication> Sources, PublishedEntry[] Entries);
     readonly Registry data = JsonSerializer.Deserialize<Registry>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Catalogs", "Paraguay", "sifen-errors.json")), new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
     readonly CatalogItem[] items;
+    readonly ILookup<string, (CatalogItem Entry, DateOnly? Date, int Source)> byCode;
     public SifenCatalog()
     {
         items = data.Entries.Select(e => new CatalogItem(new(e.Code, e.Scope, e.Level, e.Category, e.Fields, e.Description, e.Page), Advice(e), Source(e.Page, e.Source))).ToArray();
+        byCode = data.Entries.Select((e, i) => (Entry: items[i], Date: Start(e.Source), Source: e.Source)).ToLookup(x => x.Entry.Entry.Code);
     }
     public string Source(int page, int id = 1)
     {
@@ -35,11 +37,23 @@ public class SifenCatalog
             _ => new($"Revisar posibles inconsistencias de {e.Category.ToLowerInvariant()} en {e.Scope}.", $"Contrastar {e.Fields} con el contexto y la versión de la tabla oficial antes de reenviar.")
         }
     };
-    public CatalogItem? Lookup(string? code)
+    public CatalogItem? Lookup(string? code, string? service = null, DateOnly? processed = null)
     {
-        if (code is null or "2416" or "2419" or "0421") return null;
-        var group = items.Where(x => x.Entry.Code == code).ToList();
-        return group.LastOrDefault();
+        if (code == null) return null;
+        var candidates = byCode[code]
+            .Where(x => x.Entry.Entry.Code == code && (service == null || x.Entry.Entry.Scope == service || x.Entry.Entry.Scope == "WS" || service == "DE" && x.Entry.Entry.Scope == "siRecepDE")).Distinct().ToArray();
+        if (candidates.Length == 0 || candidates.Any(x => x.Entry.Entry.Scope.Contains("Histórico"))) return null;
+        if (candidates.Length == 1 && (processed == null || candidates[0].Date == null || candidates[0].Date <= processed)) return candidates[0].Entry;
+        if (processed == null || service == null || candidates.Any(x => x.Date == null && x.Source != 1)) return null;
+        var valid = candidates.Where(x => x.Date <= processed || x.Source == 1).ToArray();
+        var start = valid.Max(x => x.Date);
+        return valid.Where(x => x.Date == start).ToArray() is [var match] ? match.Entry : null;
+    }
+    DateOnly? Start(int id) => DateOnly.TryParseExact(data.Sources[id].Production, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : null;
+    public string Alternatives(string code)
+    {
+        var options = byCode[code].Select(i => i.Entry.Entry.Scope + " · " + i.Entry.Source.Split(" · https")[0]).Distinct().Order(StringComparer.Ordinal).ToArray();
+        return options.Length == 0 ? "Código desconocido. Sin información adicional en el catálogo." : "Sin resolución segura. Revisar contexto, versión y fecha de procesamiento. Opciones: " + string.Join(" / ", options);
     }
     public IEnumerable<CatalogItem> Search(string? q)
     {
@@ -47,7 +61,7 @@ public class SifenCatalog
         foreach (var item in items)
         {
             var e = item.Entry;
-            var text = $"{e.Scope} {e.Category} {e.Fields} {e.Description} {item.Guide.Cause} {item.Guide.Recommendation}";
+            var text = $"{e.Scope} {e.Category} {e.Fields} {e.Description} {item.Source} {item.Guide.Cause} {item.Guide.Recommendation}";
             if (words.All(w => w.All(char.IsAsciiDigit) ? e.Code.StartsWith(w) : CultureInfo.InvariantCulture.CompareInfo.IndexOf(text, w, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0)) yield return item;
         }
     }

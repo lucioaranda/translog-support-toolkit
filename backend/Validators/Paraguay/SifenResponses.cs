@@ -19,8 +19,20 @@ public static class SifenResponses
             var protocol = lot ? Near("dProtConsLote") : Near("dProtAut");
             var msg = group.Read(n.Name.LocalName == "dCodResLot" ? "dMsgResLot" : "dMsgRes");
             if (msg.Length > 2048) throw new InvalidDataException("Mensaje SIFEN demasiado largo.");
-            var entry = catalog.Lookup(code);
-            var outcome = code switch
+            var service = parent.Name.LocalName switch
+            {
+                _ when n.Name.LocalName == "dCodResLot" => code == "0300" ? "siRecepLoteDE" : "siResultLoteDE",
+                "gResProcEV" => "siRecepEvento",
+                "rProtDe" or "rProtDE" => "DE",
+                "gResProcLot" or "gResProcLote" => "DE",
+                _ => null
+            };
+            DateOnly? processed = SifenValidator.Time(date) is DateTime t ? DateOnly.FromDateTime(t) :
+                DateTimeOffset.TryParseExact(date, "yyyy-MM-dd'T'HH:mm:sszzz", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var stamp) ? DateOnly.FromDateTime(stamp.DateTime) : null;
+            var entry = catalog.Lookup(code, service, processed);
+            var version = group.AncestorsAndSelf().Select(a => a.Read("dVerFor")).FirstOrDefault(v => v != "");
+            if (version is not (null or "150")) entry = null;
+            var outcome = (service != null && entry == null || version is not (null or "150")) ? (state != "" ? state : "Sin estado concluyente") : code switch
             {
                 "0300" => "Lote recibido, sin autorización individual",
                 "0361" => "Lote en procesamiento",
@@ -39,7 +51,7 @@ public static class SifenResponses
             var scope = lot ? "Lote" : ev ? "Evento" : entry?.Entry.Scope ?? "Resultado";
             report.Sifen!.Results.Add(new(code, msg, state, cdc, protocol, date, scope, outcome));
             var level = state.Contains("rechaz", StringComparison.OrdinalIgnoreCase) ? "Error" : ev && code == "0600" ? "Evento" : state.Contains("observ", StringComparison.OrdinalIgnoreCase) ? "Observación" : entry?.Entry.Level ?? "Información";
-            var fallback = code == "" ? "Sin código" : code is "0421" or "2416" or "2419" ? "Código con varios contextos. Consultar el catálogo." : "Código desconocido. Sin información adicional en el catálogo.";
+            var fallback = version is not (null or "150") ? "Versión sin soporte. Sin interpretación fiscal." : code == "" ? "Sin código" : catalog.Alternatives(code);
             report.Issues.Add(new(level, msg != "" ? msg : outcome, entry?.Entry.Category ?? scope, Field: entry?.Entry.Fields ?? n.Name.LocalName, Path: PathOf(n), Code: code, Description: entry?.Entry.Description ?? fallback, Cause: entry?.Guide.Cause, Recommendation: entry?.Guide.Recommendation, Source: entry?.Source, Origin: "SIFEN · XML", Cdc: cdc));
             if (date != "" && !SifenValidator.Time(date).HasValue && !DateTimeOffset.TryParseExact(date, "yyyy-MM-dd'T'HH:mm:sszzz", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out _)) report.Issues.Add(new("Advertencia", "Fecha de procesamiento inválida.", "Fechas", Field: "dFecProc", Value: date, Cdc: cdc));
         }

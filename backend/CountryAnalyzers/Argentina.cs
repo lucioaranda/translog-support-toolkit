@@ -3,7 +3,7 @@ public class Argentina(ArcaCatalog catalog) : ICountryAnalyzer
 {
     public string Country => "Argentina · ARCA";
     public bool Matches(XElement root) => root.Nodes("FECAESolicitar", "FECAEDetRequest", "FECAEDetResponse", "FEDetResponse", "FECAEResponse", "FECAESolicitarResponse", "CondicionIVAReceptorId", "CbteDesde", "FECompConsultarResponse", "FECAESolicitarResult", "FeCabResp", "FeCAEReq", "FECAEARegInformativoResponse").Any()
-    || root.DescendantsAndSelf().Any(n => n.Name.NamespaceName.Contains("ar.gov.afip.dif.FEV1") || n.Name.LocalName is "Err" or "Obs" or "Evt" or "Events" or "Errors" or "Observaciones" && (n.Child("Code") != null || n.Child("Msg") != null));
+    || root.DescendantsAndSelf().Any(n => n.Name.LocalName.StartsWith("FECAEA", StringComparison.Ordinal) || n.Name.NamespaceName == "http://ar.gov.afip.dif.FEV1/" || n.Name.LocalName is "Err" or "Obs" or "Evt" or "Events" or "Errors" or "Observaciones" && (n.Child("Code") != null || n.Child("Msg") != null));
     public void Inspect(XElement root, Report report)
     {
         var ar = report.Arca = new([], []);
@@ -42,6 +42,7 @@ public class Argentina(ArcaCatalog catalog) : ICountryAnalyzer
 
                 VatConditionValidator.Check(doc);
                 ArcaArithmeticValidator.Check(doc);
+                Currency.Check(doc);
             }
         }
         if (ar.Results.Count == 0 && !contexts.ContainsKey(root) && root.Field("Resultado") != "") ar.Results.Add(root.Field("Resultado"));

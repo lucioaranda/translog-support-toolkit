@@ -35,6 +35,8 @@ public static class Comparator
             var match = cdc != "" && references.Contains(cdc);
             Add("CDC asociado", cdc, match ? cdc : string.Join(", ", references), match ? "CDC vinculado correctamente." : "Verificar el CDC asociado de la nota de crédito frente a DE/@Id de la factura.");
         }
+        if (a.Report.Country != b.Report.Country || a.Report.Country == "Sin identificar")
+            rows.Add(new("Identificación", a.Report.Country, b.Report.Country, "Revisar", "Perfiles distintos o sin confirmar. Solo comparación estructural."));
         if (ar) ArcaComparator.AddRows(a.Report, b.Report, rows);
         foreach (var key in left.Keys.Union(right.Keys)) Add(key, left.GetValueOrDefault(key), right.GetValueOrDefault(key));
         return new(a.Report, b.Report, rows.OrderBy(r => r.Status == "Igual").ToList(), a.Report.Dgi is { } uyA && b.Report.Dgi is { } uyB ? DgiComparator.Compare(uyA, uyB) : a.Report.Sii != null && b.Report.Sii != null ? SiiComparator.Compare(a, b) : py && a.Report.Sifen != null && b.Report.Sifen != null ? SifenComparator.Compare(a.Report, b.Report) : null);

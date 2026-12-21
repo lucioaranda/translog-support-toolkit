@@ -21,7 +21,7 @@ El endpoint de catálogo busca todas las palabras, sin distinguir mayúsculas. M
 | ObsCFCType | 12 |
 | RechazoCFE_PartesType | 53 |
 
-El perfil de ACKCFE es DGI. Cuando el mismo código tiene también acepción comercial se debe verificar el origen del acuse y consultar el catálogo por contexto. E20–E60 se consultan en el contexto entre partes. Un código desconocido conserva la glosa depurada. El estado AE significa recibido. AS se refiere al sobre y AR al reporte. Ninguno basta para inferir la aprobación de todos los CFE.
+ACKCFE por sí solo no acredita al remitente. Cuando el mismo código tiene también acepción comercial se debe verificar el origen del acuse y consultar el catálogo por contexto. E20–E60 se consultan en el contexto entre partes. Un código desconocido conserva la glosa depurada. El estado AE significa recibido. AS se refiere al sobre y AR al reporte. Ninguno basta para inferir la aprobación de todos los CFE.
 
 ## Tipos e importes
 

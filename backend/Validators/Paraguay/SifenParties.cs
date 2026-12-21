@@ -22,6 +22,27 @@ public partial class SifenValidator
         }
         section = null;
         category = "Receptor";
+        if (de.Nodes("gDatRec").FirstOrDefault() is { } recipient)
+        {
+            var code = recipient.Read("cDisRec");
+            var description = recipient.Read("dDesDisRec");
+            var hasCode = recipient.Elements().Any(x => x.Name.LocalName == "cDisRec");
+            var hasName = recipient.Elements().Any(x => x.Name.LocalName == "dDesDisRec");
+            if (hasCode || hasName)
+            {
+                doc.Skipped.Add("Distrito del receptor: sin cotejo territorial con tabla 2.1. La emisión no acredita vigencia al procesar.");
+                var current = Issued?.Date >= new DateTime(2026, 12, 4);
+                var issue = hasCode && description == "" ? (hasName ? "Descripción vacía" : "Descripción ausente") :
+                    !hasCode ? "Descripción sin código. Revisar correspondencia" :
+                    !Match(code, "[0-9]{1,4}") ? "Formato de código inválido" :
+                    description.Length > 80 ? "Descripción superior a 80 caracteres" : null;
+                if (issue != null)
+                {
+                    var field = !hasCode || issue.StartsWith("Formato") ? "cDisRec" : "dDesDisRec";
+                    report.Issues.Add(new("Advertencia", issue + ". D221/D222 · " + (current ? "NT 28 según emisión. Confirmar fecha de procesamiento." : "Aplicación histórica sin confirmar."), category, doc.Number, field, PathOf(recipient) + "/" + field, Short(recipient.Read(field)), field == "cDisRec" ? "Código territorial de 1 a 4 dígitos" : "Si existe D221, descripción de 1 a 80 caracteres", Recommendation: "Contrastar el distrito con la tabla territorial aplicable.", Source: "DNIT · MT 150 NT 28 §1.2 · https://www.dnit.gov.py/documents/20123/420595/NT_E_KUATIA_028_MT_V150.pdf/7f591bc6-6c18-4dde-bd80-bd400a0b14d9?t=1797598167741", Origin: "Revisión local", Cdc: doc.Cdc));
+                }
+            }
+        }
         Format("iNatRec", "[12]", "1 o 2", 72);
         Format("iTiOpe", "[1-4]", "1 a 4", 72);
         Need("dNomRec", page: 73);

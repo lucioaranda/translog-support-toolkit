@@ -44,7 +44,7 @@ public class UruguayTests(WebApplicationFactory<Program> app) : IClassFixture<We
     public async Task Finding(string name, string key)
     {
         var report = await Analyze(Sample(name));
-        Assert.Contains(report.Issues, i => i.Field == key);
+        Assert.Contains(report.Issues, i => i.Field == key && i.Level == "Advertencia" && i.Path != null && i.Source != null && i.Category != "Bases");
     }
     [Theory]
     [InlineData("factura", "111")]
@@ -68,10 +68,10 @@ public class UruguayTests(WebApplicationFactory<Program> app) : IClassFixture<We
     public async Task Catalog()
     {
         var all = await client.GetFromJsonAsync<CatalogItem[]>("/api/dgi/errors");
-        Assert.Equal(106, all.Length);
-        Assert.Equal(93, all.Select(x => x.Entry.Code).Distinct().Count());
+        Assert.Contains(all, x => x.Entry.Code == "E03" && x.Entry.Description.Contains("CAE"));
+        Assert.DoesNotContain(all, x => x.Entry.Code == "E04" && x.Guide.Recommendation.Contains("CAE"));
         Assert.Equal(42, new DgiCatalog().Types.Count);
-        var list = await client.GetFromJsonAsync<CatalogItem[]>("/api/dgi/errors?q=E04%20CAE");
+        var list = await client.GetFromJsonAsync<CatalogItem[]>("/api/dgi/errors?q=E04%20Firma");
         Assert.Equal(2, list.Length);
         Assert.Contains((await Analyze(Sample("desconocido"))).Issues, i => i.Code == "ZZ0" && i.Message.Contains("Ejemplo de rechazo") && i.Description == null);
     }
@@ -80,7 +80,7 @@ public class UruguayTests(WebApplicationFactory<Program> app) : IClassFixture<We
     {
         var ack = await Analyze(Sample("mixto-ack"));
         Assert.Contains(ack.Issues, i => i.Code == "AE" && i.Message.Contains("Recibido"));
-        Assert.Contains(ack.Issues, i => i.Code == "E04" && i.Message.Contains("CAE"));
+        Assert.Contains(ack.Issues, i => i.Code == "E04" && i.Description.Contains("Firma") && !i.Recommendation.Contains("CAE"));
         Assert.Equal(2, (await Analyze("<Envelope><Body>" + Sample("sobre") + "</Body></Envelope>")).Dgi.Documents.Count);
         Assert.Null((await Analyze("<CFE xmlns='urn:otro'><TipoCFE>111</TipoCFE></CFE>")).Dgi);
         Assert.Null((await Analyze("<Otro><RUCEmisor>123</RUCEmisor></Otro>")).Dgi);

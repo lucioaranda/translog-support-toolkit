@@ -35,26 +35,32 @@ public static class ArcaComparator
     static void Compare(ArcaReport source, ArcaReport target, bool reverse, List<Row> rows)
     {
         var invoices = source.Vouchers.Where(v => v.Type?.Kind == "Factura").ToArray();
-        if (invoices.Length == 0) return;
+        if (source.Vouchers.Count == 0) return;
         foreach (var note in target.Vouchers.Where(v => v.Type?.Kind == "Nota"))
         {
             var links = note.Links.Where(l => l.TypeName != "Período").ToArray();
             if (links.Length == 0)
             {
-                rows.Add(new("Nota " + note.Number + " · referencia", null, null, "Revisar", "Sin referencia individual. Comprobar el período y la documentación de origen."));
+                rows.Add(new("Nota " + note.Number + " · referencia", null, null, "Revisar", note.Links.Count > 0 ? "Asociación por período. Sin factura individual confirmada." : "Documento sin referencia individual."));
                 continue;
             }
             foreach (var link in links)
             {
                 string Ref(string key) => link.Fields.GetValueOrDefault(key, "");
-                bool Match(ArcaVoucher f) => new[] { ("Tipo", "CbteTipo"), ("PtoVta", "PtoVta"), ("Nro", "CbteDesde") }.All(p => Ref(p.Item1) != "" && Same(Ref(p.Item1), Value(f, p.Item2)));
-                var candidates = invoices.Length == 1 ? invoices : invoices.Where(Match).Take(2).ToArray();
+                bool Match(ArcaVoucher f) => new[] { ("Tipo", "CbteTipo"), ("PtoVta", "PtoVta"), ("Nro", "CbteDesde") }.All(p => Ref(p.Item1).Length is > 0 and <= 12 && Ref(p.Item1).All(char.IsAsciiDigit) && Value(f, p.Item2).All(char.IsAsciiDigit) && Same(Ref(p.Item1), Value(f, p.Item2)));
+                var candidates = invoices.Where(Match).Where(f =>
+                {
+                    var ids = new[] { Ref("Cuit"), Value(f, "Cuit"), Value(note, "Cuit") }.Where(s => s != "").Distinct();
+                    return ids.Count() <= 1 && (Ref("CbteFch") == "" || Value(f, "CbteFch") == "" || Ref("CbteFch") == Value(f, "CbteFch"));
+                }).Take(2).ToArray();
                 if (candidates.Length != 1)
                 {
-                    rows.Add(new("Nota " + note.Number + " · " + link.Path, null, null, "Revisar", "No se identificó una factura única en el lote. Revisar tipo, punto de venta y número.")); continue;
+                    var state = invoices.Length == 0 ? "Documento no relacionado" : candidates.Length > 1 ? "Asociación ambigua" : new[] { "Tipo", "PtoVta", "Nro" }.Any(k => Ref(k) == "") ? "Asociación no verificable" : "Asociación incompatible";
+                    rows.Add(new("Nota " + note.Number + " · " + link.Path + " · Asociado/Nro", reverse ? Ref("Nro") : null, reverse ? null : Ref("Nro"), "Revisar", state + ". Revisar tipo, punto de venta, número, emisor y fecha. Sin cotejo fiscal.")); continue;
                 }
                 var invoice = candidates[0];
-                var label = $"Factura {invoice.Number} ↔ nota {note.Number} · {link.Path.Split('/').Last()} · ";
+                var confirmed = AssociatedDocumentsValidator.ValidCuit(Value(invoice, "Cuit")) && (Ref("Cuit") != "" || Value(note, "Cuit") != "");
+                var label = (confirmed ? "Asociación confirmada · " : "Candidato a revisión · emisor sin confirmar · ") + $"Factura {invoice.Number} ↔ nota {note.Number} · {link.Path.Split('/').Last()} · ";
                 void Check(string field, string key, string submitted, bool reference = false)
                 {
                     string original = Value(invoice, key);
@@ -68,7 +74,7 @@ public static class ArcaComparator
                 foreach (var (field, key) in new[] { ("Tipo", "CbteTipo"), ("PtoVta", "PtoVta"), ("Nro", "CbteDesde"), ("Cuit", "Cuit"), ("CbteFch", "CbteFch") })
                     Check("Asociado/" + field, key, Ref(field), true);
                 foreach (var key in new[] { "Cuit", "DocTipo", "DocNro", "CondicionIVAReceptorId", "MonId", "MonCotiz", "ImpTotal", "ImpNeto", "ImpIVA", "ImpTrib", "ImpOpEx", "ImpTotConc" })
-                    Check(key, key, Value(note, key));
+                    if (links.Length == 1 || !key.StartsWith("Imp")) Check(key, key, Value(note, key));
             }
         }
     }

@@ -81,7 +81,7 @@ public class ArgentinaTests(WebApplicationFactory<Program> factory) : IClassFixt
     [InlineData(211, "6", "20261215", null)]
     public void VatRules(int type, string value, string date, string code)
     {
-        var r = Read(Batch(type, Detail(value == null ? "" : Vat(value), date: date)));
+        var r = Read(Batch(type, Detail((value == null ? "" : Vat(value)) + "<MonId>PES</MonId><MonCotiz>1</MonCotiz>", date: date)));
         Assert.Equal(code, r.Issues.SingleOrDefault(x => x.Code != null)?.Code);
         if (type == 51) Assert.Equal("M", r.Arca.Vouchers.Single().Type.Group);
         if (code == null) Assert.DoesNotContain(r.Issues, x => x.Level == "Error");

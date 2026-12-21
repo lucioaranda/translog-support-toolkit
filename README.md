@@ -77,3 +77,7 @@ Se admiten .xml de hasta 2 MiB por archivo, 4 300 000 bytes por petición, 12 00
 ## Arquitectura
 
 backend contiene Controllers para HTTP, DTOs de transporte, Models para documentos, Services para orquestación, Validators para lectura y aritmética y Comparators para diferencias. Cada CountryAnalyzer implementa ICountryAnalyzer mediante Profile y se registra en Program.cs. Tests combina xUnit con WebApplicationFactory. frontend/src organiza páginas, componentes, hooks, interfaces y servicios REST. React y TypeScript se compilan con Vite y Tailwind CSS. Los demás módulos del menú permanecen deshabilitados. Las banderas proceden de flag-icons y su licencia se incluye en public.
+
+## Exactitud fiscal · Fase 6B
+
+Consultar el [seguimiento y las pruebas](docs/remediation/phase-6b/README.md). Los ocho archivos `fase6b-*.xml` de frontend/public/examples son sintéticos, con errores intencionales y sin valor tributario. Comparar repetido con intercambio y arca-factura con fase6b-nota. La identificación ambigua deja solo la comparación estructural. En respuestas DGI confirmar edición y remitente antes de corregir un documento. E04 en Mensajes v19 corresponde a firma y E03 a tipo o número frente al CAE.

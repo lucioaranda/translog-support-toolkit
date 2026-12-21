@@ -34,3 +34,7 @@ a7401e4126ea13975a444f418a173c1ed16785d85b70135728c39f2d74a3aaf9  backend/Schema
 1. Obtener el paquete publicado por DGI y verificar disponibilidad, redistribución, vigencia en pruebas y producción. Preservar bytes originales y registrar nuevos hashes. Revisar dependencias de include/import y mantener la resolución limitada al directorio de esquemas locales. El esquema CFEDGI describe el documento aislado para uso DGI sin adenda.
 2. Contrastar Tabla A con document-types.json y las anotaciones y enumeraciones de DGITypes con dgi-errors.json. Preservar códigos de texto y una fila por contexto. R07 se documenta en la anotación pero falta en la enumeración. S01–S08 y S20 tienen listas separadas de códigos y glosas, por lo que no se emparejan por orden. E27–E60 no tienen significado universal. No convertir una alerta propia en rechazo oficial.
 3. Las descripciones transcritas se separan de la gravedad, agrupación y guías técnicas de soporte. Cambiar reglas y pruebas junto con la matriz e indicar excepciones por versión. Volver a compilar, probar y reiniciar la API. No actualizar catálogos desde XML recibidos.
+
+## Actualización 6B
+
+Para motivos de respuesta se consultaron las tablas funcionales oficiales de [Mensajes v19](https://www.efactura.dgi.gub.uy/files/formato_mensajes_respuesta_v19-pdf?es). Ante discrepancias, conservar la glosa original. Ver [comparación v18, v19, XSD y conciliación CFE](../remediation/phase-6b/source-verification.md). El XSD sigue siendo una copia local sin equivalencia binaria acreditada con el ZIP oficial.

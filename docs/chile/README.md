@@ -29,3 +29,7 @@ Para actualizar, consultar las [fuentes y hashes](official-sources.md), comparar
 La clave propuesta combina país, tipo, versión, ruta XML sin índices variables y campo. Conservar los índices como contexto del diagnóstico. Una entrada opcional agregaría descripción fiscal, pantalla, sección, etiqueta, tabla, columna, tipo de dato, transformación, fórmula, evidencia, fecha y certeza. Distinguir origen directo, calculado, concatenado, transformado, relacional, condicional, constante o generado. Comenzar pendiente, marcar probable al correlacionar un XML depurado con capturas y registros anonimizados y confirmar al reproducir el valor con varios casos y revisión funcional. No se incluyen equivalencias ni acceso a base de datos.
 
 Para honorarios se necesita una especificación XML oficial aplicable o el contrato de exportación de Translog, con versión y muestras anonimizadas de ambas modalidades de retención, bruto, líquido, fecha y anulación. Antes de habilitarlo hay que verificar tasas por período y responsable. No se interpreta como DTE ni se generan asientos.
+
+## Comparador 6B
+
+Comparar los ejemplos sintéticos fase6b-repetido y fase6b-intercambio. Cambian las cantidades de dos líneas del mismo producto. El cotejo fiscal mantiene los registros completos y el estructural conserva las representaciones literales. Ver [criterios](../remediation/phase-6b/source-verification.md).

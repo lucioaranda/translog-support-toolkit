@@ -64,3 +64,7 @@ Todos están en [frontend/public/examples](../../frontend/public/examples) con p
 | xsd | Falta dEst |
 | firma | Referencia de firma inválida y QR de dominio incompatible |
 | multiple | Errores simultáneos en numeración, moneda e IVA |
+
+## Revisión 6B
+
+D221 informado requiere D222 en NT 28. El chequeo de presencia no acredita correspondencia territorial. Para 1321 importa dFecProc del protocolo, no la fecha de emisión. Ver [fechas y fuentes](../remediation/phase-6b/source-verification.md).

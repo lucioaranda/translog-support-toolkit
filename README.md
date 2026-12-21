@@ -33,7 +33,7 @@ curl -F original=@frontend/public/examples/chile.xml http://localhost:5050/api/x
 curl -F original=@frontend/public/examples/factura.xml -F compared=@frontend/public/examples/nota.xml http://localhost:5050/api/xml/compare
 ```
 
-Vite reenvía /api al backend. Para servir dist de forma independiente, configurar un proxy de mismo origen para /api. Esta etapa carece de autenticación. Usar en un entorno privado y restringir el acceso antes de cualquier despliegue. No hay MySQL ni conexión a servicios fiscales.
+Vite reenvía /api a http://localhost:5050. Usar únicamente en un equipo de confianza, sin túneles, publicación de puertos ni proxies externos. No hay autenticación. No ingresar datos reales en búsquedas. Ver [ejecución segura](docs/security/local-deployment.md) y [controles y límites](docs/security/README.md). No hay MySQL ni conexión a servicios fiscales.
 
 ## Alcance de los diagnósticos
 
@@ -69,6 +69,8 @@ Inicio incorpora tres escenarios sintéticos.
 Los controles de IVA, documentos asociados e importes están vinculados al manual WSFEv1 v4.8. Los mensajes del XML conservan su nivel y texto depurado. Verde indica comprobaciones locales. Consultar [fuentes oficiales, fechas, tolerancias, límites y actualización del catálogo](docs/argentina/official-sources.md) para las 496 claves distintas, 42 referencias de validación y sus excepciones. Los cuatro JSON en backend/Catalogs/Argentina separan entradas y guías, tipos, condiciones IVA y asociaciones. Tras editarlos según la documentación, volver a compilar, probar y reiniciar la API.
 
 ## Seguridad
+
+El modo Local es el único admitido. Un 403 indica acceso rechazado y un 429 indica que hay que esperar a que finalice otro análisis. En Uruguay, revisar `dgi.signatures` por documento. La integridad local no certifica confianza, revocación ni autorización. Ver [estados y perfiles](docs/security/signature-validation.md).
 
 Se admiten .xml de hasta 2 MiB por archivo, 4 300 000 bytes por petición, 12 000 elementos y atributos en conjunto y 48 niveles bajo la raíz. Los campos escalares identificativos y de importes de cada detalle ARCA tienen un límite técnico de 128 caracteres. Se neutralizan prefijos de fórmula en CSV. El lector prohíbe DTD, no tiene resolutor externo y omite instrucciones de procesamiento. Se procesan archivos en memoria sin persistirlos. Nunca se reescribe el original. La representación formateada pierde firmas, comentarios y otros secretos reconocidos. En Chile se revisan XSD, XMLDSig y TED antes del ocultamiento. En SIFEN, XSD, firma y QR se comprueban en memoria antes de ocultar campos sensibles. Los demás diagnósticos y la comparación usan la representación depurada. Los valores ocultos no se pueden comparar. Revisar campos personalizados y texto libre antes de compartir informes, que aún pueden contener datos fiscales y personales. No registrar cuerpos HTTP. El navegador guarda la preferencia de tema. Los CSV descargados y el portapapeles quedan bajo control del operador.
 

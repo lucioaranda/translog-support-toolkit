@@ -168,6 +168,10 @@ export default function Results({ result }: { result: Result }) {
         (fiscal ? " diferencias fiscales" : " diferencias")
       : "");
   const messages = [
+    ...reports.map(
+      (r) =>
+        r.country + " · " + (r.data["Identificación"] ?? "Sin identificación"),
+    ),
     ...states.map((s) => s.file + " · " + s.text),
     ...statusRows.map((x) => x.join(" · ")),
     ...issues.map((x) => x.filter(Boolean).join(" · ")),

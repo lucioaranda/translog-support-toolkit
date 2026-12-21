@@ -192,7 +192,7 @@ try {
   await page.getByLabel("Buscar código DGI").fill("E04");
   await page
     .locator(".catalog")
-    .getByText(/no se corresponden con el CAE/)
+    .getByText(/Firma electrónica inválida/)
     .first()
     .waitFor();
   await page.getByText("Cerrar catálogo").click();
@@ -243,6 +243,31 @@ try {
   await page.getByText("Comparación fiscal · DGI").waitFor();
   await page.getByText("Vinculado", { exact: true }).first().waitFor();
   console.log("DGI · catálogo, CFE, filtros, acuse, sobre y nota");
+  for (const [names, marker] of [
+    [["ambiguo"], "Identificación ambigua"],
+    [["base"], "reconstruido 200"],
+    [["pes"], "Para PES la cotización"],
+    [["distrito"], "D221/D222"],
+    [["repetido", "intercambio"], "Producto línea 2"],
+    [["factura", "nota"], "Asociación incompatible"],
+  ]) {
+    const action = names.length === 1 ? "Analizar XML" : "Comparar XML";
+    await page.goto("http://localhost:5173");
+    await page.getByText(action, { exact: true }).click();
+    for (const [i, name] of names.entries())
+      await page
+        .locator("input[type=file]")
+        .nth(i)
+        .setInputFiles(
+          "public/examples/" +
+            (name === "factura" ? "arca-" : "fase6b-") +
+            name +
+            ".xml",
+        );
+    await page.getByText(action, { exact: true }).click();
+    await page.getByText(marker).first().waitFor();
+    console.log("6B", marker);
+  }
 } finally {
   await browser.close();
 }

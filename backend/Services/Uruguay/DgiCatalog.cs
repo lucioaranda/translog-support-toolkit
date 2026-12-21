@@ -6,17 +6,22 @@ public class DgiCatalog
     public const string Format = "Formato CFE 25-2" + Mirror + "Formato_CFE_v25-2.pdf";
     static T Read<T>(string name) => JsonSerializer.Deserialize<T>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Catalogs", "Uruguay", name + ".json")))!;
     public readonly Dictionary<string, string> Types = Read<Dictionary<string, string>>("document-types");
-    readonly CatalogItem[] items = Read<Entry[]>("dgi-errors").Select(e => new CatalogItem(e, Advice(e), Schema)).ToArray();
+    readonly CatalogItem[] items = Read<Entry[]>("dgi-errors").Select(e => new CatalogItem(e, Advice(e), e.Page is >= 21 and <= 24 && !e.Scope.StartsWith("Estado") ? $"DGI · Mensajes v19 · 25/11/2025 · https://www.efactura.dgi.gub.uy/files/formato_mensajes_respuesta_v19-pdf?es#page={e.Page}" : Schema)).ToArray();
     static Guide Advice(Entry e) => e.Code switch
     {
-        "E04" or "E09" => new("Posible desajuste con la autorización.", "Contrastar RUCEmisor, TipoCFE, Serie y Nro con el CAE original."),
-        "E05" or "C04" or "R05" => new("Firma o certificado en revisión.", "Verificar el XML original sin reformatear y la vigencia del certificado."),
+        "E03" or "E09" => new("Posible desajuste con la autorización.", "Contrastar RUCEmisor, TipoCFE, Serie y Nro con el CAE original."),
+        "E04" or "C04" or "R03" => new("Firma o certificado en revisión.", "Verificar el XML original sin reformatear y la vigencia del certificado."),
         "E10" or "C10" => new("Cotización cuestionada.", "Revisar TpoMoneda y TpoCambio para FchEmis."),
         "E12" or "C12" => new("Referencia no localizada.", "Contrastar TpoDocRef, Serie y NroCFERef con el original."),
-        "E02" => new("Detalle ausente.", "Revisar Detalle/Item antes de generar el CFE."),
-        "E03" => new("Posible reenvío.", "Consultar el estado del envío anterior antes de reintentar."),
+        "E05" => new("Formato incompatible.", "Revisar estructura y versión del comprobante."),
+        "E02" => new("Posible reenvío.", "Consultar el estado del envío anterior antes de reintentar."),
         _ => new("Consultar el contexto de " + e.Scope, "Contrastar " + e.Fields + " con el acuse original y verificar el identificador antes de reenviar.")
     };
+    public static string? Previous(string code) => code switch
+    {
+        "E03" or "E04" => "También confirmado en Mensajes v18 §4.3. La anotación XSD local difiere.",
+        _ => null
+    };
     public CatalogItem? Find(string scope, string code) => items.FirstOrDefault(x => x.Entry.Scope == scope && x.Entry.Code == code);
-    public IEnumerable<CatalogItem> Search(string? q) => items.Where(i => (q ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).All(w => $"{i.Entry} {i.Guide}".Contains(w, StringComparison.OrdinalIgnoreCase))).OrderByDescending(i => i.Entry.Code == q);
+    public IEnumerable<CatalogItem> Search(string? q) => items.Where(i => (q ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).All(w => $"{i.Entry} {i.Guide} {i.Source}".Contains(w, StringComparison.OrdinalIgnoreCase))).OrderByDescending(i => i.Entry.Code == q);
 }

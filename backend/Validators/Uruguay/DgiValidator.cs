@@ -108,6 +108,7 @@ public static class DgiValidator
             if (emitted >= new DateOnly(2011, 10, 1)) Check(key, rate, "IVA");
             if (fields.Num(key) is decimal pct && pct is >= 0 and <= 100) Check("Mnt" + key, basis * pct / 100, "IVA");
         }
+        DgiBases.Check(body, total, fields, items, identity, report);
         var components = "MntNoGrv MntExpoyAsim MntImpuestoPerc MntIVaenSusp MntNetoIvaTasaMin MntNetoIVATasaBasica MntNetoIVAOtra MntIVATasaMin MntIVATasaBasica MntIVAOtra".Split().Where(fields.ContainsKey).ToArray();
         bool incomplete = components.Any(k => fields.Num(k) == null) || new[] { ("MntNetoIVATasaBasica", "MntIVATasaBasica"), ("MntNetoIvaTasaMin", "MntIVATasaMin") }.Any(pair => (fields.Num(pair.Item1) > 0 && fields.Num(pair.Item2) == null) || (fields.Num(pair.Item2) > 0 && fields.Num(pair.Item1) == null));
         if (incomplete) report.Issues.Add(new("Información", "Total sin comprobar por operandos incompletos.", "Totales", identity));

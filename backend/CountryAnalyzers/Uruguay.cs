@@ -9,6 +9,7 @@ public class Uruguay(DgiCatalog catalog) : ICountryAnalyzer
         foreach (var p in DgiSecurity.Payloads(root))
         {
             if (p.Annotation<List<Issue>>() is { } issues) report.Issues.AddRange(issues);
+            dgi.Signatures.AddRange(p.Annotations<DgiSignature>());
             var kind = p.Name.LocalName;
             var card = Read(p.UyChild("Caratula"));
             card["Formato"] = kind;

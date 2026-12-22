@@ -105,7 +105,15 @@ function Table({ rows }: { rows: Row[] }) {
                         ? ""
                         : ["Igual", "Vinculado"].includes(r.status)
                           ? "good"
-                          : ["Vacío", "Revisar", "Esperable"].includes(r.status)
+                          : [
+                                "Vacío",
+                                "Revisar",
+                                "Esperable",
+                                "Ambiguo",
+                                "Revisión manual",
+                                "Diferencia esperable",
+                                "Información",
+                              ].includes(r.status)
                             ? "warn"
                             : "bad"
                     }
@@ -231,7 +239,9 @@ export default function Results({ result }: { result: Result }) {
         </button>
         <span role="status">{copied}</span>
       </div>
-      {reports.some((r) => r.arca || r.sifen || r.sii || r.dgi) ? (
+      {reports.some(
+        (r) => r.authority || r.arca || r.sifen || r.sii || r.dgi,
+      ) ? (
         <Diagnostics reports={reports} />
       ) : (
         <section>
@@ -270,7 +280,8 @@ export default function Results({ result }: { result: Result }) {
         <>
           <h3 className="mt-6">
             Comparación fiscal ·{" "}
-            {reports[0].dgi ? "DGI" : reports[0].sii ? "SII" : "SIFEN"}
+            {reports[0].authority ??
+              (reports[0].dgi ? "DGI" : reports[0].sii ? "SII" : "SIFEN")}
           </h3>
           <p>
             Los metadatos y contenedores se muestran en la comparación

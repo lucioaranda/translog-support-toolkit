@@ -29,7 +29,7 @@ public static class SiiResponses
             foreach (var sub in new[] { "ERR_CODE", "SQL_CODE", "SRV_CODE" })
             {
                 if (catalog.Find(scope + " · " + sub, node.Read(sub)) is { } extra)
-                    report.Issues.Add(new(extra.Entry.Level, node.Read("GLOSA_ERR") is "" ? extra.Entry.Description : node.Read("GLOSA_ERR"), extra.Entry.Scope, Field: sub, Path: PathOf(node.Cl(sub)), Code: extra.Entry.Code, Description: extra.Entry.Description, Recommendation: extra.Guide.Recommendation, Source: extra.Source, Origin: scope));
+                    report.Issues.Add(new(extra.Entry.Level, node.Read("GLOSA_ERR") is "" ? extra.Entry.Description : node.Read("GLOSA_ERR"), extra.Entry.Scope, Field: sub, Path: PathOf(node.Cl(sub)), Code: extra.Entry.Code, Description: extra.Entry.Description, Recommendation: extra.Guide.Recommendation, Source: extra.Source, Origin: scope, Kind: Diagnosis.Reported));
             }
             var item = catalog.Find(scope, code);
             if (node.Name.LocalName is "SUBTOTAL" or "RESP_BODY")
@@ -50,7 +50,7 @@ public static class SiiResponses
             if (number != null) values["Documento"] = number;
             results.Add(values);
             var level = item?.Entry.Level ?? (scope == "Revisión individual" ? code.Trim().ToUpperInvariant() switch { "RECHAZADO" => "Error", "ACEPTADO CON REPAROS" => "Observación", _ => "Información" } : "Información");
-            if (code != "" || message != "") report.Issues.Add(new(level, message != "" ? message : item?.Entry.Description ?? "Estado sin clasificación local", scope, number, field, PathOf(node.Cl(field) ?? node), Code: code, Description: item?.Entry.Description, Cause: item?.Guide.Cause, Recommendation: item?.Guide.Recommendation ?? "Revisar el mensaje original y el servicio.", Source: item?.Source, Origin: scope));
+            if (code != "" || message != "") report.Issues.Add(new(level, message != "" ? message : item?.Entry.Description ?? "Estado sin clasificación local", scope, number, field, PathOf(node.Cl(field) ?? node), Code: code, Description: item?.Entry.Description, Cause: item?.Guide.Cause, Recommendation: item?.Guide.Recommendation ?? "Revisar el mensaje original y el servicio.", Source: item?.Source, Origin: scope, Kind: Diagnosis.Reported));
         }
     }
     static string GetDirect(this XElement x, params string[] keys) => keys.Select(k => x.Read(k)).FirstOrDefault(s => s != "") ?? "";

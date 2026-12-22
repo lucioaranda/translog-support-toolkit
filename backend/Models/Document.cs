@@ -1,4 +1,7 @@
-public record Document(XElement Root, Report Report);
+public record Document(XElement Root, Report Report)
+{
+    public ICountryAnalyzer? Profile { get; init; }
+}
 public static class Fields
 {
     public static IEnumerable<XElement> Nodes(this XElement root, params string[] names) => root.DescendantsAndSelf().Where(n => names.Contains(n.Name.LocalName));

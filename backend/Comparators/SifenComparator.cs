@@ -17,7 +17,7 @@ public static class SifenComparator
                 var label = $"Respuesta {r.Code} · {r.Cdc}";
                 if (!Unique(docs, r.Cdc)) { Review(label, null, null, "Sin CDC único. No se atribuye el resultado a un DE."); continue; }
                 var d = docs.Single(x => x.Cdc == r.Cdc);
-                var issue = data.Issues.FirstOrDefault(i => i.Origin == "SIFEN · XML" && i.Cdc == r.Cdc && i.Code == r.Code);
+                var issue = data.Issues.FirstOrDefault(i => i.Kind == Diagnosis.Reported && i.Cdc == r.Cdc && i.Code == r.Code);
                 var sent = new List<string>();
                 foreach (var k in issue?.Field?.Split(' ') ?? [])
                 {

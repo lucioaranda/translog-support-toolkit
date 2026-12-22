@@ -1,6 +1,11 @@
 using static DgiXml;
 public class Uruguay(DgiCatalog catalog) : ICountryAnalyzer
 {
+    public string CountryCode => "UY";
+    public string Authority => "DGI";
+    public string XmlNamespace => "http://cfe.dgi.gub.uy";
+    public bool Strong(XElement root, HashSet<string> names) => true;
+    public List<Row> CompareFiscal(Document left, Document right) => DgiComparator.Compare(left.Report.Dgi!, right.Report.Dgi!);
     public string Country => "Uruguay · DGI";
     public bool Matches(XElement root) => DgiSecurity.Payloads(root).Any();
     public void Inspect(XElement root, Report report)
@@ -65,7 +70,7 @@ public class Uruguay(DgiCatalog catalog) : ICountryAnalyzer
                         };
                         var discrepancy = motive && entry != null && msg.Trim() != "" && !msg.Trim().Equals(entry.Entry.Description, StringComparison.OrdinalIgnoreCase);
                         var explanation = motive && entry != null ? (entry.Source == DgiCatalog.Schema ? "Solo esquema local" : "Lectura condicional v19 · " + context) + " · " + entry.Entry.Description + (discrepancy ? ". Glosa diferente. Revisar edición y remitente." : ". Confirmar edición y remitente.") : entry?.Entry.Description;
-                        report.Issues.Add(new(entry?.Entry.Level ?? "Información", motive && entry != null ? (msg.Trim() == "" ? "Sin glosa recibida" : msg.Trim()) : msg.Trim() + " · " + (entry?.Entry.Description ?? "Código desconocido"), "Respuesta", Identity(data, "NroCFE"), node.Name.LocalName, PathOf(node), Code: code, Cause: discrepancy ? null : entry?.Guide.Cause, Recommendation: discrepancy ? "Contrastar glosa, remitente y edición del acuse original antes de modificar el comprobante." : motive && entry != null ? "Confirmar contexto antes de actuar. " + entry.Guide.Recommendation : entry?.Guide.Recommendation, Source: entry?.Source, Description: motive && entry != null && DgiCatalog.Previous(code) is string previous ? explanation + " " + previous : explanation, Origin: "Acuse declarado · XML"));
+                        report.Issues.Add(new(entry?.Entry.Level ?? "Información", motive && entry != null ? (msg.Trim() == "" ? "Sin glosa recibida" : msg.Trim()) : msg.Trim() + " · " + (entry?.Entry.Description ?? "Código desconocido"), "Respuesta", Identity(data, "NroCFE"), node.Name.LocalName, PathOf(node), Code: code, Cause: discrepancy ? null : entry?.Guide.Cause, Recommendation: discrepancy ? "Contrastar glosa, remitente y edición del acuse original antes de modificar el comprobante." : motive && entry != null ? "Confirmar contexto antes de actuar. " + entry.Guide.Recommendation : entry?.Guide.Recommendation, Source: entry?.Source, Description: motive && entry != null && DgiCatalog.Previous(code) is string previous ? explanation + " " + previous : explanation, Origin: "Acuse declarado · XML", Kind: Diagnosis.Reported));
                     }
                 }
             }

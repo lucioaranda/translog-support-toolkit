@@ -1,6 +1,10 @@
 using static ArcaXml;
 public class Argentina(ArcaCatalog catalog) : ICountryAnalyzer
 {
+    public string CountryCode => "AR";
+    public string Authority => "ARCA";
+    public string XmlNamespace => "http://ar.gov.afip.dif.FEV1/";
+    public bool Strong(XElement root, HashSet<string> names) => names.Any(n => n.StartsWith("FECAE", StringComparison.Ordinal) || n.StartsWith("FEComp", StringComparison.Ordinal) || n is "FeCAEReq" or "FEDetResponse") || root.DescendantsAndSelf().Any(n => n.Name.NamespaceName == XmlNamespace);
     public string Country => "Argentina · ARCA";
     public bool Matches(XElement root) => root.Nodes("FECAESolicitar", "FECAEDetRequest", "FECAEDetResponse", "FEDetResponse", "FECAEResponse", "FECAESolicitarResponse", "CondicionIVAReceptorId", "CbteDesde", "FECompConsultarResponse", "FECAESolicitarResult", "FeCabResp", "FeCAEReq", "FECAEARegInformativoResponse").Any()
     || root.DescendantsAndSelf().Any(n => n.Name.LocalName.StartsWith("FECAEA", StringComparison.Ordinal) || n.Name.NamespaceName == "http://ar.gov.afip.dif.FEV1/" || n.Name.LocalName is "Err" or "Obs" or "Evt" or "Events" or "Errors" or "Observaciones" && (n.Child("Code") != null || n.Child("Msg") != null));
@@ -12,14 +16,14 @@ public class Argentina(ArcaCatalog catalog) : ICountryAnalyzer
             if (request.Children("FeCabReq").ToArray() is not [var cab] || request.Children("FeDetReq").ToArray() is not [var details]) continue;
             if (cab.Children("CantReg").Count() != 1)
             {
-                report.Issues.Add(new("Advertencia", "CantReg ausente o repetido. No se puede conciliar la cabecera con el detalle.", "Solicitud CAE", Field: "CantReg", Path: PathOf(cab) + "/CantReg", Source: catalog.Source(40), Origin: "Comprobación parcial"));
+                report.Issues.Add(new("Advertencia", "CantReg ausente o repetido. No se puede conciliar la cabecera con el detalle.", "Solicitud CAE", Field: "CantReg", Path: PathOf(cab) + "/CantReg", Source: catalog.Source(40), Origin: "Comprobación parcial", Kind: cab.Child("CantReg") == null ? Diagnosis.Missing : Diagnosis.Review));
                 continue;
             }
             var value = cab.Field("CantReg");
             int count = details.Children("FECAEDetRequest").Count();
             var code = !int.TryParse(value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int declared) || declared is < 1 or > 9998 ? "10001" : declared != count ? "10002" : null;
             if (code != null && catalog.Lookup(code) is { } rule)
-                report.Issues.Add(new("Error", rule.Description, "Solicitud CAE", Field: "CantReg", Path: PathOf(cab) + "/CantReg", Value: value, Expected: code == "10001" ? "1 a 9998" : count.ToString(), Code: code, Recommendation: "Revisar la cabecera y los detalles de esta solicitud.", Source: catalog.Source(rule.Page), Origin: "WSFEv1 · control local"));
+                report.Issues.Add(new("Error", rule.Description, "Solicitud CAE", Field: "CantReg", Path: PathOf(cab) + "/CantReg", Value: value, Expected: code == "10001" ? "1 a 9998" : count.ToString(), Code: code, Recommendation: "Revisar la cabecera y los detalles de esta solicitud.", Source: catalog.Source(rule.Page), Origin: "WSFEv1 · control local", Kind: Diagnosis.Field(true, value, code == "10002" ? Diagnosis.Conflict : !value.All(char.IsAsciiDigit) ? Diagnosis.Format : Diagnosis.Invalid)));
         }
         var contexts = new Dictionary<XElement, ArcaVoucher>();
         foreach (var h in root.Nodes("FeCabResp", "FECAECabResponse", "FECAESolicitarResult", "FECAESolicitarResponse", "FECAEResponse"))
@@ -51,8 +55,8 @@ public class Argentina(ArcaCatalog catalog) : ICountryAnalyzer
             AssociatedDocumentsValidator.Check(doc, req);
             if (req)
             {
-                foreach (var field in item.Elements().Where(x => !x.HasElements && string.IsNullOrWhiteSpace(x.Value) && x.Name.LocalName is not ("CondicionIVAReceptorId" or "CbtesAsoc" or "PeriodoAsoc") && !x.Name.LocalName.StartsWith("Imp")))
-                    doc.Add("Advertencia", "Estructura", field.Name.LocalName, "Campo vacío: " + field.Name.LocalName);
+                foreach (var field in item.Elements().Where(x => !x.HasElements && string.IsNullOrWhiteSpace(x.Value) && x.Name.LocalName is not ("CondicionIVAReceptorId" or "CbtesAsoc" or "PeriodoAsoc" or "MonId" or "MonCotiz") && !x.Name.LocalName.StartsWith("Imp")))
+                    doc.Add("Advertencia", "Estructura", field.Name.LocalName, "Campo vacío: " + field.Name.LocalName, kind: Diagnosis.Empty);
 
                 VatConditionValidator.Check(doc);
                 ArcaArithmeticValidator.Check(doc);

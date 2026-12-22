@@ -1,6 +1,11 @@
 using static SiiXml;
 public class Chile(SiiCatalog? catalog = null) : ICountryAnalyzer
 {
+    public string CountryCode => "CL";
+    public string Authority => "SII";
+    public string XmlNamespace => "http://www.sii.cl/SiiDte";
+    public bool Strong(XElement root, HashSet<string> names) => names.Overlaps(["DTE", "EnvioDTE", "SetDTE", "EnvioBOLETA", "RespuestaDTE"]) || names.Contains("TipoDTE") && names.Contains("RUTEmisor");
+    public List<Row> CompareFiscal(Document left, Document right) => SiiComparator.Compare(left, right);
     public string Country => "Chile · SII";
     public bool Matches(XElement root) => root.Nodes("DTE", "EnvioDTE", "EnvioBOLETA", "SetDTE", "TipoDTE", "RUTEmisor", "RespuestaDTE", "RESULTADO_ENVIO", "Recibo", "EnvioRecibos", "DocumentoRecibo", "RESP_HDR", "RECEPCIONDTE").Any();
     public void Inspect(XElement root, Report report)

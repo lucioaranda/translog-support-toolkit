@@ -21,7 +21,7 @@ public static class ArcaComparator
         for (int i = 0; i < response.Issues.Count; i++)
         {
             var issue = response.Issues[i];
-            if (issue.Origin != "ARCA · XML" || issue.Number == null || issue.Number.StartsWith("posición") || string.IsNullOrEmpty(issue.Field)) continue;
+            if (issue.Kind != Diagnosis.Reported || issue.Number == null || issue.Number.StartsWith("posición") || string.IsNullOrEmpty(issue.Field)) continue;
             var batch = requests[issue.Number];
             var receipts = answers[issue.Number];
             if (batch.Count() != 1 || receipts.Count() != 1) continue;

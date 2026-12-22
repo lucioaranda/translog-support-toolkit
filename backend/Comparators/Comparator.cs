@@ -4,8 +4,9 @@ public static class Comparator
     public static Comparison Compare(Document a, Document b)
     {
         var spaces = new Dictionary<string, int>();
-        bool ar = a.Report.Country.Contains("ARCA") && b.Report.Country.Contains("ARCA");
-        bool py = a.Report.Country.Contains("SIFEN") && b.Report.Country.Contains("SIFEN");
+        var authority = a.Report.Authority == b.Report.Authority ? a.Report.Authority : null;
+        bool ar = authority == "ARCA";
+        bool py = authority == "SIFEN";
         var left = Flatten(a.Root, ar, spaces);
         var right = Flatten(b.Root, ar, spaces);
         var rows = new List<Row>();
@@ -35,11 +36,11 @@ public static class Comparator
             var match = cdc != "" && references.Contains(cdc);
             Add("CDC asociado", cdc, match ? cdc : string.Join(", ", references), match ? "CDC vinculado correctamente." : "Verificar el CDC asociado de la nota de crédito frente a DE/@Id de la factura.");
         }
-        if (a.Report.Country != b.Report.Country || a.Report.Country == "Sin identificar")
+        if (authority == null && (a.Report.Authority != null || b.Report.Authority != null || a.Report.Data.Count != 0 || b.Report.Data.Count != 0))
             rows.Add(new("Identificación", a.Report.Country, b.Report.Country, "Revisar", "Perfiles distintos o sin confirmar. Solo comparación estructural."));
         if (ar) ArcaComparator.AddRows(a.Report, b.Report, rows);
         foreach (var key in left.Keys.Union(right.Keys)) Add(key, left.GetValueOrDefault(key), right.GetValueOrDefault(key));
-        return new(a.Report, b.Report, rows.OrderBy(r => r.Status == "Igual").ToList(), a.Report.Dgi is { } uyA && b.Report.Dgi is { } uyB ? DgiComparator.Compare(uyA, uyB) : a.Report.Sii != null && b.Report.Sii != null ? SiiComparator.Compare(a, b) : py && a.Report.Sifen != null && b.Report.Sifen != null ? SifenComparator.Compare(a.Report, b.Report) : null);
+        return new(a.Report, b.Report, rows.OrderBy(r => r.Status == "Igual").ToList(), authority == null ? null : a.Profile?.CompareFiscal(a, b));
     }
     static Dictionary<string, string> Flatten(XElement root, bool ar, Dictionary<string, int> spaces)
     {

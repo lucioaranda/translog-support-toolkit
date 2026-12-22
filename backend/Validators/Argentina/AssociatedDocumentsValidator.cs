@@ -23,7 +23,7 @@ public static class AssociatedDocumentsValidator
         {
             if (groups.Any(g => g.Child("CbteAsoc") == null)) d.Add("Error", Category, "CbtesAsoc", "La lista no contiene CbteAsoc.", "10062");
             if (note && links.Length == 0 && (fce || periods.Length == 0 && !(d.Date < rules.Since)))
-                d.Add("Error", Category, "CbtesAsoc", fce ? "La nota MiPyME requiere un comprobante individual." : "La nota requiere comprobante o período asociado.", fce ? "10153" : "10197", fce ? "CbteAsoc" : "CbteAsoc o PeriodoAsoc");
+                d.Add("Error", Category, "CbtesAsoc", fce ? "La nota MiPyME requiere un comprobante individual." : "La nota requiere comprobante o período asociado.", fce ? "10153" : "10197", fce ? "CbteAsoc" : "CbteAsoc o PeriodoAsoc", kind: Diagnosis.Missing);
             if (periods.Length > 0 && (fce || type?.Kind == "Factura"))
                 d.Add("Error", Category, "PeriodoAsoc", "Este tipo no admite período asociado.", fce ? "10196" : "10198");
 
@@ -44,7 +44,7 @@ public static class AssociatedDocumentsValidator
             void Fail(string field, string message, string? code, string? expected = null, bool warning = false)
             {
                 valid = false;
-                d.Add(warning ? "Advertencia" : "Error", Category, field, message, code, expected, x.Field(field), parent: path, origin: warning ? "Orientación" : null);
+                d.Add(warning ? "Advertencia" : "Error", Category, field, message, code, expected, x.Field(field), parent: path, origin: warning ? "Orientación" : null, kind: Diagnosis.Field(x.Child(field) != null, x.Field(field), warning ? Diagnosis.Warning : code is "10040" or "10183" ? Diagnosis.Conflict : Diagnosis.Invalid));
             }
             if (id is < 1 or > 999) Fail("Tipo", "Tipo asociado ausente o inválido.", "10057", "1 a 999");
             else if (group != null && !group.Targets.Contains(id))

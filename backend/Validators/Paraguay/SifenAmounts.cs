@@ -17,7 +17,7 @@ public partial class SifenValidator
         var n = Num(value);
         if (tolerance == 0 && ((F("cMoneOpe") != "PYG" && SifenEnvelope.Currency.Contains(F("cMoneOpe"))) || expected.Value != decimal.Truncate(expected.Value) || n is { } number && number != decimal.Truncate(number))) tolerance = 0.5m;
         if (n == null || Math.Abs(n.Value - decimal.Round(expected.Value, 8, MidpointRounding.AwayFromZero)) > tolerance)
-            Fail(key, value, Text(expected.Value), n != null ? code : null, page: page);
+            Fail(key, value, Text(expected.Value), n != null ? code : null, page: page, kind: n == null ? Diagnosis.Field(value != null, value, Diagnosis.Format) : Diagnosis.Amount);
     }
     void Commercial()
     {

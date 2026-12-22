@@ -1,0 +1,1141 @@
+{
+  "version": 1,
+  "caseFile": "synthetic-cases.json",
+  "voucherCodes": {
+    "FAE": 1,
+    "NDC": 2,
+    "NCAE": 3,
+    "FCB": 6
+  },
+  "vatCodes": {
+    "RI": 1,
+    "E": 4,
+    "C": 5,
+    "M": 6,
+    "SNC": 7,
+    "PE": 8,
+    "CE": 9,
+    "ILL": 10,
+    "MS": 13,
+    "NA": 15,
+    "MTIP": 16,
+    "RNI": null,
+    "NR": null,
+    "RS": null,
+    "SNA": null
+  },
+  "amountFamilies": [
+    {
+      "currency": "original",
+      "suffix": "",
+      "evidence": "pending"
+    },
+    {
+      "currency": "principal",
+      "suffix": "_Pri",
+      "evidence": "pending"
+    },
+    {
+      "currency": "legal ARS",
+      "suffix": "_Leg",
+      "evidence": "observed_match"
+    }
+  ],
+  "itemFields": [
+    "Price",
+    "Quantity",
+    "SubTotal_",
+    "IVA",
+    "Gravado",
+    "Imp_IVA",
+    "Imp_Total",
+    "TotalMasIVA",
+    "Imp_Total_Pri",
+    "Imp_Total_Leg",
+    "Currency_ID",
+    "Annuled",
+    "Service_ID",
+    "Charge_ID"
+  ],
+  "mappings": [
+    {
+      "id": "ar.wsfev1.tipo",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "CbteTipo",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeCabReq/CbteTipo",
+      "entity": "Cabecera",
+      "dbField": "Tipo_Cbte_Afip",
+      "alternatives": [],
+      "transformation": "Normalizar como entero decimal sin relleno.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Configuración relevada",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "fb",
+        "nd",
+        "lote"
+      ],
+      "limitations": "",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.punto",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "PtoVta",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeCabReq/PtoVta",
+      "entity": "Cabecera",
+      "dbField": "PtoVenta",
+      "alternatives": [],
+      "transformation": "Normalizar como entero decimal sin relleno.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Configuración relevada",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "fb",
+        "nd",
+        "lote"
+      ],
+      "limitations": "",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.cantidad",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "CantReg",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeCabReq/CantReg",
+      "entity": "Envío",
+      "dbField": null,
+      "alternatives": [],
+      "transformation": "Contar FECAEDetRequest del envío.",
+      "relation": "FeCabReq → FeDetReq/FECAEDetRequest",
+      "cardinality": "1:N",
+      "conditions": "Configuración relevada",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "fb",
+        "nd",
+        "lote"
+      ],
+      "limitations": "",
+      "observations": "La posición no identifica el comprobante."
+    },
+    {
+      "id": "ar.wsfev1.numero.desde",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "CbteDesde",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbteDesde",
+      "entity": "Cabecera",
+      "dbField": "Nro_Factura",
+      "alternatives": [
+        "Internal_Num"
+      ],
+      "transformation": "Normalizar como entero decimal sin relleno.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Número informado, comprobante individual.",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "fb",
+        "nd",
+        "lote"
+      ],
+      "limitations": "",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.nc.desde",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        3
+      ],
+      "xmlField": "CbteDesde",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbteDesde",
+      "entity": "Cabecera",
+      "dbField": "Internal_Num",
+      "alternatives": [],
+      "transformation": "Normalizar como entero decimal sin relleno.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "NC sin Nro_Factura.",
+      "evidence": "observed_match",
+      "cases": [
+        "nc"
+      ],
+      "limitations": "Sin prioridad general confirmada.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.numero.hasta",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "CbteHasta",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbteHasta",
+      "entity": "Cabecera",
+      "dbField": "Nro_Factura",
+      "alternatives": [
+        "Internal_Num"
+      ],
+      "transformation": "Normalizar como entero decimal sin relleno.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Número informado, comprobante individual.",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "fb",
+        "nd",
+        "lote"
+      ],
+      "limitations": "",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.nc.hasta",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        3
+      ],
+      "xmlField": "CbteHasta",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbteHasta",
+      "entity": "Cabecera",
+      "dbField": "Internal_Num",
+      "alternatives": [],
+      "transformation": "Normalizar como entero decimal sin relleno.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "NC sin Nro_Factura.",
+      "evidence": "observed_match",
+      "cases": [
+        "nc"
+      ],
+      "limitations": "Sin prioridad general confirmada.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.fecha",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "CbteFch",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbteFch",
+      "entity": "Cabecera",
+      "dbField": "Date_",
+      "alternatives": [],
+      "transformation": "DD/MM/YY a YYYYMMDD con siglo contextual.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Configuración relevada",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "fb",
+        "nd",
+        "lote"
+      ],
+      "limitations": "Coincidencia de fecha, origen exacto pendiente.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.sales_id",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": null,
+      "xmlPath": null,
+      "entity": "Cabecera",
+      "dbField": "Sales_ID",
+      "alternatives": [],
+      "transformation": "Identificación interna.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Configuración relevada",
+      "evidence": "not_applicable",
+      "cases": [
+        "fa",
+        "nc",
+        "fb",
+        "nd",
+        "lote"
+      ],
+      "limitations": "",
+      "observations": "Sin campo XML directo."
+    },
+    {
+      "id": "ar.wsfev1.codnum",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": null,
+      "xmlPath": null,
+      "entity": "Cabecera",
+      "dbField": "CodNum",
+      "alternatives": [],
+      "transformation": "Identificación interna.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Configuración relevada",
+      "evidence": "not_applicable",
+      "cases": [
+        "fa",
+        "nc",
+        "fb",
+        "nd",
+        "lote"
+      ],
+      "limitations": "",
+      "observations": "Sin campo XML directo."
+    },
+    {
+      "id": "ar.wsfev1.cliente",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": null,
+      "xmlPath": null,
+      "entity": "Cabecera",
+      "dbField": "Client_ID",
+      "alternatives": [],
+      "transformation": "Vincular el cliente.",
+      "relation": "Cabecera.Client_ID → Cliente.Record_ID_Clients",
+      "cardinality": "N:1",
+      "conditions": "Configuración relevada",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "fb",
+        "nd",
+        "lote"
+      ],
+      "limitations": "Cliente.ID es otra clave.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.documento",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3
+      ],
+      "xmlField": "DocNro",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/DocNro",
+      "entity": "Cliente",
+      "dbField": "CUIT",
+      "alternatives": [],
+      "transformation": "Quitar separadores del identificador.",
+      "relation": "Cabecera.Client_ID → Cliente.Record_ID_Clients",
+      "cardinality": "N:1",
+      "conditions": "Configuración relevada",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "nd"
+      ],
+      "limitations": "",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.tipo-documento",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3
+      ],
+      "xmlField": "DocTipo",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/DocTipo",
+      "entity": "Cliente",
+      "dbField": "TypeDoc",
+      "alternatives": [],
+      "transformation": "Catálogo interno, 1 → 80.",
+      "relation": "Cabecera.Client_ID → Cliente.Record_ID_Clients",
+      "cardinality": "N:1",
+      "conditions": "Configuración relevada",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "nd"
+      ],
+      "limitations": "Resto del catálogo pendiente.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.condicion",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "CondicionIVAReceptorId",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CondicionIVAReceptorId",
+      "entity": "Cliente",
+      "dbField": "VAT_ID",
+      "alternatives": [],
+      "transformation": "Consultar vatCodes por ID y leer AFIP_CODE.",
+      "relation": "Cabecera.Client_ID → Cliente.Record_ID_Clients → Cliente.VAT_ID → MaestroIVA.ID → MaestroIVA.AFIP_CODE",
+      "cardinality": "N:1 por salto",
+      "conditions": "Configuración relevada",
+      "evidence": "catalog_verified",
+      "cases": [
+        "fa",
+        "nc",
+        "fb",
+        "nd",
+        "lote"
+      ],
+      "limitations": "Código vacío sin equivalencia. Compatibilidad fiscal independiente.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.moneda",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        2
+      ],
+      "xmlField": "MonId",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/MonId",
+      "entity": "Cabecera",
+      "dbField": "Currency_ID",
+      "alternatives": [],
+      "transformation": "ARG → PES en el contexto observado.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Original ARG y transmisión legal ARS.",
+      "evidence": "observed_match",
+      "cases": [
+        "nd"
+      ],
+      "limitations": "Sin conversión directa general.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.cotizacion",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "MonCotiz",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/MonCotiz",
+      "entity": "Envío",
+      "dbField": null,
+      "alternatives": [],
+      "transformation": "Valor observado 1 con PES.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "MonId = PES",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "fb",
+        "nd",
+        "lote"
+      ],
+      "limitations": "Origen pendiente. No equiparar Ex_MonCurLeg.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.legal.imptotal",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3
+      ],
+      "xmlField": "ImpTotal",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/ImpTotal",
+      "entity": "Cabecera",
+      "dbField": "Imp_Total_MonLeg",
+      "alternatives": [],
+      "transformation": "Leer decimal almacenado y conservar precisión hasta el redondeo final.",
+      "relation": "Cabecera → FECAEDetRequest",
+      "cardinality": "1:1 en la muestra",
+      "conditions": "Transmisión legal ARS",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "nd"
+      ],
+      "limitations": "Familias original y principal sin verificar. Registrar ambigüedad si la selección es incierta.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.legal.impneto",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3
+      ],
+      "xmlField": "ImpNeto",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/ImpNeto",
+      "entity": "Cabecera",
+      "dbField": "Imp_Gravado_Leg",
+      "alternatives": [],
+      "transformation": "Leer decimal almacenado y conservar precisión hasta el redondeo final.",
+      "relation": "Cabecera → FECAEDetRequest",
+      "cardinality": "1:1 en la muestra",
+      "conditions": "Transmisión legal ARS",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "nd"
+      ],
+      "limitations": "Familias original y principal sin verificar. Registrar ambigüedad si la selección es incierta.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.legal.imptotconc",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3
+      ],
+      "xmlField": "ImpTotConc",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/ImpTotConc",
+      "entity": "Cabecera",
+      "dbField": "Imp_NoGravado_Leg",
+      "alternatives": [],
+      "transformation": "Leer decimal almacenado y conservar precisión hasta el redondeo final.",
+      "relation": "Cabecera → FECAEDetRequest",
+      "cardinality": "1:1 en la muestra",
+      "conditions": "Transmisión legal ARS",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "nd"
+      ],
+      "limitations": "Familias original y principal sin verificar. Registrar ambigüedad si la selección es incierta.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.legal.impiva",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3
+      ],
+      "xmlField": "ImpIVA",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/ImpIVA",
+      "entity": "Cabecera",
+      "dbField": "Imp_IVA_Leg",
+      "alternatives": [],
+      "transformation": "Leer decimal almacenado y conservar precisión hasta el redondeo final.",
+      "relation": "Cabecera → FECAEDetRequest",
+      "cardinality": "1:1 en la muestra",
+      "conditions": "Transmisión legal ARS, única alícuota",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "nd"
+      ],
+      "limitations": "Familias original y principal sin verificar. Registrar ambigüedad si la selección es incierta.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.legal.baseimp",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3
+      ],
+      "xmlField": "BaseImp",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/Iva/AlicIva/BaseImp",
+      "entity": "Cabecera",
+      "dbField": "Imp_Gravado_1_Leg",
+      "alternatives": [],
+      "transformation": "Leer decimal almacenado y conservar precisión hasta el redondeo final.",
+      "relation": "Cabecera → AlicIva",
+      "cardinality": "1:1 en la muestra",
+      "conditions": "Transmisión legal ARS, única alícuota del 21 %",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "nd"
+      ],
+      "limitations": "Familias original y principal sin verificar. Registrar ambigüedad si la selección es incierta.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.legal.importe",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3
+      ],
+      "xmlField": "Importe",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/Iva/AlicIva/Importe",
+      "entity": "Cabecera",
+      "dbField": "Imp_IVA_Leg",
+      "alternatives": [],
+      "transformation": "Leer decimal almacenado y conservar precisión hasta el redondeo final.",
+      "relation": "Cabecera → AlicIva",
+      "cardinality": "1:1 en la muestra",
+      "conditions": "Transmisión legal ARS, única alícuota del 21 %",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "nc",
+        "nd"
+      ],
+      "limitations": "Familias original y principal sin verificar. Registrar ambigüedad si la selección es incierta.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.pendiente.impopex",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "ImpOpEx",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/ImpOpEx",
+      "entity": null,
+      "dbField": null,
+      "alternatives": [],
+      "transformation": "Por determinar.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Configuración relevada",
+      "evidence": "pending",
+      "cases": [
+        "nd"
+      ],
+      "limitations": "Origen sin confirmar.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.pendiente.imptrib",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "ImpTrib",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/ImpTrib",
+      "entity": null,
+      "dbField": null,
+      "alternatives": [],
+      "transformation": "Por determinar.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Configuración relevada",
+      "evidence": "pending",
+      "cases": [
+        "nd"
+      ],
+      "limitations": "Origen sin confirmar.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.pendiente.canmismonext",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "CanMisMonExt",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CanMisMonExt",
+      "entity": null,
+      "dbField": null,
+      "alternatives": [],
+      "transformation": "Por determinar.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Configuración relevada",
+      "evidence": "pending",
+      "cases": [
+        "nd"
+      ],
+      "limitations": "Origen sin confirmar.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.pendiente.concepto",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "Concepto",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/Concepto",
+      "entity": null,
+      "dbField": null,
+      "alternatives": [],
+      "transformation": "Por determinar.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Configuración relevada",
+      "evidence": "pending",
+      "cases": [
+        "nd"
+      ],
+      "limitations": "Origen sin confirmar.",
+      "observations": "Se observó 2 con Presta Servicios en falso."
+    },
+    {
+      "id": "ar.wsfev1.pendiente.fchservdesde",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "FchServDesde",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/FchServDesde",
+      "entity": null,
+      "dbField": null,
+      "alternatives": [],
+      "transformation": "Por determinar.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Configuración relevada",
+      "evidence": "pending",
+      "cases": [
+        "nd"
+      ],
+      "limitations": "Origen sin confirmar.",
+      "observations": "Coincide con emisión."
+    },
+    {
+      "id": "ar.wsfev1.pendiente.fchservhasta",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "FchServHasta",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/FchServHasta",
+      "entity": null,
+      "dbField": null,
+      "alternatives": [],
+      "transformation": "Por determinar.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Configuración relevada",
+      "evidence": "pending",
+      "cases": [
+        "nd"
+      ],
+      "limitations": "Origen sin confirmar.",
+      "observations": "Coincide con emisión."
+    },
+    {
+      "id": "ar.wsfev1.pendiente.fchvtopago",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "xmlField": "FchVtoPago",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/FchVtoPago",
+      "entity": null,
+      "dbField": null,
+      "alternatives": [],
+      "transformation": "Por determinar.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Configuración relevada",
+      "evidence": "pending",
+      "cases": [
+        "nd"
+      ],
+      "limitations": "Origen sin confirmar.",
+      "observations": "Coincide con emisión aunque Fecha_Pago es anterior."
+    },
+    {
+      "id": "ar.wsfev1.items.in",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        1,
+        2,
+        6
+      ],
+      "xmlField": null,
+      "xmlPath": null,
+      "entity": "Ítem",
+      "dbField": "CTAS_COBRAR_IN_ID",
+      "alternatives": [],
+      "transformation": "Relacionar ítems para contextualizar agregados.",
+      "relation": "Ítem.CTAS_COBRAR_IN_ID → Cabecera.ID",
+      "cardinality": "N:1",
+      "conditions": "Configuración relevada",
+      "evidence": "observed_match",
+      "cases": [
+        "fa",
+        "fb",
+        "nd"
+      ],
+      "limitations": "Sin línea individual en WSFEv1.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.items.out",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        3
+      ],
+      "xmlField": null,
+      "xmlPath": null,
+      "entity": "Ítem",
+      "dbField": "CTAS_COBRAR_OUT_ID",
+      "alternatives": [],
+      "transformation": "Relacionar ítems para contextualizar agregados.",
+      "relation": "Ítem.CTAS_COBRAR_OUT_ID → Cabecera.ID",
+      "cardinality": "N:1",
+      "conditions": "Configuración relevada",
+      "evidence": "observed_match",
+      "cases": [
+        "nc"
+      ],
+      "limitations": "Sin línea individual en WSFEv1.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.directa.nro",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        2
+      ],
+      "xmlField": "Nro",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbtesAsoc/CbteAsoc/Nro",
+      "entity": "Cabecera",
+      "dbField": "FEAR_ASOC_Cbte_Nro",
+      "alternatives": [],
+      "transformation": "Normalizar como entero decimal sin relleno.",
+      "relation": "Cabecera → CbteAsoc",
+      "cardinality": "1:1 observado",
+      "conditions": "ND con asociación directa sin aplicaciones.",
+      "evidence": "observed_match",
+      "cases": [
+        "nd"
+      ],
+      "limitations": "Precedencia pendiente.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.aplicacion.nro",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        3
+      ],
+      "xmlField": "Nro",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbtesAsoc/CbteAsoc/Nro",
+      "entity": "Factura",
+      "dbField": "Nro_Factura",
+      "alternatives": [],
+      "transformation": "Normalizar como entero decimal sin relleno.",
+      "relation": "NC.ID → Aplicaciones.Out_ID → Aplicaciones.CODNUM_IN → Factura.CodNum",
+      "cardinality": "1:0..N aplicaciones, una factura candidata por aplicación",
+      "conditions": "NC con FEAR_ASOC_* vacíos.",
+      "evidence": "inferred",
+      "cases": [
+        "nc"
+      ],
+      "limitations": "Revisar anulaciones y coincidencias múltiples o ausentes.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.directa.tipo",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        2
+      ],
+      "xmlField": "Tipo",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbtesAsoc/CbteAsoc/Tipo",
+      "entity": "Cabecera",
+      "dbField": "FEAR_ASOC_Cbte_Tipo",
+      "alternatives": [],
+      "transformation": "Normalizar como entero decimal sin relleno.",
+      "relation": "Cabecera → CbteAsoc",
+      "cardinality": "1:1 observado",
+      "conditions": "ND con asociación directa sin aplicaciones.",
+      "evidence": "observed_match",
+      "cases": [
+        "nd"
+      ],
+      "limitations": "Precedencia pendiente.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.aplicacion.tipo",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        3
+      ],
+      "xmlField": "Tipo",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbtesAsoc/CbteAsoc/Tipo",
+      "entity": "Factura",
+      "dbField": "Tipo_Cbte_Afip",
+      "alternatives": [],
+      "transformation": "Normalizar como entero decimal sin relleno.",
+      "relation": "NC.ID → Aplicaciones.Out_ID → Aplicaciones.CODNUM_IN → Factura.CodNum",
+      "cardinality": "1:0..N aplicaciones, una factura candidata por aplicación",
+      "conditions": "NC con FEAR_ASOC_* vacíos.",
+      "evidence": "inferred",
+      "cases": [
+        "nc"
+      ],
+      "limitations": "Revisar anulaciones y coincidencias múltiples o ausentes.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.directa.ptovta",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        2
+      ],
+      "xmlField": "PtoVta",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbtesAsoc/CbteAsoc/PtoVta",
+      "entity": "Cabecera",
+      "dbField": "FEAR_ASOC_Pto_Vta",
+      "alternatives": [],
+      "transformation": "Normalizar como entero decimal sin relleno.",
+      "relation": "Cabecera → CbteAsoc",
+      "cardinality": "1:1 observado",
+      "conditions": "ND con asociación directa sin aplicaciones.",
+      "evidence": "observed_match",
+      "cases": [
+        "nd"
+      ],
+      "limitations": "Precedencia pendiente.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.aplicacion.ptovta",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        3
+      ],
+      "xmlField": "PtoVta",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbtesAsoc/CbteAsoc/PtoVta",
+      "entity": "Factura",
+      "dbField": "PtoVenta",
+      "alternatives": [],
+      "transformation": "Normalizar como entero decimal sin relleno.",
+      "relation": "NC.ID → Aplicaciones.Out_ID → Aplicaciones.CODNUM_IN → Factura.CodNum",
+      "cardinality": "1:0..N aplicaciones, una factura candidata por aplicación",
+      "conditions": "NC con FEAR_ASOC_* vacíos.",
+      "evidence": "inferred",
+      "cases": [
+        "nc"
+      ],
+      "limitations": "Revisar anulaciones y coincidencias múltiples o ausentes.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.directa.cuit",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        2
+      ],
+      "xmlField": "Cuit",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbtesAsoc/CbteAsoc/Cuit",
+      "entity": "Cabecera",
+      "dbField": "FEAR_ASOC_Cbte_Cuit",
+      "alternatives": [],
+      "transformation": "Normalizar como entero decimal sin relleno.",
+      "relation": "Cabecera → CbteAsoc",
+      "cardinality": "1:1 observado",
+      "conditions": "ND con asociación directa sin aplicaciones.",
+      "evidence": "observed_match",
+      "cases": [
+        "nd"
+      ],
+      "limitations": "Precedencia pendiente.",
+      "observations": "Coincide con el receptor."
+    },
+    {
+      "id": "ar.wsfev1.directa.cbtefch",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        2
+      ],
+      "xmlField": "CbteFch",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbtesAsoc/CbteAsoc/CbteFch",
+      "entity": "Cabecera",
+      "dbField": "FEAR_ASOC_FECHA",
+      "alternatives": [],
+      "transformation": "DD/MM/YY a YYYYMMDD con siglo contextual.",
+      "relation": "Cabecera → CbteAsoc",
+      "cardinality": "1:1 observado",
+      "conditions": "ND con asociación directa sin aplicaciones.",
+      "evidence": "observed_match",
+      "cases": [
+        "nd"
+      ],
+      "limitations": "Precedencia pendiente.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.aplicacion.cbtefch",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        3
+      ],
+      "xmlField": "CbteFch",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbtesAsoc/CbteAsoc/CbteFch",
+      "entity": "Factura",
+      "dbField": "Date_",
+      "alternatives": [],
+      "transformation": "DD/MM/YY a YYYYMMDD con siglo contextual.",
+      "relation": "NC.ID → Aplicaciones.Out_ID → Aplicaciones.CODNUM_IN → Factura.CodNum",
+      "cardinality": "1:0..N aplicaciones, una factura candidata por aplicación",
+      "conditions": "NC con FEAR_ASOC_* vacíos.",
+      "evidence": "inferred",
+      "cases": [
+        "nc"
+      ],
+      "limitations": "Revisar anulaciones y coincidencias múltiples o ausentes.",
+      "observations": ""
+    },
+    {
+      "id": "ar.wsfev1.nc.cuit",
+      "country": "AR",
+      "service": "WSFEv1",
+      "voucherTypes": [
+        3
+      ],
+      "xmlField": "Cuit",
+      "xmlPath": "FECAESolicitar/FeCAEReq/FeDetReq/FECAEDetRequest/CbtesAsoc/CbteAsoc/Cuit",
+      "entity": "Emisor",
+      "dbField": null,
+      "alternatives": [],
+      "transformation": "Contrastar con el contexto del emisor.",
+      "relation": null,
+      "cardinality": null,
+      "conditions": "Configuración relevada",
+      "evidence": "observed_match",
+      "cases": [
+        "nc"
+      ],
+      "limitations": "Origen físico y validez general sin confirmar.",
+      "observations": "Coincide con el emisor."
+    }
+  ]
+}

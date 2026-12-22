@@ -12,7 +12,7 @@ public partial class SiiValidator
         else
         {
             bool near = Math.Abs(diff) <= (export ? 0.0001m : 1m);
-            Flag(p, k, $"{k} · {formula} · diferencia {Text(diff)}" + (near ? " · posible redondeo" : ""), Text(expected.Value), "Importes", review || near, source);
+            Flag(p, k, $"{k} · {formula} · diferencia {Text(diff)}" + (near ? " · posible redondeo" : ""), Text(expected.Value), "Importes", review || near, source, kind: Diagnosis.Amount);
         }
     }
     void Amounts(DateOnly? date)
@@ -20,7 +20,7 @@ public partial class SiiValidator
         bool gross = id.Read("MntBruto") == "1" || ticket && id.Read("IndMntNeto") != "2";
         bool textNote = type is "61" or "112" && refs.Any(r => r.Read("CodRef") == "2");
         foreach (var n in body.Nodes("QtyItem", "PrcItem", "MontoItem", "DescuentoPct", "DescuentoMonto", "RecargoPct", "RecargoMonto", "ValorDR", "IVA", "MntTotal", "MntNeto", "MntExe", "MontoImp", "TasaImp", "TasaIVA", "MntPago", "TpoCambio", "MntFlete", "MntSeguro", "PesoBruto", "PesoNeto"))
-            if (Num(n.Value.Trim()) == null) Flag(n.Parent, n.Name.LocalName, "Número inválido o fuera de rango", category: "Importes");
+            if (Num(n.Value.Trim()) == null) Flag(n.Parent, n.Name.LocalName, "Número inválido o fuera de rango", category: "Importes", kind: Diagnosis.Field(true, n.Value, Diagnosis.Format));
         if (lines.Length == 0) Flag(body, "Detalle", "Sin líneas de detalle");
         for (int j = 0; j < lines.Length; j++)
         {

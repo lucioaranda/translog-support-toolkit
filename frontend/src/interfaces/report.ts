@@ -1,4 +1,8 @@
-export interface Report {
+interface Profile {
+  countryCode?: string | null;
+  authority?: string | null;
+}
+export interface Report extends Profile {
   country: string;
   dgi?: {
     signatures?: DgiSignature[];
@@ -31,7 +35,12 @@ export interface Result {
   rows?: Row[];
   fiscal?: Row[];
 }
-export interface Issue {
+export interface Issue extends Profile {
+  ruleId?: string | null;
+  severity?: "error" | "warning" | "success" | "info";
+  kind?: string | null;
+  translogLocation?: string | null;
+  databaseField?: string | null;
   level: string;
   message: string;
   number?: string;

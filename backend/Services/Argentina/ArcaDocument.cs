@@ -17,11 +17,11 @@ public class ArcaDocument(ArcaCatalog catalog, Report report, XElement item, Arc
     public string Get(string name) => voucher.Fields.GetValueOrDefault(name, "");
     public DateOnly? Date => ArcaXml.Date(Get("CbteFch"));
     public int Type => ArcaXml.Numeric(Get("CbteTipo"));
-    public void Add(string level, string category, string field, string message, string? code = null, string? expected = null, string? value = null, string? recommendation = null, string? parent = null, string? origin = null)
+    public void Add(string level, string category, string field, string message, string? code = null, string? expected = null, string? value = null, string? recommendation = null, string? parent = null, string? origin = null, string? kind = null)
     {
         var e = code == null ? null : catalog.Lookup(code);
         var guide = e == null ? null : catalog.Guide(e);
         var path = parent ?? voucher.Path;
-        report.Issues.Add(new(level, $"Comprobante {voucher.Number} · {message}", category, voucher.Number, field, path + "/" + field, value ?? Get(field), expected, code, e?.Description, guide?.Cause, recommendation ?? guide?.Recommendation ?? (level == "Advertencia" ? "Comprobar el dato en el sistema de origen." : null), e == null ? null : catalog.Source(e.Page), origin ?? (e == null ? "Estructura" : "Regla documentada")));
+        report.Issues.Add(new(level, $"Comprobante {voucher.Number} · {message}", category, voucher.Number, field, path + "/" + field, value ?? Get(field), expected, code, e?.Description, guide?.Cause, recommendation ?? guide?.Recommendation ?? (level == "Advertencia" ? "Comprobar el dato en el sistema de origen." : null), e == null ? null : catalog.Source(e.Page), origin ?? (e == null ? "Estructura" : "Regla documentada"), Kind: kind));
     }
 }

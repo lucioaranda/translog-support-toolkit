@@ -16,15 +16,18 @@ public partial class SifenValidator(SifenCatalog catalog, Report report, SifenDo
     string category = "Estructura XML";
     XElement? section;
     int? item;
-    void Fail(string field, string? actual, string expected, string? code = null, string level = "Error", string? message = null, int page = 160, int source = 1)
+    void Fail(string field, string? actual, string expected, string? code = null, string level = "Error", string? message = null, int page = 160, int source = 1, string? kind = null)
     {
         var e = catalog.Lookup(code);
         var node = section?.Nodes(field).FirstOrDefault() ?? section ?? nodes.GetValueOrDefault(field) ?? de;
         var path = PathOf(node) + (field == "DE/@Id" ? "/@Id" : node.Name.LocalName != field ? "/" + field : "");
-        report.Issues.Add(new(level, message ?? $"{field} · se esperaba {expected}", category, doc.Number, field, path, Short(actual), expected, code, e?.Entry.Description, e?.Guide.Cause ?? "Dato ausente o incompatible con el resto del XML.", e?.Guide.Recommendation ?? $"Revisar {field} en el documento de origen.", e?.Source ?? catalog.Source(page, source), "Local · sin autorización", doc.Cdc, item));
+        report.Issues.Add(new(level, message ?? $"{field} · se esperaba {expected}", category, doc.Number, field, path, Short(actual), expected, code, e?.Entry.Description, e?.Guide.Cause ?? "Dato ausente o incompatible con el resto del XML.", e?.Guide.Recommendation ?? $"Revisar {field} en el documento de origen.", e?.Source ?? catalog.Source(page, source), "Local · sin autorización", doc.Cdc, item,
+            kind ?? (level != "Error" ? Diagnosis.Warning :
+            code is "1320" or "1315" or "1316" or "1300" or "1311" or "1334" or "1303" or "1305" or "1103" ? Diagnosis.Conflict :
+            actual == "" ? Diagnosis.Field(node.Name.LocalName == field, actual) : Diagnosis.Invalid)));
     }
     void Need(string field, string? code = null, int page = 160) { if (F(field) == "") Fail(field, "", "campo informado", code, page: page); }
-    void Format(string k, string pattern, string expected, int page) { if (!Match(F(k), pattern)) Fail(k, F(k), expected, page: page); }
+    void Format(string k, string pattern, string expected, int page) { if (!Match(F(k), pattern)) Fail(k, F(k), expected, page: page, kind: Diagnosis.Field(fields.ContainsKey(k), F(k), Diagnosis.Format)); }
     public void Validate()
     {
         doc.Skipped.Add("Sin consultas a DNIT. Padrón, timbrado activo, duplicados externos, transmisión y autorización sin verificar.");
@@ -32,7 +35,7 @@ public partial class SifenValidator(SifenCatalog catalog, Report report, SifenDo
         {
             if (doc.Version == "") foreach (var total in de.Nodes("gTotSub")) Arithmetic.Check(total, report, "Subtotales orientativos", "dTotOpe", "dSubExe dSubExo dSub5 dSub10");
             doc.Skipped.Add("Versión ausente o sin soporte. Sin reglas fiscales, firma, QR ni XSD.");
-            Fail("dVerFor", doc.Version, "150", level: "Advertencia", message: doc.Skipped.Last());
+            Fail("dVerFor", doc.Version, "150", level: "Advertencia", message: doc.Skipped.Last(), kind: Diagnosis.Review);
             return;
         }
         if (de.Parent?.Annotation<SifenEnvelope>() is { } env) env.Apply(doc, report, catalog);
@@ -57,10 +60,10 @@ public partial class SifenValidator(SifenCatalog catalog, Report report, SifenDo
         Format("iTipEmi", "[12]", "1 o 2", 64);
         if (!Digits(F("dCodSeg"), 9) || F("dCodSeg") == "000000000" || F("dCodSeg") == "00" + F("dNumDoc")) Fail("dCodSeg", "[oculto]", "9 dígitos positivos distintos del número de documento", page: 58);
         category = "Fechas";
-        if (Issued == null) Fail("dFeEmiDE", F("dFeEmiDE"), "yyyy-MM-ddTHH:mm:ss", page: 66);
-        if (Time(F("dFecFirma")) is not { } signed) Fail("dFecFirma", F("dFecFirma"), "yyyy-MM-ddTHH:mm:ss", page: 63);
+        if (Issued == null) Fail("dFeEmiDE", F("dFeEmiDE"), "yyyy-MM-ddTHH:mm:ss", page: 66, kind: Diagnosis.Field(fields.ContainsKey("dFeEmiDE"), F("dFeEmiDE"), Diagnosis.Format));
+        if (Time(F("dFecFirma")) is not { } signed) Fail("dFecFirma", F("dFecFirma"), "yyyy-MM-ddTHH:mm:ss", page: 63, kind: Diagnosis.Field(fields.ContainsKey("dFecFirma"), F("dFecFirma"), Diagnosis.Format));
         else if (signed < Issued) Fail("dFecFirma", F("dFecFirma"), "revisar cronología respecto de la emisión", level: "Advertencia", page: 63);
-        if (Date(F("dFeIniT")) is not { } begin) Fail("dFeIniT", F("dFeIniT"), "yyyy-MM-dd", page: 65);
+        if (Date(F("dFeIniT")) is not { } begin) Fail("dFeIniT", F("dFeIniT"), "yyyy-MM-dd", page: 65, kind: Diagnosis.Field(fields.ContainsKey("dFeIniT"), F("dFeIniT"), Diagnosis.Format));
         else if (Issued < begin) Fail("dFeEmiDE", F("dFeEmiDE"), "emisión desde " + F("dFeIniT"), "1103");
     }
     public static string Dv(string value)

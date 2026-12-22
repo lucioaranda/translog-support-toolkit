@@ -1,4 +1,4 @@
-public abstract class Profile(string country, string markers, string fields) : ICountryAnalyzer
+public abstract class Profile(string country, string markers, string fields)
 {
     static readonly string[] Labels = ["Tipo", "Emisor", "ID emisor", "Receptor", "ID receptor", "Fecha", "Moneda", "Tipo de cambio", "Impuestos", "Total"];
     public string Country => country;

@@ -50,11 +50,11 @@ public partial class SiiValidator
         report.Sii!.Documents.Add(doc);
     }
     int? item;
-    void Flag(XElement? parent, string field, string message, string expected = "", string category = "Documento", bool review = false, string source = SiiCatalog.Format)
+    void Flag(XElement? parent, string field, string message, string expected = "", string category = "Documento", bool review = false, string source = SiiCatalog.Format, string? kind = null)
     {
         var node = parent.Cl(field) ?? parent ?? body;
         var product = item is int i ? $"Ítem {i} {lines[i - 1].Cl("CdgItem").Read("VlrCodigo")} · " : "";
-        report.Issues.Add(new(review ? "Advertencia" : "Error", product + message + (expected != "" ? " · esperado " + expected : ""), category, doc.Number, field, PathOf(parent ?? body) + "/" + field, parent.Read(field), expected, Recommendation: $"Revisar {field} y el dato de origen antes de firmar.", Source: source, Origin: $"Local · línea {((IXmlLineInfo)node).LineNumber}", Item: item));
+        report.Issues.Add(new(review ? "Advertencia" : "Error", product + message + (expected != "" ? " · esperado " + expected : ""), category, doc.Number, field, PathOf(parent ?? body) + "/" + field, parent.Read(field), expected, Recommendation: $"Revisar {field} y el dato de origen antes de firmar.", Source: source, Origin: $"Local · línea {((IXmlLineInfo)node).LineNumber}", Item: item, Kind: kind ?? (review ? Diagnosis.Warning : parent.Cl(field)?.HasElements == true ? Diagnosis.Invalid : Diagnosis.Field(parent.Cl(field) != null, parent.Read(field)))));
     }
     void Require(XElement? p, params string[] fields)
     {
@@ -63,13 +63,13 @@ public partial class SiiValidator
     void CheckRut(XElement? p, string f)
     {
         var s = p.Read(f);
-        if (!ValidRut(s)) Flag(p, f, "RUT ausente o dígito verificador incorrecto", "cuerpo-DV", "RUT");
+        if (!ValidRut(s)) Flag(p, f, "RUT ausente o dígito verificador incorrecto", "cuerpo-DV", "RUT", kind: Diagnosis.Field(p.Cl(f) != null, s, Diagnosis.Format));
         else { doc.Checks.Add(f + " · módulo 11 correcto"); if (s != Rut(s)) Flag(p, f, "Normalizar RUT para el XSD", Rut(s), "RUT", true); }
     }
     public void Validate(bool duplicate)
     {
         if (!Types.ContainsKey(type)) Flag(id, "TipoDTE", "Tipo sin perfil local", review: true);
-        if (!Folio(folio)) Flag(id, "Folio", "Folio inválido", "entero positivo de hasta 10 dígitos", "Folios");
+        if (!Folio(folio)) Flag(id, "Folio", "Folio inválido", "entero positivo de hasta 10 dígitos", "Folios", kind: Diagnosis.Field(id.Cl("Folio") != null, folio, Diagnosis.Format));
         else if (duplicate) Flag(id, "Folio", "Documento duplicado en el archivo", category: "Folios");
         else doc.Checks.Add("Folio · formato numérico");
         CheckRut(issuer, "RUTEmisor");
@@ -91,10 +91,10 @@ public partial class SiiValidator
         foreach (var n in body.Nodes("RUTMandante", "RUTOtr", "RUTTrans", "RUTChofer", "RUTProvSW")) CheckRut(n.Parent, n.Name.LocalName);
         Require(id, "FchEmis");
         foreach (var n in body.Nodes("FchEmis", "FchVenc", "FchRef", "FchPago", "FchCancel", "FchInicio", "FchFinal", "FA"))
-            if (Date(n.Value) == null) Flag(n.Parent, n.Name.LocalName, "Fecha inexistente o mal formada", "AAAA-MM-DD", "Fechas");
+            if (!(n.Name.LocalName == "FchEmis" && n.Parent == id && id.Read("FchEmis") == "") && Date(n.Value) == null) Flag(n.Parent, n.Name.LocalName, "Fecha inexistente o mal formada", "AAAA-MM-DD", "Fechas", kind: Diagnosis.Field(true, n.Value, Diagnosis.Format));
         var date = Date(id.Read("FchEmis"));
-        if (Date(id.Read("FchFinal")) < Date(id.Read("FchInicio"))) Flag(id, "FchFinal", "Período de facturación invertido", review: true);
-        if (Date(id.Read("FchVenc")) < date) Flag(id, "FchVenc", "Vencimiento anterior a emisión", category: "Pagos", review: true);
+        if (Date(id.Read("FchFinal")) < Date(id.Read("FchInicio"))) Flag(id, "FchFinal", "Período de facturación invertido", review: true, kind: Diagnosis.Conflict);
+        if (Date(id.Read("FchVenc")) < date) Flag(id, "FchVenc", "Vencimiento anterior a emisión", category: "Pagos", review: true, kind: Diagnosis.Conflict);
         if (id.Read("FmaPago") is not ("" or "1" or "2" or "3")) Flag(id, "FmaPago", "Forma de pago fuera del XSD");
         if (type == "52" && id.Read("IndTraslado") is not ("1" or "2" or "3" or "4" or "5" or "6" or "7" or "8" or "9")) Flag(id, "IndTraslado", "Motivo de traslado ausente o incorrecto", "1 a 9", "Despacho");
         if (id.Read("TipoDespacho") is not ("" or "1" or "2" or "3")) Flag(id, "TipoDespacho", "Código de despacho incorrecto");

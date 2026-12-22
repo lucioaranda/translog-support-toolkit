@@ -5,7 +5,7 @@ public static class DgiBases
     const string Source = "CFE 25.2 · A112–130, B4/B24, D2/D6/D7 · https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es";
     public static void Check(XElement body, XElement? total, Dictionary<string, string> fields, XElement[] items, string identity, Report report)
     {
-        void Skip(string reason) => report.Issues.Add(new("Información", "Conciliación de bases incompleta. " + reason, "Bases", identity, "IndFact", PathOf(body), Source: Source, Origin: "Local · sin verificar"));
+        void Skip(string reason) => report.Issues.Add(new("Información", "Conciliación de bases incompleta. " + reason, "Bases", identity, "IndFact", PathOf(body), Source: Source, Origin: "Local · sin verificar", Kind: Diagnosis.Review));
         if (fields.Val("TipoCFE") is not ("101" or "102" or "103" or "111" or "112" or "113" or "121" or "122" or "123") || fields.Val("MntBruto") is not ("" or "1"))
         { Skip("Modalidad o tipo fuera del cálculo ordinario."); return; }
         if (body.UyChild("Encabezado").UyChild("IdDoc").UyChild("MntBruto") != null && fields.Val("MntBruto") == "" || total?.Elements().GroupBy(n => n.Name).Any(g => g.Count() > 1 && !g.First().HasElements) == true)
@@ -49,7 +49,7 @@ public static class DgiBases
                 var diff = value - expected;
                 if (diff.HasValue && Math.Abs(diff.Value) <= 0.01m) return;
                 var message = FormattableString.Invariant($"Diferencia en {name} · {fields.Val("TpoMoneda")} · declarado {fields.Val(name)}, reconstruido {expected:0.####}, diferencia {diff:0.####}. Grupo {key}, líneas/ajustes {details}. {formula}. Tolerancia técnica 0,01.");
-                report.Issues.Add(new("Advertencia", message, "Bases", identity, name, PathOf(total) + "/" + name, fields.Val(name), expected.ToString("0.####", CultureInfo.InvariantCulture), Recommendation: "Revisar clasificación, precios y ajustes globales.", Source: Source, Origin: "Conciliación local orientativa"));
+                report.Issues.Add(new("Advertencia", message, "Bases", identity, name, PathOf(total) + "/" + name, fields.Val(name), expected.ToString("0.####", CultureInfo.InvariantCulture), Recommendation: "Revisar clasificación, precios y ajustes globales.", Source: Source, Origin: "Conciliación local orientativa", Kind: Diagnosis.Amount));
             }
             Compare(field, basis, gross ? "(Detalle − D + R) / (1 + tasa/100)" : "Detalle − D + R");
             if (sum != 0 && suffix != "" && rate is not (> 0 and <= 100)) Skip("IVA sin tasa válida en " + field);

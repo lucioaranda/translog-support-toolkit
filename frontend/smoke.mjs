@@ -268,6 +268,52 @@ try {
     await page.getByText(marker).first().waitFor();
     console.log("6B", marker);
   }
+  for (const [prefix, field] of [
+    ["arca", "CondicionIVAReceptorId"],
+    ["cl", "FchEmis"],
+    ["py", "dEst"],
+    ["uy", "FchEmis"],
+  ]) {
+    const xml = await readFile(
+      "public/examples/" + prefix + "-factura.xml",
+      "utf8",
+    );
+    await page.goto("http://localhost:5173");
+    const analyze = page.getByText("Analizar XML", { exact: true });
+    await analyze.click();
+    await page.locator("input[type=file]").setInputFiles({
+      name: "control.xml",
+      mimeType: "application/xml",
+      buffer: Buffer.from(
+        xml.replace(new RegExp("<" + field + ">[^<]*"), "<" + field + ">abc"),
+      ),
+    });
+    await analyze.click();
+    const findings = page.locator("div.finding");
+    const finding = findings
+      .filter({ hasText: "Formato inválido" })
+      .filter({ hasText: field })
+      .first();
+    await finding.waitFor();
+    const message = await finding.innerText();
+    assert(
+      message.includes("Encontrado · abc") && message.includes("Acción ·"),
+    );
+    assert(!message.includes("Campo de BD ·"));
+    if (prefix !== "uy")
+      assert((await findings.first().innerText()).includes("Error"));
+    const downloading = page.waitForEvent("download");
+    await page.getByText("Exportar CSV").click();
+    const exportText = await readFile(await (await downloading).path(), "utf8");
+    assert.equal(
+      exportText.trimStart().split("\r\n")[0],
+      '"Archivo","Gravedad","Mensaje","Origen","Categoría","Comprobante","Código","Campo","Ruta","Encontrado","Esperado","Descripción","Posible causa","Recomendación","Fuente","CDC","Ítem"',
+    );
+    assert(
+      exportText.includes('"' + field + '"') && exportText.includes('"abc"'),
+    );
+    console.log("6D", prefix, field);
+  }
 } finally {
   await browser.close();
 }

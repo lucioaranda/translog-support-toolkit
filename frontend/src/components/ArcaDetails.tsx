@@ -163,10 +163,27 @@ export function issueValues(x: Issue, i: number) {
     x.item?.toString(),
   ].map((v) => v ?? "");
 }
+const kinds: Record<string, string> = {
+  required_missing: "Campo obligatorio ausente",
+  empty: "Campo vacío",
+  invalid_format: "Formato inválido",
+  invalid_value: "Valor inválido",
+  incompatible_fields: "Campos incompatibles",
+  amount_mismatch: "Inconsistencia de importes",
+  unverified: "Sin verificar localmente",
+  reported: "Informado en el XML",
+};
+function priority(x: Issue) {
+  if (x.severity === "error" || x.level === "Error") return 0;
+  if (x.severity === "warning" || x.level === "Advertencia") return 1;
+  return 2;
+}
 export function Diagnostics({ reports }: { reports: Report[] }) {
   const [filters, set] = useState<Record<string, string>>({});
   const [limit, more] = useState(50);
-  const all = reports.flatMap((r, i) => r.issues.map((x) => ({ x, i })));
+  const all = reports
+    .flatMap((r, i) => r.issues.map((x) => ({ x, i })))
+    .sort((a, b) => priority(a.x) - priority(b.x));
   const py = reports.some((r) => r.sifen);
   const cl = reports.some((r) => r.sii);
   const uy = reports.some((r) => r.dgi);
@@ -215,7 +232,8 @@ export function Diagnostics({ reports }: { reports: Report[] }) {
       <section>
         <h3>
           Diagnósticos y mensajes de{" "}
-          {uy ? "DGI" : cl ? "SII" : py ? "SIFEN" : "ARCA"}
+          {reports[0].authority ??
+            (uy ? "DGI" : cl ? "SII" : py ? "SIFEN" : "ARCA")}
         </h3>
         <p>
           Los controles locales no acreditan autorización. Las observaciones y
@@ -268,11 +286,17 @@ export function Diagnostics({ reports }: { reports: Report[] }) {
             {x.item && " · Ítem " + x.item}
             {x.cdc && <p>CDC · {x.cdc}</p>}
             <div className="my-1 font-medium">{x.message}</div>
+            {x.kind && kinds[x.kind] && <p>{kinds[x.kind]}</p>}
             {x.path && <small>{x.path}</small>}
-            {x.field && (
+            {(x.field || x.value || x.expected) && (
               <p>
-                {x.field} {x.value && " · Valor " + x.value}{" "}
-                {x.expected && " · Esperado " + x.expected}
+                {[
+                  x.field,
+                  x.value && "Encontrado · " + x.value,
+                  x.expected && "Esperado · " + x.expected,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
               </p>
             )}
             {x.description && (
@@ -284,7 +308,9 @@ export function Diagnostics({ reports }: { reports: Report[] }) {
               </details>
             )}
             {!x.description && <Reference source={x.source} />}
-            {x.recommendation && <p>{x.recommendation}</p>}
+            {x.recommendation && <p>Acción · {x.recommendation}</p>}
+            {x.translogLocation && <p>Translog · {x.translogLocation}</p>}
+            {x.databaseField && <p>Campo de BD · {x.databaseField}</p>}
           </div>
         ))}
         {visible.length > limit && (

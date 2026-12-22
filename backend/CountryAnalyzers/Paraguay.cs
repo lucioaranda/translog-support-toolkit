@@ -1,5 +1,10 @@
-public class Paraguay(SifenCatalog catalog) : Profile("Paraguay · SIFEN", "rDE DE dNumIDRec dCdCDERef iTiDE rProtDe dCodRes dCodResLot gResProcLot gResProcLote gResProcEV rEnviEventoDe rEve rGesEve dEstRes", "dDesTiDE iTiDE|dNomEmi|dRucEm|dNomRec|dNumIDRec dRucRec|dFeEmiDE|cMoneOpe|dTiCam|dTotIVA|dTotGralOpe dTotOpe")
+public class Paraguay(SifenCatalog catalog) : Profile("Paraguay · SIFEN", "rDE DE dNumIDRec dCdCDERef iTiDE rProtDe dCodRes dCodResLot gResProcLot gResProcLote gResProcEV rEnviEventoDe rEve rGesEve dEstRes", "dDesTiDE iTiDE|dNomEmi|dRucEm|dNomRec|dNumIDRec dRucRec|dFeEmiDE|cMoneOpe|dTiCam|dTotIVA|dTotGralOpe dTotOpe"), ICountryAnalyzer
 {
+    public string CountryCode => "PY";
+    public string Authority => "SIFEN";
+    public string XmlNamespace => "http://ekuatia.set.gov.py/sifen/xsd";
+    public bool Strong(XElement root, HashSet<string> names) => names.Overlaps(["rDE", "rProtDe", "rEve", "DE", "dCodRes", "iTiDE"]);
+    public List<Row> CompareFiscal(Document left, Document right) => SifenComparator.Compare(left.Report, right.Report);
     public override void Inspect(XElement root, Report report)
     {
         var py = report.Sifen = new([], []);

@@ -27,7 +27,7 @@ public static class ArcaResponseValidator
             var fields = entry?.Fields;
             var sent = fields?.Contains("CbteAsoc") == true ? null : v?.Fields.Where(p => fields?.Contains("<" + p.Key + ">") == true).Select(p => $"{p.Key}={p.Value}");
             var path = item == null ? ArcaXml.PathOf(x) : v!.Path + "/" + string.Join("/", x.AncestorsAndSelf().TakeWhile(n => n != item).Reverse().Select(n => n.Name.LocalName));
-            report.Issues.Add(new(level, x.Field("Msg"), entry?.Category ?? "Mensajes de ARCA", v?.Number, fields, path, sent == null ? null : string.Join(", ", sent), null, code, entry == null ? level == "Evento" ? "Evento declarado sin interpretación de error." : catalog.Context(code, scope) : $"{entry.Scope} · {entry.Description}", guide?.Cause, guide?.Recommendation, entry == null ? null : catalog.Source(entry.Page), "ARCA · XML"));
+            report.Issues.Add(new(level, x.Field("Msg"), entry?.Category ?? "Mensajes de ARCA", v?.Number, fields, path, sent == null ? null : string.Join(", ", sent), null, code, entry == null ? level == "Evento" ? "Evento declarado sin interpretación de error." : catalog.Context(code, scope) : $"{entry.Scope} · {entry.Description}", guide?.Cause, guide?.Recommendation, entry == null ? null : catalog.Source(entry.Page), "ARCA · XML", Kind: Diagnosis.Reported));
         }
     }
 }

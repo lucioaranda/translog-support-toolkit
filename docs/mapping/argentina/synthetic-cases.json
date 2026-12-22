@@ -1,0 +1,203 @@
+{
+  "fa": {
+    "code": "FAE",
+    "issuer": "EMISOR",
+    "Cabecera": {
+      "ID": "fa",
+      "Tipo_Cbte_Afip": 1,
+      "PtoVenta": "002",
+      "Date_": "10/01/26",
+      "Nro_Factura": "0004",
+      "Client_ID": "local",
+      "Sales_ID": "s-fa",
+      "CodNum": "c-fa",
+      "Currency_ID": "USD",
+      "Imp_Total_MonLeg": "1210.00",
+      "Imp_Gravado_Leg": "1000",
+      "Imp_NoGravado_Leg": "0",
+      "Imp_IVA_Leg": "210.00",
+      "Imp_Gravado_1_Leg": "1000",
+      "Pri_Exchange": "100.001",
+      "Sec_Exchange": "100.002",
+      "Ex_MonCurLeg": "100",
+      "Imp_Gravado": "10"
+    },
+    "Cliente": {
+      "Record_ID_Clients": "local",
+      "ID": "otro",
+      "VAT_ID": "RI",
+      "CUIT": "RECEPTOR",
+      "TypeDoc": 1
+    },
+    "Item": {
+      "CTAS_COBRAR_IN_ID": "fa",
+      "Quantity": "1.25",
+      "Imp_Total_Leg": "1000",
+      "Gravado": true,
+      "IVA": "21"
+    },
+    "xml": "<FECAESolicitar><FeCAEReq><FeCabReq><CantReg>1</CantReg><PtoVta>2</PtoVta><CbteTipo>1</CbteTipo></FeCabReq><FeDetReq><FECAEDetRequest><CbteDesde>4</CbteDesde><CbteHasta>4</CbteHasta><CbteFch>20260110</CbteFch><MonId>PES</MonId><MonCotiz>1</MonCotiz><CondicionIVAReceptorId>1</CondicionIVAReceptorId><DocTipo>80</DocTipo><DocNro>RECEPTOR</DocNro><ImpTotal>1210.00</ImpTotal><ImpNeto>1000</ImpNeto><ImpTotConc>0</ImpTotConc><ImpIVA>210.00</ImpIVA><Iva><AlicIva><Id>5</Id><BaseImp>1000</BaseImp><Importe>210.00</Importe></AlicIva></Iva></FECAEDetRequest></FeDetReq></FeCAEReq></FECAESolicitar>"
+  },
+  "nc": {
+    "code": "NCAE",
+    "issuer": "EMISOR",
+    "Cabecera": {
+      "ID": "nc",
+      "Tipo_Cbte_Afip": 3,
+      "PtoVenta": "002",
+      "Date_": "11/01/26",
+      "Nro_Factura": null,
+      "Client_ID": "local",
+      "Sales_ID": "s-nc",
+      "CodNum": "c-nc",
+      "Currency_ID": "USD",
+      "Imp_Total_MonLeg": "605.00",
+      "Imp_Gravado_Leg": "500",
+      "Imp_NoGravado_Leg": "0",
+      "Imp_IVA_Leg": "105.00",
+      "Imp_Gravado_1_Leg": "500",
+      "FEAR_ASOC_Cbte_Nro": null,
+      "FEAR_ASOC_Cbte_Tipo": null,
+      "FEAR_ASOC_Pto_Vta": null,
+      "FEAR_ASOC_Cbte_Cuit": null,
+      "FEAR_ASOC_FECHA": null,
+      "Internal_Num": "0005",
+      "Subtotal_Gravado": "0",
+      "Subtotal_NoGravado": "5",
+      "Imp_Gravado": "5"
+    },
+    "Cliente": {
+      "Record_ID_Clients": "local",
+      "ID": "otro",
+      "VAT_ID": "RI",
+      "CUIT": "RECEPTOR",
+      "TypeDoc": 1
+    },
+    "Item": {
+      "CTAS_COBRAR_OUT_ID": "nc",
+      "Quantity": "1.25",
+      "Imp_Total_Leg": "500",
+      "Gravado": true,
+      "IVA": "21"
+    },
+    "Aplicaciones": [
+      {
+        "Out_ID": "nc",
+        "CODNUM_IN": "c-fa"
+      }
+    ],
+    "xml": "<FECAESolicitar><FeCAEReq><FeCabReq><CantReg>1</CantReg><PtoVta>2</PtoVta><CbteTipo>3</CbteTipo></FeCabReq><FeDetReq><FECAEDetRequest><CbteDesde>5</CbteDesde><CbteHasta>5</CbteHasta><CbteFch>20260111</CbteFch><MonId>PES</MonId><MonCotiz>1</MonCotiz><CondicionIVAReceptorId>1</CondicionIVAReceptorId><DocTipo>80</DocTipo><DocNro>RECEPTOR</DocNro><ImpTotal>605.00</ImpTotal><ImpNeto>500</ImpNeto><ImpTotConc>0</ImpTotConc><ImpIVA>105.00</ImpIVA><Iva><AlicIva><Id>5</Id><BaseImp>500</BaseImp><Importe>105.00</Importe></AlicIva></Iva><CbtesAsoc><CbteAsoc><Tipo>1</Tipo><PtoVta>2</PtoVta><Nro>4</Nro><Cuit>EMISOR</Cuit><CbteFch>20260110</CbteFch></CbteAsoc></CbtesAsoc></FECAEDetRequest></FeDetReq></FeCAEReq></FECAESolicitar>"
+  },
+  "fb": {
+    "code": "FCB",
+    "issuer": "EMISOR",
+    "Cabecera": {
+      "ID": "fb",
+      "Tipo_Cbte_Afip": 6,
+      "PtoVenta": "002",
+      "Date_": "12/01/26",
+      "Nro_Factura": "0006",
+      "Client_ID": "exterior",
+      "Sales_ID": "s-fb",
+      "CodNum": "c-fb"
+    },
+    "Cliente": {
+      "Record_ID_Clients": "exterior",
+      "ID": "otro",
+      "VAT_ID": "E",
+      "Country_ID": "EXTRANJERO"
+    },
+    "Item": {
+      "CTAS_COBRAR_IN_ID": "fb",
+      "Quantity": "1.25"
+    },
+    "xml": "<FECAESolicitar><FeCAEReq><FeCabReq><CantReg>1</CantReg><PtoVta>2</PtoVta><CbteTipo>6</CbteTipo></FeCabReq><FeDetReq><FECAEDetRequest><CbteDesde>6</CbteDesde><CbteHasta>6</CbteHasta><CbteFch>20260112</CbteFch><MonId>PES</MonId><MonCotiz>1</MonCotiz><CondicionIVAReceptorId>4</CondicionIVAReceptorId></FECAEDetRequest></FeDetReq></FeCAEReq></FECAESolicitar>"
+  },
+  "nd": {
+    "code": "NDC",
+    "issuer": "EMISOR",
+    "Cabecera": {
+      "ID": "nd",
+      "Tipo_Cbte_Afip": 2,
+      "PtoVenta": "002",
+      "Date_": "13/01/26",
+      "Nro_Factura": "0007",
+      "Client_ID": "local",
+      "Sales_ID": "s-nd",
+      "CodNum": "c-nd",
+      "Currency_ID": "ARG",
+      "Imp_Total_MonLeg": "121.00",
+      "Imp_Gravado_Leg": "100",
+      "Imp_NoGravado_Leg": "0",
+      "Imp_IVA_Leg": "21.00",
+      "Imp_Gravado_1_Leg": "100",
+      "FEAR_ASOC_Cbte_Nro": "0004",
+      "FEAR_ASOC_Cbte_Tipo": "01",
+      "FEAR_ASOC_Pto_Vta": "002",
+      "FEAR_ASOC_Cbte_Cuit": "RECEPTOR",
+      "FEAR_ASOC_FECHA": "10/01/26",
+      "Fecha_Pago": "12/01/26",
+      "EsDifCambio": true,
+      "ND_DifExchange": false,
+      "Presta Servicios": false
+    },
+    "Cliente": {
+      "Record_ID_Clients": "local",
+      "ID": "otro",
+      "VAT_ID": "RI",
+      "CUIT": "RECEPTOR",
+      "TypeDoc": 1
+    },
+    "Item": {
+      "CTAS_COBRAR_IN_ID": "nd",
+      "Quantity": "1.25",
+      "Imp_Total_Leg": "100",
+      "Gravado": true,
+      "IVA": "21"
+    },
+    "principal": "USD",
+    "Aplicaciones": [],
+    "xml": "<FECAESolicitar><FeCAEReq><FeCabReq><CantReg>1</CantReg><PtoVta>2</PtoVta><CbteTipo>2</CbteTipo></FeCabReq><FeDetReq><FECAEDetRequest><CbteDesde>7</CbteDesde><CbteHasta>7</CbteHasta><CbteFch>20260113</CbteFch><MonId>PES</MonId><MonCotiz>1</MonCotiz><CondicionIVAReceptorId>1</CondicionIVAReceptorId><DocTipo>80</DocTipo><DocNro>RECEPTOR</DocNro><ImpTotal>121.00</ImpTotal><ImpNeto>100</ImpNeto><ImpTotConc>0</ImpTotConc><ImpIVA>21.00</ImpIVA><Iva><AlicIva><Id>5</Id><BaseImp>100</BaseImp><Importe>21.00</Importe></AlicIva></Iva><CbtesAsoc><CbteAsoc><Tipo>1</Tipo><PtoVta>2</PtoVta><Nro>4</Nro><Cuit>RECEPTOR</Cuit><CbteFch>20260110</CbteFch></CbteAsoc></CbtesAsoc><Concepto>2</Concepto><FchServDesde>20260113</FchServDesde><FchServHasta>20260113</FchServHasta><FchVtoPago>20260113</FchVtoPago><ImpOpEx>0</ImpOpEx><ImpTrib>0</ImpTrib></FECAEDetRequest></FeDetReq></FeCAEReq></FECAESolicitar>"
+  },
+  "lote": {
+    "code": "NDC",
+    "issuer": "EMISOR",
+    "Cabecera": [
+      {
+        "ID": "l-8",
+        "Tipo_Cbte_Afip": 2,
+        "PtoVenta": "002",
+        "Date_": "14/01/26",
+        "Nro_Factura": "0008",
+        "Client_ID": "local",
+        "Sales_ID": "s-8",
+        "CodNum": "c-8"
+      },
+      {
+        "ID": "l-9",
+        "Tipo_Cbte_Afip": 2,
+        "PtoVenta": "002",
+        "Date_": "14/01/26",
+        "Nro_Factura": "0009",
+        "Client_ID": "local",
+        "Sales_ID": "s-9",
+        "CodNum": "c-9"
+      },
+      {
+        "ID": "l-10",
+        "Tipo_Cbte_Afip": 2,
+        "PtoVenta": "002",
+        "Date_": "14/01/26",
+        "Nro_Factura": "0010",
+        "Client_ID": "local",
+        "Sales_ID": "s-10",
+        "CodNum": "c-10"
+      }
+    ],
+    "Cliente": {
+      "Record_ID_Clients": "local",
+      "VAT_ID": "RI"
+    },
+    "xml": "<FECAESolicitar><FeCAEReq><FeCabReq><CantReg>3</CantReg><PtoVta>2</PtoVta><CbteTipo>2</CbteTipo></FeCabReq><FeDetReq><FECAEDetRequest><CbteDesde>10</CbteDesde><CbteHasta>10</CbteHasta><CbteFch>20260114</CbteFch><MonId>PES</MonId><MonCotiz>1</MonCotiz><CondicionIVAReceptorId>1</CondicionIVAReceptorId></FECAEDetRequest><FECAEDetRequest><CbteDesde>8</CbteDesde><CbteHasta>8</CbteHasta><CbteFch>20260114</CbteFch><MonId>PES</MonId><MonCotiz>1</MonCotiz><CondicionIVAReceptorId>1</CondicionIVAReceptorId></FECAEDetRequest><FECAEDetRequest><CbteDesde>9</CbteDesde><CbteHasta>9</CbteHasta><CbteFch>20260114</CbteFch><MonId>PES</MonId><MonCotiz>1</MonCotiz><CondicionIVAReceptorId>1</CondicionIVAReceptorId></FECAEDetRequest></FeDetReq></FeCAEReq></FECAESolicitar>"
+  }
+}

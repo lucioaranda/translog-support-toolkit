@@ -2,7 +2,9 @@
 
 Primera versión de soporte para XML de facturación electrónica. Los diagnósticos orientan al operador. No acreditan validez tributaria, autorización ni firma.
 
-## Diagnóstico operativo · Fase 6E
+## Diagnóstico operativo · Fase 6F
+
+[Guía de piloto, controles y límites](docs/remediation/phase-6f/README.md). La API clasifica los impedimentos y separa los rechazos declarados en respuestas. Se pueden copiar o exportar solo los impedimentos. La cobertura de exportaciones WSFEXv1 es parcial.
 
 Al analizar un comprobante, la primera vista agrupa impedimentos locales por comprobante, ruta, ítem y evidencia. La sección plegada reúne el informe completo, los avisos, la búsqueda XML, la copia y el CSV. Un acuse aislado o un país ambiguo no permiten decidir si el comprobante se puede transmitir. Cambiar de archivo invalida el resultado y cancela el análisis en curso. El comparador mantiene su vista de diferencias.
 

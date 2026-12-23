@@ -361,6 +361,27 @@ try {
   };
   await upload("uy-cambio");
   assert((await panel.innerText()).includes("TpoCambio"));
+  await panel.getByText("Copiar impedimentos").click();
+  await panel.getByText("Impedimentos copiados").waitFor();
+  const operational = await page.evaluate(() => navigator.clipboard.readText());
+  const downloadBlockers = page.waitForEvent("download");
+  await panel.getByText("Exportar impedimentos CSV").click();
+  for (const output of [
+    operational,
+    await readFile(await (await downloadBlockers).path(), "utf8"),
+  ]) {
+    assert(
+      output.includes("TpoCambio") &&
+        !output.includes("Firma") &&
+        !output.includes("<CFE"),
+    );
+  }
+  await upload("uy-rechazado");
+  assert((await panel.innerText()).includes("Rechazos informados"));
+  assert.equal(await panel.getByText("Copiar impedimentos").count(), 0);
+  await upload("arca-exportacion");
+  assert((await panel.innerText()).includes("WSFEXv1"));
+  assert((await panel.innerText()).includes("Análisis incompleto"));
   await upload("uy-factura");
   assert((await panel.innerText()).includes("No se detectaron impedimentos"));
   assert(!(await panel.innerText()).includes("Firma"));

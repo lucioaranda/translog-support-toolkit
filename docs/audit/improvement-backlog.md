@@ -345,12 +345,12 @@ El analizador difiere el montaje técnico. La copia y el CSV se preparan bajo de
 
 ### TEST-001 · Las pruebas de diagnóstico no siempre fijan contexto y gravedad
 
-**Media · M · Todos · Pruebas** · Confirmado mediante inspección de código · Abierto
+**Media · M · Todos · Pruebas** · Confirmado mediante inspección de código · Parcial en 6F
 
 **Ubicación** UruguayTests.Finding / Context en `Tests/UruguayTests.cs L44-86`, `Tests/ParaguayTests.cs L182-187`, `Tests/ArgentinaTests.cs L39-44`.
 
 - **Reproducción** Leer aserciones para E04 y las teorías por campo.
-- **Evidencia actual** Finding acepta cualquier incidencia del campo. Context exige CAE para E04 y Catalog fija 106 entradas.
+- **Evidencia actual** Regresiones por país y disposición, límite del CAE con fuente y ruta, y E04 separado de CAE. Quedan reglas históricas sin casos independientes. [Guía 6F](../remediation/phase-6f/README.md)
 - **Impacto** Una guía semánticamente discutible pasa en verde.
 - **Propuesta** Añadir oráculos independientes con versión, valor, ruta, gravedad y ausencia de diagnósticos incompatibles.
 - **Alternativa** Pruebas de contrato por familia con casos dorados.
@@ -367,7 +367,7 @@ El analizador difiere el montaje técnico. La copia y el CSV se preparan bajo de
 **Ubicación** DgiCatalog.Schema / Format en `docs/uruguay/official-sources.md L1-30`, `backend/Services/Uruguay/DgiCatalog.cs L4-6`.
 
 - **Reproducción** Contrastar los enlaces del expediente con Documentos de interés de DGI.
-- **Evidencia actual** El índice confirma las versiones, pero los diez archivos provienen de copias y no se pudo comparar el ZIP oficial.
+- **Evidencia actual** El portal DGI devolvió HTTP 403. Sigue pendiente el cotejo binario del ZIP oficial. [Guía 6F](../remediation/phase-6f/README.md)
 - **Impacto** No se acredita que esos bytes coincidan con producción.
 - **Propuesta** Registrar descarga oficial, hash por miembro, edición y fecha.
 - **Alternativa** Mantener aviso de procedencia secundaria.
@@ -379,12 +379,12 @@ El analizador difiere el montaje técnico. La copia y el CSV se preparan bajo de
 
 ### DEP-001 · Herramientas de desarrollo comparten el manifiesto de ejecución
 
-**Baja · S · Todos · Dependencias** · Confirmado mediante inspección de código · Abierto
+**Baja · S · Todos · Dependencias** · Confirmado mediante inspección de código · Resuelto en 6F
 
 **Ubicación** frontend.scripts.build en `frontend/package.json L13-29`.
 
 - **Reproducción** Revisar dependencies y ejecutar npm outdated.
-- **Evidencia actual** TypeScript, Prettier y Playwright están en dependencies. Vite y TypeScript muestran versiones mayores disponibles.
+- **Evidencia actual** Herramientas en devDependencies, versiones bloqueadas sin cambios y compilación limpia con npm ci. [Guía 6F](../remediation/phase-6f/README.md)
 - **Impacto** Una instalación omitiendo desarrollo arrastra herramientas. No implica exposición del bundle.
 - **Propuesta** Clasificar dependencias por etapa y documentar la construcción reproducible.
 - **Alternativa** Desplegar únicamente dist.

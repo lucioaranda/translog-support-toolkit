@@ -4,16 +4,35 @@ public class Argentina(ArcaCatalog catalog) : ICountryAnalyzer
     public string CountryCode => "AR";
     public string Authority => "ARCA";
     public string XmlNamespace => "http://ar.gov.afip.dif.FEV1/";
-    public bool Strong(XElement root, HashSet<string> names) => names.Any(n => n.StartsWith("FECAE", StringComparison.Ordinal) || n.StartsWith("FEComp", StringComparison.Ordinal) || n is "FeCAEReq" or "FEDetResponse") || root.DescendantsAndSelf().Any(n => n.Name.NamespaceName == XmlNamespace);
+    public bool Strong(XElement root, HashSet<string> names) => names.Contains("FEXAuthorize") || names.Contains("FEXAuthorizeResponse") || names.Contains("FEXAuthorizeResult") || names.Any(n => n.StartsWith("FECAE", StringComparison.Ordinal) || n.StartsWith("FEComp", StringComparison.Ordinal) || n is "FeCAEReq" or "FEDetResponse") || root.DescendantsAndSelf().Any(n => n.Name.NamespaceName == XmlNamespace);
     public string Country => "Argentina · ARCA";
-    public bool Matches(XElement root) => root.Nodes("FECAESolicitar", "FECAEDetRequest", "FECAEDetResponse", "FEDetResponse", "FECAEResponse", "FECAESolicitarResponse", "CondicionIVAReceptorId", "CbteDesde", "FECompConsultarResponse", "FECAESolicitarResult", "FeCabResp", "FeCAEReq", "FECAEARegInformativoResponse").Any()
+    public bool Matches(XElement root) => root.Nodes("FEXAuthorize", "FEXAuthorizeResponse", "FEXAuthorizeResult", "FECAESolicitar", "FECAEDetRequest", "FECAEDetResponse", "FEDetResponse", "FECAEResponse", "FECAESolicitarResponse", "CondicionIVAReceptorId", "CbteDesde", "FECompConsultarResponse", "FECAESolicitarResult", "FeCabResp", "FeCAEReq", "FECAEARegInformativoResponse").Any()
     || root.DescendantsAndSelf().Any(n => n.Name.LocalName.StartsWith("FECAEA", StringComparison.Ordinal) || n.Name.NamespaceName == "http://ar.gov.afip.dif.FEV1/" || n.Name.LocalName is "Err" or "Obs" or "Evt" or "Events" or "Errors" or "Observaciones" && (n.Child("Code") != null || n.Child("Msg") != null));
     public void Inspect(XElement root, Report report)
     {
         var ar = report.Arca = new([], []);
+        if (ExportRequest.Inspect(root, report)) return;
         foreach (var request in root.Nodes("FECAESolicitar").SelectMany(x => x.Children("FeCAEReq")))
         {
             if (request.Children("FeCabReq").ToArray() is not [var cab] || request.Children("FeDetReq").ToArray() is not [var details]) continue;
+            void Range(XElement node, string key, int max, string ruleCode, string path, string? number = null)
+            {
+                var raw = node.Field(key);
+                var n = Numeric(raw);
+                if (n > 0 && n <= max || catalog.Lookup(ruleCode) is not { } rule) return;
+                // La ausencia es estructural. El código de rango corresponde a valores informados.
+                report.Issues.Add(new(raw == "" ? "Advertencia" : "Error", raw == "" ? $"Falta completar {key}." : rule.Description, "Solicitud CAE", number, key, path + "/" + key, raw, key == "CbteTipo" ? "Entero positivo" : $"1 a {max}", raw == "" ? null : ruleCode,
+                    Source: catalog.Source(rule.Page), Origin: "WSFEv1 · control local", Kind: Diagnosis.Field(node.Child(key) != null, raw, n < 0 ? Diagnosis.Format : Diagnosis.Invalid)));
+            }
+            Range(cab, "PtoVta", 99998, "10004", PathOf(cab));
+            Range(cab, "CbteTipo", int.MaxValue, "10006", PathOf(cab));
+            int position = 0;
+            foreach (var detail in details.Children("FECAEDetRequest"))
+            {
+                var path = PathOf(detail) + $"[{++position}]";
+                Range(detail, "CbteDesde", 99999999, "10008", path, detail.Field("CbteDesde"));
+                Range(detail, "CbteHasta", 99999999, "10010", path, detail.Field("CbteDesde"));
+            }
             if (cab.Children("CantReg").Count() != 1)
             {
                 report.Issues.Add(new("Advertencia", "CantReg ausente o repetido. No se puede conciliar la cabecera con el detalle.", "Solicitud CAE", Field: "CantReg", Path: PathOf(cab) + "/CantReg", Source: catalog.Source(40), Origin: "Comprobación parcial", Kind: cab.Child("CantReg") == null ? Diagnosis.Missing : Diagnosis.Review));

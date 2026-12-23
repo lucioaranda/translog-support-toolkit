@@ -1,0 +1,9 @@
+<FEXAuthorize xmlns="http://ar.gov.afip.dif.fexv1/">
+  <Cmp>
+    <Id>1</Id><Cbte_Tipo>19</Cbte_Tipo><Punto_vta>1</Punto_vta>
+    <Cbte_nro>1</Cbte_nro><Tipo_expo>2</Tipo_expo><Dst_cmp>200</Dst_cmp>
+    <Cuit_pais_cliente>21000000000</Cuit_pais_cliente>
+    <Moneda_Id>DOL</Moneda_Id><Moneda_ctz>2.50</Moneda_ctz>
+    <Imp_total>10</Imp_total><Idioma_cbte>1</Idioma_cbte>
+  </Cmp>
+</FEXAuthorize>

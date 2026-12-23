@@ -722,7 +722,7 @@
     "pais": "Todos",
     "gravedad": "Media",
     "certeza": "Confirmado mediante reproducción",
-    "estado": "Abierto",
+    "estado": "Resuelto en 6E",
     "fase": "6E",
     "archivos": [
       "frontend/src/pages/Tool.tsx"
@@ -764,7 +764,7 @@
     "pais": "Todos",
     "gravedad": "Baja",
     "certeza": "Confirmado mediante inspección de código",
-    "estado": "Abierto",
+    "estado": "Resuelto en 6E",
     "fase": "6E",
     "archivos": [
       "frontend/src/components/ArcaDetails.tsx",
@@ -812,7 +812,7 @@
     "pais": "Todos",
     "gravedad": "Media",
     "certeza": "Confirmado mediante reproducción",
-    "estado": "Abierto",
+    "estado": "Parcial en 6E",
     "fase": "6E",
     "archivos": [
       "frontend/src/components/Results.tsx",

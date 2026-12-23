@@ -286,7 +286,9 @@ Orden de trabajo por fase. Las fichas completas y sus ubicaciones corresponden a
 
 ### UI-001 · Una selección inválida deja disponible el archivo anterior
 
-**Media · S · Todos · Interfaz** · Confirmado mediante reproducción · Abierto
+**Media · S · Todos · Interfaz** · Confirmado mediante reproducción · Resuelto en 6E
+
+El reemplazo cancela la solicitud anterior y limpia la posición rechazada. Se conserva la otra posición al sustituir un solo XML.
 
 **Ubicación** Tool.choose en `frontend/src/pages/Tool.tsx L36-51`, `frontend/src/pages/Tool.tsx L95-114`.
 
@@ -303,7 +305,9 @@ Orden de trabajo por fase. Las fichas completas y sus ubicaciones corresponden a
 
 ### UI-002 · Los filtros usan nombres internos y la búsqueda XML depende del placeholder
 
-**Baja · S · Todos · Interfaz** · Confirmado mediante inspección de código · Abierto
+**Baja · S · Todos · Interfaz** · Confirmado mediante inspección de código · Resuelto en 6E
+
+El analizador prioriza impedimentos. Los filtros y búsquedas tienen etiquetas en español y las búsquedas identifican cada XML.
 
 **Ubicación** Diagnostics.render / Source en `frontend/src/components/ArcaDetails.tsx L225-247`, `frontend/src/components/Results.tsx L32-47`, `frontend/smoke.mjs L48-61`.
 
@@ -320,7 +324,9 @@ Orden de trabajo por fase. Las fichas completas y sus ubicaciones corresponden a
 
 ### PERF-001 · Mostrar cien filas no limita el trabajo previo
 
-**Media · M · Todos · Rendimiento** · Confirmado mediante reproducción · Abierto
+**Media · M · Todos · Rendimiento** · Confirmado mediante reproducción · Parcial en 6E
+
+El analizador difiere el montaje técnico. La copia y el CSV se preparan bajo demanda. Queda pendiente medir latencia con lotes representativos antes de decidir sobre virtualización.
 
 **Ubicación** Results.render / Comparator.Compare en `frontend/src/components/Results.tsx L13-56`, `frontend/src/components/Results.tsx L80-123`, `frontend/src/components/Results.tsx L150-210`, `backend/Comparators/Comparator.cs L7-43`.
 

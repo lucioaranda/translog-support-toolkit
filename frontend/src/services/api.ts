@@ -1,10 +1,13 @@
 import type { Result, CatalogItem } from "../interfaces/report";
-export async function analyze(files: File[]): Promise<Result> {
+export async function analyze(
+  files: File[],
+  signal?: AbortSignal,
+): Promise<Result> {
   const body = new FormData();
   files.forEach((file, i) => body.append(i ? "compared" : "original", file));
   const res = await fetch(
     "/api/xml/" + (files.length === 2 ? "compare" : "analyze"),
-    { method: "POST", body },
+    { method: "POST", body, signal },
   );
   if (!res.ok)
     throw Error(

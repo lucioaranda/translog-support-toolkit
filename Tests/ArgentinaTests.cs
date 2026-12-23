@@ -87,6 +87,14 @@ public class ArgentinaTests(WebApplicationFactory<Program> factory) : IClassFixt
         if (code == null) Assert.DoesNotContain(r.Issues, x => x.Level == "Error");
     }
     [Fact]
+    public void RequiredRecipientType()
+    {
+        var missing = Read(Batch(1, Detail(Vat("1"))));
+        Assert.Contains(missing.Issues, x => x.Field == "DocTipo" && x.Kind == Diagnosis.Missing && x.Expected == "80");
+        var present = Read(Batch(1, Detail(Vat("1") + "<DocTipo>80</DocTipo>")));
+        Assert.DoesNotContain(present.Issues, x => x.Field == "DocTipo");
+    }
+    [Fact]
     public void Isolation()
     {
         var r = Read(Batch(1, Detail(Vat("X")) + Detail(Vat("1"), 9) + Detail("", 10)));

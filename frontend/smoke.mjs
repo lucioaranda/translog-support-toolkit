@@ -11,6 +11,16 @@ try {
   });
   page.setDefaultTimeout(5000);
   page.on("pageerror", console.error);
+  async function technical() {
+    const toggle = page.getByRole("button", {
+      name: "Advertencias, detalles técnicos y exportación",
+    });
+    await toggle
+      .or(page.getByText("Resumen técnico", { exact: true }))
+      .first()
+      .waitFor();
+    if (await toggle.isVisible()) await toggle.click();
+  }
   for (const [index, match] of [
     "2441",
     "Comprobante 101",
@@ -24,6 +34,7 @@ try {
     await page.waitForSelector(".examples");
     if (!index) await page.screenshot({ path: "/tmp/home.png" });
     await page.locator(".examples button").nth(index).click();
+    await technical();
     await page.getByText(match).first().waitFor();
     if (index === 4)
       await page.getByText("Rechazados por ARCA (1) · 82").waitFor();
@@ -52,7 +63,8 @@ try {
     ),
   });
   await page.getByText("Analizar XML", { exact: true }).click();
-  await page.getByLabel("level").selectOption("Error");
+  await technical();
+  await page.getByLabel("Gravedad").selectOption("Error");
   const file = page.waitForEvent("download");
   await page.getByText("Exportar CSV").click();
   const csv = await readFile(await (await file).path(), "utf8");
@@ -70,6 +82,7 @@ try {
     await page.evaluate(() => document.documentElement.scrollWidth <= 375),
   );
   await page.getByText("Lote con autorización parcial").click();
+  await technical();
   await page.locator(".metrics").waitFor();
   assert(
     await page.evaluate(() => document.documentElement.scrollWidth <= 375),
@@ -80,6 +93,7 @@ try {
     .locator("input[type=file]")
     .setInputFiles("public/examples/chile.xml");
   await page.getByText("Analizar XML", { exact: true }).click();
+  await technical();
   await page.getByText("11900").first().waitFor();
 
   await page.goto("http://localhost:5173");
@@ -97,6 +111,7 @@ try {
     ),
   });
   await page.getByText("Analizar XML", { exact: true }).click();
+  await technical();
   await page
     .getByText("2441 · Error", { exact: false })
     .or(page.getByText("Error · 2441"))
@@ -122,10 +137,11 @@ try {
   ]) {
     await page.goto("http://localhost:5173");
     await page.getByText(title, { exact: true }).first().click();
+    await technical();
     await page.getByText(marker).first().waitFor();
     if (title.startsWith("CDC")) {
-      await page.getByLabel("code", { exact: true }).selectOption("1911");
-      await page.getByLabel("item", { exact: true }).selectOption("1");
+      await page.getByLabel("Código", { exact: true }).selectOption("1911");
+      await page.getByLabel("Ítem", { exact: true }).selectOption("1");
       await page.getByText("Desglose del CDC").waitFor();
       await page.getByText("Productos e impuestos", { exact: false }).waitFor();
     }
@@ -162,6 +178,7 @@ try {
       .locator("input[type=file]")
       .setInputFiles("public/examples/cl-" + file + ".xml");
     await page.getByText("Analizar XML", { exact: true }).click();
+    await technical();
     await page.getByText(marker).first().waitFor();
     const dl = page.waitForEvent("download");
     await page.getByText("Exportar CSV").click();
@@ -207,6 +224,7 @@ try {
       .locator("input[type=file]")
       .setInputFiles("public/examples/uy-" + name + ".xml");
     await page.getByText("Analizar XML", { exact: true }).click();
+    await technical();
     await page.getByText(marker).first().waitFor();
     if (name === "errores") {
       await page
@@ -219,8 +237,11 @@ try {
         .getByText("Revocación", { exact: true })
         .first()
         .waitFor();
-      await page.getByLabel("category").selectOption("CAE");
-      await page.getByText("Número fuera del rango declarado").waitFor();
+      await page.getByLabel("Categoría").selectOption("CAE");
+      await page
+        .locator("div.finding")
+        .getByText("Número fuera del rango declarado")
+        .waitFor();
       const downloading = page.waitForEvent("download");
       await page.getByText("Exportar CSV").click();
       assert(
@@ -265,6 +286,7 @@ try {
             ".xml",
         );
     await page.getByText(action, { exact: true }).click();
+    await technical();
     await page.getByText(marker).first().waitFor();
     console.log("6B", marker);
   }
@@ -289,6 +311,18 @@ try {
       ),
     });
     await analyze.click();
+    const operational = page.getByRole("region", { name: "Transmisión" });
+    await operational
+      .getByText("Se detectaron impedimentos para transmitir.")
+      .waitFor();
+    assert((await operational.innerText()).includes(field));
+    assert(
+      (await operational.innerText()).includes(
+        prefix === "arca" ? "Cliente.VAT_ID" : "Ubicación sin confirmar",
+      ),
+    );
+    assert.equal(await page.locator("pre").count(), 0);
+    await technical();
     const findings = page.locator("div.finding");
     const finding = findings
       .filter({ hasText: "Formato inválido" })
@@ -314,6 +348,52 @@ try {
     );
     console.log("6D", prefix, field);
   }
+  await page.goto("http://localhost:5173");
+  const submit = page.getByText("Analizar XML", { exact: true });
+  await submit.click();
+  const input = page.locator("input[type=file]");
+  const panel = page.getByRole("region", { name: "Transmisión" });
+  const upload = async (name) => {
+    await input.setInputFiles("public/examples/" + name + ".xml");
+    assert.equal(await panel.count(), 0);
+    await submit.click();
+    await panel.waitFor();
+  };
+  await upload("uy-cambio");
+  assert((await panel.innerText()).includes("TpoCambio"));
+  await upload("uy-factura");
+  assert((await panel.innerText()).includes("No se detectaron impedimentos"));
+  assert(!(await panel.innerText()).includes("Firma"));
+  await input.setInputFiles({
+    name: "vacio.xml",
+    mimeType: "application/xml",
+    buffer: Buffer.alloc(0),
+  });
+  await page.getByRole("alert").waitFor();
+  assert(await submit.isDisabled());
+  assert.equal(await panel.count(), 0);
+
+  // Retener la primera solicitud mientras se selecciona y procesa otro país.
+  const delayed = Promise.withResolvers();
+  await page.route("**/api/xml/analyze", (route) => delayed.resolve(route), {
+    times: 1,
+  });
+  await input.setInputFiles("public/examples/uy-errores.xml");
+  await submit.click();
+  const pending = await delayed.promise;
+  const cancelled = page.waitForEvent(
+    "requestfailed",
+    (req) => req === pending.request(),
+  );
+  await input.setInputFiles("public/examples/arca-factura.xml");
+  await pending.continue();
+  await cancelled;
+  await submit.click();
+  await panel.getByText(/Argentina/).waitFor();
+  assert(!(await panel.innerText()).includes("Uruguay"));
+  await upload("fase6b-ambiguo");
+  await panel.getByText("Análisis incompleto").waitFor();
+  console.log("6E · selección, cancelación, país, cotización y advertencias");
 } finally {
   await browser.close();
 }

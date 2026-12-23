@@ -1,3 +1,4 @@
+import Transmission from "./Transmission";
 import { DgiDetails, dgiRows } from "./DgiDetails";
 import { SiiDetails, siiRows } from "./SiiDetails";
 import {
@@ -7,10 +8,16 @@ import {
   issueValues,
 } from "./ArcaDetails";
 import SifenDetails, { sifenRows } from "./SifenDetails";
-import { useState } from "react";
+import { memo, useState } from "react";
 import { csv } from "../services/api";
 import type { Result, Report, Row } from "../interfaces/report";
-function Source({ report }: { report: Report }) {
+const Source = memo(function Source({
+  report,
+  label,
+}: {
+  report: Report;
+  label: string;
+}) {
   const [search, set] = useState("");
   const [only, filter] = useState(false);
   const lines = report.xml
@@ -32,18 +39,17 @@ function Source({ report }: { report: Report }) {
         ))}
       </dl>
       <div className="actions">
-        <input
-          placeholder="Buscar en el XML"
-          value={search}
-          onChange={(e) => set(e.target.value)}
-        />
+        <label>
+          Buscar en el XML {label}
+          <input value={search} onChange={(e) => set(e.target.value)} />
+        </label>
         <label>
           <input
             type="checkbox"
             checked={only}
             onChange={() => filter(!only)}
           />{" "}
-          Solo campos con datos o vacíos
+          Solo campos con datos o vacíos · {label}
         </label>
       </div>
       <pre>
@@ -58,7 +64,7 @@ function Source({ report }: { report: Report }) {
       </pre>
     </section>
   );
-}
+});
 const columns = [
   "Campo XML",
   "Valor original",
@@ -133,6 +139,23 @@ function Table({ rows }: { rows: Row[] }) {
   );
 }
 export default function Results({ result }: { result: Result }) {
+  const [expanded, toggle] = useState(false);
+  if (result.compared) return <Technical result={result} />;
+  return (
+    <>
+      <Transmission report={result.original} />
+      <button
+        className="catalogButton"
+        aria-expanded={expanded}
+        onClick={() => toggle(!expanded)}
+      >
+        Advertencias, detalles técnicos y exportación
+      </button>
+      {expanded && <Technical result={result} />}
+    </>
+  );
+}
+function Technical({ result }: { result: Result }) {
   const [copied, set] = useState("");
   const { original, compared, rows } = result;
   const reports = compared ? [original, compared] : [original];
@@ -156,11 +179,12 @@ export default function Results({ result }: { result: Result }) {
         ]) ?? [],
   );
   const fiscal = result.fiscal;
-  const details = reports.flatMap((r, i) => [
-    ...sifenRows(r, i),
-    ...siiRows(r, i),
-    ...dgiRows(r, i),
-  ]);
+  const details = () =>
+    reports.flatMap((r, i) => [
+      ...sifenRows(r, i),
+      ...siiRows(r, i),
+      ...dgiRows(r, i),
+    ]);
   const diff = (fiscal ?? rows)?.filter((r) => r.status !== "Igual") ?? [];
   const errors = issues.filter((x) => x[1] === "Error");
   const summary =
@@ -175,7 +199,7 @@ export default function Results({ result }: { result: Result }) {
         diff.filter((r) => r.status !== "Vinculado").length +
         (fiscal ? " diferencias fiscales" : " diferencias")
       : "");
-  const messages = [
+  const messages = () => [
     ...reports.map(
       (r) =>
         r.country + " · " + (r.data["Identificación"] ?? "Sin identificación"),
@@ -183,7 +207,7 @@ export default function Results({ result }: { result: Result }) {
     ...states.map((s) => s.file + " · " + s.text),
     ...statusRows.map((x) => x.join(" · ")),
     ...issues.map((x) => x.filter(Boolean).join(" · ")),
-    ...details.map((v) => v.join(" · ")),
+    ...details().map((v) => v.join(" · ")),
     ...diff.map((r) => values(r).join(" · ")),
   ];
   return (
@@ -211,7 +235,7 @@ export default function Results({ result }: { result: Result }) {
                   v,
                 ]),
               ),
-              ...details,
+              ...details(),
               ...(fiscal
                 ? [["Comparación fiscal"], columns, ...fiscal.map(values)]
                 : []),
@@ -227,7 +251,7 @@ export default function Results({ result }: { result: Result }) {
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(
-                [summary, ...messages].join("\n"),
+                [summary, ...messages()].join("\n"),
               );
               set("Copiado");
             } catch {
@@ -312,7 +336,7 @@ export default function Results({ result }: { result: Result }) {
           <h3 className="mt-6">
             {i ? "Comparado" : "Original"} · Vista con credenciales ocultas
           </h3>
-          <Source report={r} />
+          <Source report={r} label={i ? "comparado" : "original"} />
         </div>
       ))}
     </>

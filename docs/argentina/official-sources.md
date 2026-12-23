@@ -22,7 +22,7 @@ Se cuentan 42 referencias distintas en los tres validadores de solicitudes, incl
 
 ### IVA y documento (7)
 
-- 10013, 10271 y 10272. Se examina DocTipo si está presente. A, ALEY y M requieren 80. Desde la revisión 4.5 (02/07/2026), DocTipo 31 requiere hasta cuatro dígitos y condición 15. No se verifica si el emisor es una entidad financiera.
+- 10013, 10271 y 10272. La ausencia de DocTipo se señala en el resumen operativo cuando la clase exige CUIT. A, ALEY y M requieren 80. Desde la revisión 4.5 (02/07/2026), DocTipo 31 requiere hasta cuatro dígitos y condición 15. No se verifica si el emisor es una entidad financiera.
 - 10242 y 10243. La tabla de la página 203 y FEParamGetCondicionIvaReceptor (200–202) respaldan los 11 identificadores y la matriz A/ALEY, B, C y 49. La matriz histórica A/M coincide con A/ALEY. No se infiere la situación fiscal real por CUIT.
 - 10245 y 10246. Se usa CbteFch como aproximación a la versión de la solicitud. Antes del 06/04/2025 se omite la comprobación del campo. Desde su incorporación hasta la revisión 4.8, su ausencia genera una advertencia de transición. Desde el 01/12/2026 se señala un error local por la regla excluyente de la página 72. Ese corte técnico corresponde a la revisión que ajustó ambos códigos. Queda por verificar la fecha efectiva de activación del rechazo en cada ambiente y la fecha real de envío. Sin fecha válida se mantiene el error estructural anterior sin asignar código fiscal. Las respuestas no se someten a requisitos del pedido.
 

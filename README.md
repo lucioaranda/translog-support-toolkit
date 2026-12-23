@@ -2,6 +2,12 @@
 
 Primera versión de soporte para XML de facturación electrónica. Los diagnósticos orientan al operador. No acreditan validez tributaria, autorización ni firma.
 
+## Diagnóstico operativo · Fase 6E
+
+Al analizar un comprobante, la primera vista agrupa impedimentos locales por comprobante, ruta, ítem y evidencia. La sección plegada reúne el informe completo, los avisos, la búsqueda XML, la copia y el CSV. Un acuse aislado o un país ambiguo no permiten decidir si el comprobante se puede transmitir. Cambiar de archivo invalida el resultado y cancela el análisis en curso. El comparador mantiene su vista de diferencias.
+
+La clasificación utiliza los diagnósticos de 6D. Distingue los requisitos de formato de DGI y los campos exigidos por WSFEv1 de las recomendaciones orientativas. Las cotizaciones se revisan según las condiciones fiscales del XML. No se compara con monedas internas ni se infieren datos de Translog. Solo se muestran referencias verificadas del [diccionario 7A](docs/mapping/argentina/README.md) para la ruta y tipo aplicables. Las ubicaciones físicas siguen pendientes.
+
 ## Ejecución local
 
 Instalar .NET SDK 8.0.1xx o posterior de la rama 8 y Node.js 22.12+ con npm. Desde la raíz, en una terminal:

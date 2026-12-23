@@ -1,5 +1,5 @@
 import ArcaCatalog from "../components/ArcaCatalog";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { UploadCloud, FileCode2 } from "lucide-react";
 import { sample, analyze } from "../services/api";
 import type { Result } from "../interfaces/report";
@@ -17,35 +17,59 @@ export default function Tool({
   const [busy, loading] = useState(false);
   const [error, fail] = useState("");
   const [result, show] = useState<Result>();
+  const active = useRef<AbortController | null>(null);
   async function run(data: File[] | Promise<File[]>) {
+    active.current?.abort();
+    const request = new AbortController();
+    active.current = request;
     loading(true);
     fail("");
     show(undefined);
     try {
       const list = await data;
+      if (request.signal.aborted) return;
       set(list);
-      show(await analyze(list));
+      const output = await analyze(list, request.signal);
+      if (!request.signal.aborted) show(output);
     } catch (e) {
-      fail((e as Error).message);
+      if (!request.signal.aborted)
+        fail(
+          e instanceof Error &&
+            !(
+              e instanceof TypeError ||
+              e instanceof DOMException ||
+              e instanceof SyntaxError
+            )
+            ? e.message
+            : "No se pudo leer o enviar el XML. Volvé a seleccionarlo y revisá la conexión con la API.",
+        );
     } finally {
-      loading(false);
+      if (!request.signal.aborted) loading(false);
     }
   }
   useEffect(() => {
     if (examples) run(Promise.all(examples.map(sample)));
-  }, []);
+    return () => active.current?.abort();
+  }, [examples]);
   function choose(list: FileList | null, i: number) {
-    if (!list?.length || busy) return;
+    if (!list?.length) return;
+    active.current?.abort();
+    loading(false);
     show(undefined);
     fail("");
     const next = [...files];
-    if (list.length > files.length) return fail("Demasiados archivos.");
+    if (list.length === 2 && pair) next.fill(undefined);
+    else next[i] = undefined;
+    set(next);
+    if (list.length > files.length)
+      return fail("Demasiados archivos. Seleccioná un XML por posición.");
+    const selection = [...next];
     for (const [j, file] of Array.from(list).entries()) {
       if (!/\.xml$/i.test(file.name) || !file.size || file.size > 2097152)
         return fail("Selecciona archivos XML no vacíos de hasta 2 MB.");
-      next[list.length === 2 ? j : i] = file;
+      selection[list.length === 2 ? j : i] = file;
     }
-    set(next);
+    set(selection);
   }
   return (
     <>
@@ -53,7 +77,7 @@ export default function Tool({
       <p>
         {pair
           ? "Selecciona los dos documentos en el orden que deseas comparar."
-          : "Revisa la estructura, los datos y los importes del comprobante."}
+          : "Detectá qué datos impiden transmitir el comprobante."}
       </p>
       {!pair && (
         <>
@@ -85,7 +109,6 @@ export default function Tool({
             <input
               className="sr-only"
               type="file"
-              disabled={busy}
               accept=".xml"
               multiple={pair}
               onChange={(e) => {

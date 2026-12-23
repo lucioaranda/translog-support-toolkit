@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { csv } from "../services/api";
 import type { Issue, Report } from "../interfaces/report";
 
 declare const __ARCA_LOCATIONS__: {
@@ -6,36 +8,6 @@ declare const __ARCA_LOCATIONS__: {
   location: string;
 }[];
 
-// DGI conserva gravedad de advertencia incluso en requisitos del formato.
-const requiredDgi = new Set(
-  "RUCEmisor DocRecep RznSoc FmaPago ClauVenta TipoCFE Serie Nro FchEmis CAE_ID DNro HNro FecVenc TpoMoneda TpoCambio Detalle NroLinDet Referencia".split(
-    " ",
-  ),
-);
-function blocks(i: Issue) {
-  if (i.kind === "reported" || i.kind === "unverified" || i.kind === "warning")
-    return false;
-  if (i.severity === "error") return true;
-  if (i.authority === "ARCA")
-    return (
-      (i.field === "DocTipo" &&
-        i.expected === "80" &&
-        (i.kind === "required_missing" || i.kind === "empty")) ||
-      (i.field === "MonId" && i.code === "10037") ||
-      (i.field === "CbteFch" && i.kind === "invalid_format")
-    );
-  if (i.authority !== "DGI" || !i.field || !requiredDgi.has(i.field))
-    return false;
-  if (i.field === "RUCEmisor" || i.field === "DocRecep")
-    return i.kind !== "invalid_value";
-  return [
-    "required_missing",
-    "empty",
-    "invalid_format",
-    "invalid_value",
-    "incompatible_fields",
-  ].includes(i.kind ?? "");
-}
 function location(report: Report, i: Issue) {
   if (i.translogLocation) return i.translogLocation;
   if (report.authority === "ARCA" && i.path) {
@@ -57,20 +29,12 @@ function location(report: Report, i: Issue) {
   return "Ubicación sin confirmar. Revisá el origen del dato antes de modificarlo.";
 }
 export default function Transmission({ report: r }: { report: Report }) {
-  const documents =
-    r.arca?.vouchers.some((v) => v.path.includes("FECAEDetRequest")) ||
-    r.dgi?.documents.length ||
-    r.sii?.documents.length ||
-    r.sifen?.documents.length;
-  const incomplete =
-    !documents ||
-    !r.authority ||
-    r.issues.some((i) => i.field === "TipoDTE" && i.kind === "warning") ||
-    r.sifen?.documents.some((d) => d.version !== "150") ||
-    r.data["Identificación"]?.includes(" · parcial");
+  const [feedback, setFeedback] = useState("");
+  const incomplete = r.analysisIncomplete !== false;
+  const rejections = r.issues.filter((i) => i.disposition === "rejection");
   const groups = new Map<string, Issue[]>();
   for (const i of r.issues) {
-    if (!documents || !blocks(i)) continue;
+    if (i.disposition !== "blocker") continue;
     const key = JSON.stringify([
       i.number,
       i.cdc,
@@ -87,6 +51,43 @@ export default function Transmission({ report: r }: { report: Report }) {
     if (group) group.push(i);
     else groups.set(key, [i]);
   }
+  function rows() {
+    return [
+      [
+        "Comprobante",
+        "Ítem",
+        "Código",
+        "Problema",
+        "Translog",
+        "Acción",
+        "Campo XML",
+        "Esperado",
+      ],
+      ...Array.from(groups.values(), (group) => {
+        const i = group[0];
+        return [
+          i.number ?? "",
+          i.item?.toString() ?? "",
+          i.code ?? "",
+          [...new Set(group.map((x) => x.message))].join(" · "),
+          location(r, i),
+          actions(group),
+          i.path || i.field || "",
+          i.expected ?? "",
+        ];
+      }),
+    ];
+  }
+  function actions(group: Issue[]) {
+    return [
+      ...new Set(
+        group.map(
+          (x) =>
+            x.recommendation || "Corregí el dato indicado y regenerá el XML.",
+        ),
+      ),
+    ].join(" ");
+  }
   return (
     <section className="my-6 break-words" aria-label="Transmisión">
       <h3
@@ -100,13 +101,53 @@ export default function Transmission({ report: r }: { report: Report }) {
             : "No se detectaron impedimentos en las validaciones realizadas."}
       </h3>
       <p>
-        {r.country} · La validación local no garantiza la aceptación fiscal.
+        {r.country} · {r.service} · La validación local no garantiza la
+        aceptación fiscal.
       </p>
       {incomplete && (
         <p>
-          Revisá el país y la versión. Cargá el XML completo del comprobante o
-          solicitud para verificar la transmisión.
+          {groups.size > 0 && "Análisis incompleto. "}Verificá que sea la
+          solicitud completa y que su versión esté cubierta. Consultá los
+          controles pendientes en el detalle.
         </p>
+      )}
+      {rejections.length > 0 && (
+        <div className="finding">
+          <b>Rechazos informados en el XML</b>
+          <p>
+            Corresponden a la respuesta recibida. Analizá por separado el XML
+            corregido.
+          </p>
+          {rejections.map((i, n) => (
+            <p key={n}>
+              {[i.number || i.cdc, i.code, i.message]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          ))}
+        </div>
+      )}
+      {groups.size > 0 && (
+        <div className="actions">
+          <button
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(
+                  rows()
+                    .map((row) => row.join(" · "))
+                    .join("\n"),
+                );
+                setFeedback("Impedimentos copiados");
+              } catch {
+                setFeedback("No se pudo copiar. Usá la exportación CSV.");
+              }
+            }}
+          >
+            Copiar impedimentos
+          </button>
+          <button onClick={() => csv(rows())}>Exportar impedimentos CSV</button>
+          <span role="status">{feedback}</span>
+        </div>
       )}
       {Array.from(groups, ([key, group]) => {
         const i = group[0];
@@ -131,16 +172,7 @@ export default function Transmission({ report: r }: { report: Report }) {
             </p>
             <p>
               <strong>Acción · </strong>
-              {[
-                ...new Set(
-                  group.map(
-                    (x) =>
-                      x.recommendation ||
-                      "Corregí el dato indicado y regenerá el XML.",
-                  ),
-                ),
-              ].join(" ")}{" "}
-              {i.expected && "Esperado · " + i.expected}
+              {actions(group)} {i.expected && "Esperado · " + i.expected}
             </p>
             {i.value && <p>Encontrado · {i.value}</p>}
             <small>XML · {i.path || i.field || "Campo sin identificar"}</small>

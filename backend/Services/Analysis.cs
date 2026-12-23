@@ -7,7 +7,7 @@ public class Analysis(IEnumerable<ICountryAnalyzer> analyzers)
         var root = SafeXml.Load(file);
         var names = root.DescendantsAndSelf().Select(n => n.Name.LocalName).ToHashSet();
         var candidates = analyzers.Where(a => a.Matches(root)).OrderBy(a => a.Authority).ToArray();
-        string[] anchors = ["CFE", "EnvioCFE", "ACKCFE", "ACKSobre", "ACKRepDiario", "Reporte", "DTE", "EnvioDTE", "SetDTE", "EnvioBOLETA", "RespuestaDTE", "rDE", "rProtDe", "rEve", "DE"];
+        string[] anchors = ["FEXAuthorize", "FEXAuthorizeResponse", "FEXAuthorizeResult", "CFE", "EnvioCFE", "ACKCFE", "ACKSobre", "ACKRepDiario", "Reporte", "DTE", "EnvioDTE", "SetDTE", "EnvioBOLETA", "RespuestaDTE", "rDE", "rProtDe", "rEve", "DE"];
         var strong = candidates.Where(a => a.Strong(root, names)).ToArray();
         var selected = strong.Length > 0 ? strong : candidates;
         // Un par genérico Obs/Code no identifica por sí solo a WSFE.
@@ -30,6 +30,7 @@ public class Analysis(IEnumerable<ICountryAnalyzer> analyzers)
             "CFE" or "DTE" or "rDE" or "Reporte" => "Documento",
             _ when marker.StartsWith("ACK") || marker.EndsWith("Response") || marker.EndsWith("Result") || marker == "rProtDe" => "Respuesta",
             _ when marker.StartsWith("FECAE") => "Solicitud",
+            "FEXAuthorize" => "Solicitud de exportación",
             _ => "Fragmento"
         };
         report.Data["Identificación"] = (names.Contains("Envelope") ? "SOAP · " : "") + (ambiguous ? "Ambigua" : profile == null ? "Desconocida" : kind + (strong.Length == 1 ? " · evidencia estructural" : " · parcial")) + " · " + marker;
@@ -43,6 +44,7 @@ public class Analysis(IEnumerable<ICountryAnalyzer> analyzers)
             foreach (var n in root.DescendantsAndSelf().Where(n => !n.HasElements && string.IsNullOrWhiteSpace(n.Value) && n.Name.LocalName != "CondicionIVAReceptorId"))
                 report.Issues.Add(new("Advertencia", $"Campo vacío: {n.Parent?.Name.LocalName}/{n.Name.LocalName} (línea {((System.Xml.IXmlLineInfo)n).LineNumber}).", Field: n.Name.LocalName, Path: PathOf(n), Value: "", Kind: Diagnosis.Empty));
         Diagnosis.Complete(report, profile);
+        Transmission.Classify(report, root);
         return new(root, report) { Profile = profile };
     }
 }

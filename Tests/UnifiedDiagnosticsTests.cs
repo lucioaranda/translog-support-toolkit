@@ -8,7 +8,8 @@ using Xunit;
 public class UnifiedDiagnosticsTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
     readonly HttpClient client = factory.CreateClient();
-    static XElement Sample(string prefix) => XElement.Load(Path.Combine(AppContext.BaseDirectory, "../../../../frontend/public/examples", prefix + "-factura.xml"));
+    static XElement Sample(string prefix) => Fixture(prefix + "-factura");
+    static XElement Fixture(string prefix) => XElement.Load(Path.Combine(AppContext.BaseDirectory, "../../../../frontend/public/examples", prefix + ".xml"));
     static XElement Find(XElement root, string name) => root.Descendants().First(n => n.Name.LocalName == name);
     async Task<T> Post<T>(XElement a, XElement? b = null)
     {
@@ -41,6 +42,7 @@ public class UnifiedDiagnosticsTests(WebApplicationFactory<Program> factory) : I
             var issue = Assert.Single(report.GetProperty("issues").EnumerateArray(), x => x.GetProperty("field").GetString() == field && x.GetProperty("kind").GetString() == kind);
             string? Get(string name) => issue.GetProperty(name).GetString();
             Assert.Equal(country, Get("countryCode"));
+            Assert.Equal("blocker", Get("disposition"));
             Assert.Equal(authority, Get("authority"));
             Assert.Equal(authority + "." + kind + "." + field + (Get("code") == null ? "" : "." + Get("code")), Get("ruleId"));
             Assert.EndsWith("/" + field, Get("path"));
@@ -64,9 +66,9 @@ public class UnifiedDiagnosticsTests(WebApplicationFactory<Program> factory) : I
         Find(xml, "CondicionIVAReceptorId").Value = "4";
         Find(xml, "MonId").Value = "DOL";
         var issues = (await Post<Report>(xml)).Issues;
-        Assert.Contains(issues, i => i.Kind == Diagnosis.Amount && i.Severity == "warning" && i.Expected == "242" && i.Value == "200");
+        Assert.Contains(issues, i => i.Kind == Diagnosis.Amount && i.Disposition == "blocker" && i.Severity == "warning" && i.Expected == "242" && i.Value == "200");
         Assert.Contains(issues, i => i.Kind == Diagnosis.Conflict && i.Code == "10243");
-        Assert.Contains(issues, i => i.Kind == Diagnosis.Review && i.Field == "MonCotiz");
+        Assert.Contains(issues, i => i.Kind == Diagnosis.Review && i.Disposition == "unverified" && i.Field == "MonCotiz");
         Assert.DoesNotContain(issues, i => i.Severity == "error" && i.Field is "MonId" or "MonCotiz");
         Find(xml, "CondicionIVAReceptorId").Value = "999";
         Find(xml, "MonCotiz").Value = "";
@@ -80,7 +82,7 @@ public class UnifiedDiagnosticsTests(WebApplicationFactory<Program> factory) : I
     {
         var api = await client.GetFromJsonAsync<JsonElement>("/swagger/v1/swagger.json");
         var schema = api.GetProperty("components").GetProperty("schemas").GetProperty("Issue").GetProperty("properties");
-        foreach (var name in "level message field path expected value source recommendation ruleId severity kind countryCode authority translogLocation databaseField".Split())
+        foreach (var name in "level message field path expected value source recommendation ruleId severity disposition kind countryCode authority translogLocation databaseField".Split())
             Assert.True(schema.TryGetProperty(name, out _), name);
     }
 
@@ -173,5 +175,89 @@ public class UnifiedDiagnosticsTests(WebApplicationFactory<Program> factory) : I
         var result = Comparator.Compare(Read("Primer rótulo"), Read("Otro idioma"));
         Assert.Contains(result.Fiscal!, r => r.Status == "Vinculado");
         Assert.DoesNotContain(result.Rows, r => r.Field == "Identificación");
+    }
+
+    [Theory]
+    [InlineData("cl-rechazo", "RSC")]
+    [InlineData("uy-rechazado", "E04")]
+    [InlineData("py-rechazo", "2441")]
+    [InlineData(null, null)]
+    public async Task ResponseIsNotCurrentBlocker(string? name, string? code)
+    {
+        var xml = name == null ? XElement.Parse("<FECAESolicitarResult><FeCabResp><Resultado>R</Resultado></FeCabResp></FECAESolicitarResult>") : Fixture(name);
+        var report = await Post<Report>(xml);
+        Assert.True(report.AnalysisIncomplete);
+        Assert.Contains(report.Issues, i => i.Code == code && i.Kind == Diagnosis.Reported && i.Disposition == "rejection");
+        Assert.DoesNotContain(report.Issues, i => i.Disposition == "blocker");
+    }
+
+    [Fact]
+    public async Task ExportContractAndExternalRate()
+    {
+        var xml = Fixture("arca-exportacion");
+        var rate = Find(xml, "Moneda_ctz");
+        foreach (var value in new[] { "2.50", "abc", null })
+        {
+            if (value == null) rate.Remove(); else rate.Value = value;
+            var report = await Post<Report>(xml);
+            Assert.Equal("WSFEXv1", report.Service);
+            Assert.True(report.AnalysisIncomplete);
+            Assert.Contains(report.Issues, i => i.Field == "Moneda_ctz" && i.Disposition == "unverified");
+            Assert.Equal(value == "abc", report.Issues.Any(i => i.Disposition == "blocker" && i.Field == "Moneda_ctz"));
+        }
+        Find(xml, "Id").Remove();
+        Assert.Contains((await Post<Report>(xml)).Issues, i => i.Field == "Id" && i.Kind == Diagnosis.Missing && i.Disposition == "blocker");
+    }
+
+    [Theory]
+    [InlineData("PtoVta", "10004")]
+    [InlineData("CbteTipo", "10006")]
+    [InlineData("CbteDesde", "10008")]
+    [InlineData("CbteHasta", "10010")]
+    public async Task RequestRanges(string field, string code)
+    {
+        var xml = Sample("arca");
+        Find(xml, field).Value = "0";
+        Assert.Contains((await Post<Report>(xml)).Issues, i => i.Field == field && i.Code == code && i.Disposition == "blocker");
+        Find(xml, field).Remove();
+        Assert.Contains((await Post<Report>(xml)).Issues, i => i.Field == field && i.Code == null && i.Kind == Diagnosis.Missing && i.Disposition == "blocker");
+    }
+
+    [Fact]
+    public async Task NoteRequiresAssociation()
+    {
+        var xml = Fixture("arca-nota");
+        Assert.DoesNotContain((await Post<Report>(xml)).Issues, i => i.Disposition == "blocker");
+        Find(xml, "CbtesAsoc").Remove();
+        Assert.Contains((await Post<Report>(xml)).Issues, i => i.Code == "10197" && i.Disposition == "blocker");
+    }
+
+    [Fact]
+    public async Task PartialAndUnknown()
+    {
+        foreach (var xml in new[] { "<Otro/>", "<FeCAEReq/>", "<FEXAuthorize/>" })
+        {
+            var report = await Post<Report>(XElement.Parse(xml));
+            Assert.True(report.AnalysisIncomplete);
+            Assert.DoesNotContain(report.Issues, i => i.Disposition == "blocker");
+        }
+    }
+
+    [Fact]
+    public async Task ExportResponseAndCorrectedRequest()
+    {
+        var response = XElement.Parse("<FEXAuthorizeResult><FEXResultAuth><Resultado>R</Resultado></FEXResultAuth></FEXAuthorizeResult>");
+        Assert.Contains((await Post<Report>(response)).Issues, i => i.Disposition == "rejection");
+        Assert.DoesNotContain((await Post<Report>(Fixture("arca-exportacion"))).Issues, i => i.Disposition is "rejection" or "blocker");
+    }
+
+    [Fact]
+    public async Task ConditionalReceiverAndReference()
+    {
+        var xml = Sample("uy");
+        Find(xml, "Receptor").Remove();
+        Assert.Contains((await Post<Report>(xml)).Issues, i => i.Field == "Receptor" && i.Disposition == "blocker");
+        Assert.Contains((await Post<Report>(Fixture("uy-referencia"))).Issues, i => i.Field == "NroCFERef" && i.Disposition == "blocker");
+        Assert.DoesNotContain((await Post<Report>(Fixture("uy-global"))).Issues, i => i.Category == "Referencias" && i.Disposition == "blocker");
     }
 }

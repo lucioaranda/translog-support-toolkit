@@ -76,6 +76,17 @@ public class UruguayTests(WebApplicationFactory<Program> app) : IClassFixture<We
         Assert.Contains((await Analyze(Sample("desconocido"))).Issues, i => i.Code == "ZZ0" && i.Message.Contains("Ejemplo de rechazo") && i.Description == null);
     }
     [Fact]
+    public async Task CaeBoundary()
+    {
+        var xml = Sample("rango");
+        var issue = Assert.Single((await Analyze(xml)).Issues, i => i.Category == "CAE" && i.Field == "Nro");
+        Assert.StartsWith("Formato CFE 25-2", issue.Source);
+        Assert.Equal(("UY", "DGI", "CFE/eFact/Encabezado/IdDoc/Nro", "2150", "1000 a 2000", "warning", "blocker"),
+            (issue.CountryCode, issue.Authority, issue.Path, issue.Value, issue.Expected, issue.Severity, issue.Disposition));
+        Assert.DoesNotContain((await Analyze(xml.Replace(">2150<", ">2000<"))).Issues, i => i.Category == "CAE" && i.Field == "Nro");
+    }
+
+    [Fact]
     public async Task Context()
     {
         var ack = await Analyze(Sample("mixto-ack"));

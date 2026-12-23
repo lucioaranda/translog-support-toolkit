@@ -3,6 +3,8 @@ interface Profile {
   authority?: string | null;
 }
 export interface Report extends Profile {
+  service?: string | null;
+  analysisIncomplete?: boolean;
   country: string;
   dgi?: {
     signatures?: DgiSignature[];
@@ -36,6 +38,8 @@ export interface Result {
   fiscal?: Row[];
 }
 export interface Issue extends Profile {
+  disposition?:
+    "blocker" | "rejection" | "warning" | "unverified" | "information";
   ruleId?: string | null;
   severity?: "error" | "warning" | "success" | "info";
   kind?: string | null;

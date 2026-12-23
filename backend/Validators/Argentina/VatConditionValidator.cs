@@ -10,7 +10,9 @@ public static class VatConditionValidator
         var type = d.Voucher.Type;
         var doc = Numeric(d.Get("DocTipo"));
         if (d.Get("CbteFch") != "" && date == null) d.Add("Advertencia", "Fecha de emisión", "CbteFch", "Fecha inválida. Revisar la vigencia manualmente.", expected: "AAAAMMDD", kind: Diagnosis.Format);
-        if (type?.Group is "A" or "ALEY" or "M" && d.Get("DocTipo") != "" && doc != 80)
+        if (type?.Group is "A" or "ALEY" or "M" && d.Get("DocTipo") == "")
+            d.Add("Advertencia", Category, "DocTipo", "Falta identificar el tipo de documento del receptor.", expected: "80", recommendation: "Completar DocTipo con 80 (CUIT) para la clase indicada.", kind: Diagnosis.Field(d.Item.Child("DocTipo") != null, ""));
+        else if (type?.Group is "A" or "ALEY" or "M" && doc != 80)
             d.Add("Error", Category, "DocTipo", "La clase " + type.Group + " requiere identificar al receptor por CUIT.", "10013", "80", kind: Diagnosis.Conflict);
         if (date < rules.Available)
         {

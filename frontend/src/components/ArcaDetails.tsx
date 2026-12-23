@@ -243,7 +243,16 @@ export function Diagnostics({ reports }: { reports: Report[] }) {
           {keys.slice(0, py ? 6 : cl || uy ? 5 : 3).map((k, i) => (
             <select
               key={k}
-              aria-label={k}
+              aria-label={
+                [
+                  "Categoría",
+                  "Gravedad",
+                  "Comprobante",
+                  "Código",
+                  "Ítem",
+                  "CDC",
+                ][i]
+              }
               value={filters[k] || ""}
               onChange={(e) => set({ ...filters, [k]: e.target.value })}
             >

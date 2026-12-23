@@ -1,6 +1,6 @@
 # Argentina · Translog y WSFEv1 · Fase 7A
 
-[MAP-001](../../audit/improvement-backlog.md#map-001--falta-evidencia-para-unir-xml-con-pantallas-y-registros) sigue abierto. Este avance parcial permite localizar datos que conviene revisar antes de transmitir. La fuente es el relevamiento funcional de una configuración. Se cotejaron registros y XML sin inspeccionar el generador ni verificar independientemente autorizaciones ante ARCA. La aplicación no consume este diccionario. Se mantienen los [controles de 6C](../../remediation/phase-6c/README.md) y las [fuentes fiscales](../../argentina/official-sources.md).
+[MAP-001](../../audit/improvement-backlog.md#map-001--falta-evidencia-para-unir-xml-con-pantallas-y-registros) sigue abierto. Este avance parcial permite localizar datos que conviene revisar antes de transmitir. La fuente es el relevamiento funcional de una configuración. Se cotejaron registros y XML sin inspeccionar el generador ni verificar independientemente autorizaciones ante ARCA. Desde 6E, Vite extrae únicamente las referencias catalog_verified de WSFEv1 para orientar la corrección por ruta y tipo. Cliente.VAT_ID identifica un dato lógico. La pantalla sigue sin confirmar. Se mantienen los [controles de 6C](../../remediation/phase-6c/README.md) y las [fuentes fiscales](../../argentina/official-sources.md).
 
 ## Cómo consultar el diccionario
 

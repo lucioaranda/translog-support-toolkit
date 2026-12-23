@@ -1,3 +1,4 @@
+import mapping from "../docs/mapping/argentina/field-mapping.json";
 import {
   createLogger,
   defineConfig,
@@ -30,6 +31,24 @@ function protect(server: ViteDevServer | PreviewServer) {
   });
 }
 export default defineConfig(({ command }) => ({
+  define: {
+    __ARCA_LOCATIONS__: JSON.stringify(
+      mapping.mappings
+        .filter(
+          (m) =>
+            m.country === "AR" &&
+            m.service === "WSFEv1" &&
+            m.evidence === "catalog_verified" &&
+            m.entity &&
+            m.dbField,
+        )
+        .map(({ xmlPath, voucherTypes, entity, dbField }) => ({
+          xmlPath,
+          voucherTypes,
+          location: entity + "." + dbField,
+        })),
+    ),
+  },
   customLogger: command === "serve" ? logger : undefined,
   plugins: [
     tailwind(),

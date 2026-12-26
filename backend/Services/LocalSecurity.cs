@@ -53,7 +53,7 @@ public sealed class LocalSecurity(RequestDelegate next, ILogger<LocalSecurity> l
         int? failure = null;
         try
         {
-            if ((remote != null && !IPAddress.IsLoopback(remote)) || !Local(request.Host.Value, false)
+            if ((remote != null && !IPAddress.IsLoopback(remote)) || !Local(request.Host.Value ?? "", false)
                 || (request.Headers.TryGetValue("Origin", out var origin) && !Local(origin.ToString(), true))
                 || request.Headers["Sec-Fetch-Site"] == "cross-site")
             {

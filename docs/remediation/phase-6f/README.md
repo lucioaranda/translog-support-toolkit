@@ -2,7 +2,7 @@
 
 ## Puesta en marcha
 
-Con .NET SDK 8 y Node.js 22.12+ desde la raíz, ejecutar en dos terminales.
+Con .NET SDK 10 según `global.json` y Node.js 22.12+ desde la raíz, ejecutar en dos terminales.
 
 ```sh
 dotnet restore

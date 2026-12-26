@@ -46,7 +46,7 @@ public class Chile(SiiCatalog? catalog = null) : ICountryAnalyzer
         {
             report.Issues.Add(new("Advertencia", "Sin un cuerpo DTE o respuesta reconocible."));
             foreach (var t in root.Nodes("Totales")) if (t.Elements().All(e => e.Name.LocalName is "MntTotal" or "MntNeto" or "IVA" or "MntExe" or "TasaIVA"))
-                    Arithmetic.Check(t, report, "Totales", "MntTotal", t.Get("MntExe") == "" ? "MntNeto IVA" : "MntNeto IVA MntExe");
+                Arithmetic.Check(t, report, "Totales", "MntTotal", t.Get("MntExe") == "" ? "MntNeto IVA" : "MntNeto IVA MntExe");
         }
     }
 }

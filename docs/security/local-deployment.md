@@ -1,6 +1,6 @@
 # Ejecución local segura
 
-Usar .NET 8 y Node 22.12+ en una sesión privada. Desde la raíz, en dos terminales separadas, seguir el [README](../../README.md#ejecución-local). Arrancar la API con `dotnet run --project backend --urls http://localhost:5050` y Vite con `cd frontend && npm run dev`. Abrir http://localhost:5173. Usar ejemplos sintéticos para Swagger en http://localhost:5050/swagger.
+Usar .NET 10 LTS y Node 22.12+ en una sesión privada. Desde la raíz, en dos terminales separadas, seguir el [README](../../README.md#ejecución-local). Arrancar la API con `dotnet run --project backend --urls http://localhost:5050` y Vite con `cd frontend && npm run dev`. Abrir http://localhost:5173. Usar ejemplos sintéticos para Swagger en http://localhost:5050/swagger.
 
 El valor por defecto sin perfil es http://localhost:5050. El perfil Api de launchSettings.json declara HTTPS 60507 y HTTP 60508 en localhost. Pasar --urls como arriba para coincidir con el proxy. HTTPS requiere certificado local. En un IDE comprobar los puertos efectivos. Si Vite cambia el puerto, usar la dirección local que anunció.
 

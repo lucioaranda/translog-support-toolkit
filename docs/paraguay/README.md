@@ -4,7 +4,7 @@ El análisis sirve para investigar un rechazo antes de corregir el sistema emiso
 
 ## Probar en local
 
-Seguir los [pasos de ejecución](../../README.md#ejecución-local) con .NET 8 y Node. En el analizador se puede buscar sin adjuntar archivos. En el comparador, elegir dos XML en cualquier orden. Abrir **Comparación fiscal** para los datos y **Comparación estructural** para revisar prefijos normalizados, contenedores y metadatos. En el informe se puede filtrar por categoría, gravedad, comprobante, código, ítem o CDC. El CSV y el resumen reúnen el informe completo aunque haya filtros.
+Seguir los [pasos de ejecución](../../README.md#ejecución-local) con .NET 10 LTS y Node. En el analizador se puede buscar sin adjuntar archivos. En el comparador, elegir dos XML en cualquier orden. Abrir **Comparación fiscal** para los datos y **Comparación estructural** para revisar prefijos normalizados, contenedores y metadatos. En el informe se puede filtrar por categoría, gravedad, comprobante, código, ítem o CDC. El CSV y el resumen reúnen el informe completo aunque haya filtros.
 
 Con los dos servidores activos, `npm run smoke` en frontend prueba Chromium. Desde la raíz, `dotnet test --filter FullyQualifiedName~ParaguayTests` ejecuta los casos del país. Mantener los ejemplos junto al proyecto de pruebas. La verificación de firma genera un certificado de prueba en memoria y modifica el contenido para comprobar el rechazo.
 

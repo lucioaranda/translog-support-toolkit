@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>TranslogSupportToolkit</AssemblyName>
+    <Product>Translog Support Toolkit</Product>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Toolkit.ico</ApplicationIcon>
+    <DefineConstants Condition="'$(DistributionTest)' == 'true'">$(DefineConstants);DISTRIBUTION_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(UpdatePublicKey)" LogicalName="updates.pem" Condition="'$(UpdatePublicKey)' != ''" />
+    <ProjectReference Include="../backend/Api.csproj" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <Content Include="../frontend/dist/**/*" Link="wwwroot/%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="OnlyWinForms" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RemoveStandaloneApi" AfterTargets="Publish">
+    <Delete Files="$(PublishDir)/Api.exe;$(PublishDir)/Api.deps.json;$(PublishDir)/Api.runtimeconfig.json" />
+  </Target>
+</Project>

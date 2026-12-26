@@ -28,7 +28,22 @@ console.log("SDK", releases["latest-sdk"], "· runtime", runtime);
 const rid = process.argv[2];
 if (rid) {
   assert.match(rid, /^[a-z0-9]+(?:-[a-z0-9]+)+$/);
-  const output = join("backend", "bin", "self-contained", rid, runtime);
+  const version = process.argv[3];
+  const project = version ? "desktop" : "backend";
+  const app = version ? "TranslogSupportToolkit" : "Api";
+  if (version) {
+    assert.equal(rid, "win-x64");
+    assert.match(version, /^\d+\.\d+\.\d+$/);
+    assert.ok(existsSync("frontend/dist/index.html"));
+  }
+  const output = join(
+    project,
+    "bin",
+    "self-contained",
+    rid,
+    runtime,
+    version ?? "",
+  );
   assert.ok(
     !existsSync(output),
     "Mover la publicación anterior antes de regenerar",
@@ -37,7 +52,8 @@ if (rid) {
     "dotnet",
     [
       "publish",
-      "backend",
+      project,
+      ...(version ? ["-p:Version=" + version] : []),
       "-c",
       "Release",
       "-r",
@@ -49,9 +65,13 @@ if (rid) {
     ],
     { stdio: "inherit" },
   );
-  const config = read(join(output, "Api.runtimeconfig.json")).runtimeOptions;
+  const config = read(join(output, app + ".runtimeconfig.json")).runtimeOptions;
   assert.equal(config.tfm, "net10.0");
-  for (const name of ["Microsoft.NETCore.App", "Microsoft.AspNetCore.App"]) {
+  for (const name of [
+    "Microsoft.NETCore.App",
+    "Microsoft.AspNetCore.App",
+    ...(version ? ["Microsoft.WindowsDesktop.App"] : []),
+  ]) {
     assert.equal(
       config.includedFrameworks.find((f) => f.name === name)?.version,
       runtime,
@@ -63,5 +83,17 @@ if (rid) {
   ]) {
     assert.ok(existsSync(join(output, file)), file);
   }
-  console.log("API autocontenida verificada", output);
+  if (version) {
+    for (const name of [
+      "wwwroot/index.html",
+      "WebView2Loader.dll",
+      "coreclr.dll",
+      "Schemas",
+      "Catalogs",
+      app + ".exe",
+    ]) {
+      assert.ok(existsSync(join(output, name)), name);
+    }
+  }
+  console.log("Publicación autocontenida verificada", output);
 }

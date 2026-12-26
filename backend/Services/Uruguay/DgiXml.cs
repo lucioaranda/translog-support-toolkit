@@ -7,11 +7,11 @@ public static class DgiXml
     {
         var data = new Dictionary<string, string>();
         foreach (var parent in nodes) if (parent != null)
-                foreach (var x in parent.Elements().Where(x => !x.HasElements && x.Name.Namespace == parent.Name.Namespace))
-                {
-                    var value = x.Value.Trim();
-                    if (value.Length <= 512) data.TryAdd(x.Name.LocalName, value);
-                }
+            foreach (var x in parent.Elements().Where(x => !x.HasElements && x.Name.Namespace == parent.Name.Namespace))
+            {
+                var value = x.Value.Trim();
+                if (value.Length <= 512) data.TryAdd(x.Name.LocalName, value);
+            }
         return data;
     }
     public static bool IsNote(string type) => type is ['1' or '2', >= '0' and <= '5', '2' or '3'];

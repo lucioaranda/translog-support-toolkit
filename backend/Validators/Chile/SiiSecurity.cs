@@ -175,7 +175,7 @@ public static class SiiSecurity
         if (s.Descendants(ds + "X509Certificate").ToArray() is not [var data]) { log("Advertencia", "Se requiere un certificado público único."); return; }
         var der = Convert.FromBase64String(data.Value);
         if (X509Certificate2.GetCertContentType(der) != X509ContentType.Cert) throw new FormatException();
-        using var cert = new X509Certificate2(der);
+        using var cert = X509CertificateLoader.LoadCertificate(der);
         var signed = new Local(xml, target) { Resolver = null! }; signed.LoadXml(signature);
         if (!signed.CheckSignature(cert, true)) { log("Error", "Integridad XMLDSig incorrecta."); return; }
         log("Información", "Integridad XMLDSig verificada. Confianza y revocación sin comprobar.");

@@ -113,7 +113,7 @@ public sealed class SifenEnvelope
         {
             var der = Convert.FromBase64String(cert.Value);
             if (X509Certificate2.GetCertContentType(der) != X509ContentType.Cert) throw new FormatException();
-            using var certificate = new X509Certificate2(der);
+            using var certificate = X509CertificateLoader.LoadCertificate(der);
             if (!der.SequenceEqual(certificate.RawData)) throw new FormatException();
             var signed = new LocalSignature(raw.OwnerDocument!, raw.ChildNodes.OfType<XmlElement>().Single(x => x.LocalName == "DE")) { Resolver = null! };
             signed.LoadXml(raw.ChildNodes.OfType<XmlElement>().Single(x => x.LocalName == "Signature"));

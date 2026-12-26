@@ -12,7 +12,7 @@ La clasificación utiliza los diagnósticos de 6D. Distingue los requisitos de f
 
 ## Ejecución local
 
-Instalar .NET SDK 8.0.1xx o posterior de la rama 8 y Node.js 22.12+ con npm. Desde la raíz, en una terminal:
+Instalar .NET 10 LTS con el SDK indicado en [global.json](global.json) (10.0.405 o parche posterior de la misma banda) y Node.js 22.12+ con npm. Desde la raíz, en una terminal:
 
 ```sh
 dotnet restore
@@ -31,6 +31,14 @@ npm run dev
 ```
 
 Abrir http://localhost:5173 e ingresar a los casos de Inicio. Los archivos en frontend/public/examples son fragmentos ficticios simplificados, sin valor fiscal. Swagger UI está en http://localhost:5050/swagger. Con ambos servidores activos, ejecutar npm run smoke desde frontend. Usa Chromium local en /usr/bin/chromium o en la ruta indicada por CHROME. Ejecutar la prueba solo en un entorno aislado con los ejemplos, porque inicia Chromium sin sandbox.
+
+## Publicación autocontenida de la API
+
+Desde la raíz, con Node, curl y acceso a Microsoft y NuGet, ejecutar `node scripts/runtime.mjs linux-x64` o `node scripts/runtime.mjs win-x64`. El script comprueba la revisión estable y genera una carpeta nueva en `backend/bin/self-contained/<RID>/<runtime>`. Usar la carpeta completa, incluidos catálogos y esquemas. Desde allí ejecutar `./Api` o `./Api.exe` con `--urls http://localhost:5050`. No requiere instalar .NET por separado. El frontend se compila aparte. Este repositorio aún no contiene una aplicación de escritorio ni un instalador.
+
+El día 15 de cada mes [GitHub Actions](.github/workflows/runtime.yml) ejecuta `node scripts/runtime.mjs`. Ante una actualización de [Microsoft](https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json), revisar el SDK fijado y Microsoft.AspNetCore.Mvc.Testing, aplicar los parches en una rama y repetir compilaciones, pruebas, formato, auditorías y smoke. Regenerar cada paquete y verificarlo en su plataforma antes de distribuirlo. Actualizar el runtime del equipo no parchea una copia autocontenida.
+
+Cambios incompatibles consultados en [.NET 9](https://learn.microsoft.com/dotnet/core/compatibility/9.0), [.NET 10](https://learn.microsoft.com/dotnet/core/compatibility/10), [ASP.NET Core 9](https://learn.microsoft.com/aspnet/core/breaking-changes/9/overview) y [ASP.NET Core 10](https://learn.microsoft.com/aspnet/core/breaking-changes/10/overview). Se usa X509CertificateLoader para certificados, se rechaza Host ausente y se conservan los controles locales sin reenvío de encabezados. Verificar el contrato JSON y Swagger con la suite y las dependencias transitivas con `dotnet package list --vulnerable --include-transitive`.
 
 ## REST
 

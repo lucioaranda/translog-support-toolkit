@@ -166,7 +166,7 @@ public static class DgiSecurity
             result = result with { Structure = Verificado, Coverage = Verificado };
             var bytes = Convert.FromBase64String(cert.Value);
             if (X509Certificate2.GetCertContentType(bytes) != X509ContentType.Cert) throw new FormatException();
-            using var certificate = new X509Certificate2(bytes);
+            using var certificate = X509CertificateLoader.LoadCertificate(bytes);
             if (!bytes.SequenceEqual(certificate.RawData)) throw new FormatException();
             var now = DateTime.UtcNow;
             var validity = now < certificate.NotBefore.ToUniversalTime() ? "todavía no vigente" :

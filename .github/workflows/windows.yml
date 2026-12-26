@@ -1,0 +1,42 @@
+name: Escritorio Windows
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: dotnet build
+      - run: dotnet test --no-build
+      - run: dotnet build desktop
+      - run: dotnet tool install --global vpk --version 1.2.161
+      - name: Instalación, WebView2, actualización firmada de prueba y desinstalación
+        run: ./scripts/windows-test.ps1
+      - name: Crear piloto sin claves de prueba
+        run: node scripts/pack.mjs 1.0.0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: piloto-win-x64
+          path: |
+            desktop/bin/releases/1.0.0/TranslogSupportToolkit-Setup.exe
+            desktop/bin/releases/1.0.0/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7

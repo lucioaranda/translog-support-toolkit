@@ -8,3 +8,8 @@ obj/
 *.log
 *.xml
 !frontend/public/examples/*.xml
+*.pfx
+*.p12
+*.key
+*.pem
+!desktop/updates.pem

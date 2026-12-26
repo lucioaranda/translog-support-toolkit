@@ -34,7 +34,7 @@ Abrir http://localhost:5173 e ingresar a los casos de Inicio. Los archivos en fr
 
 ## Publicación autocontenida de la API
 
-Desde la raíz, con Node, curl y acceso a Microsoft y NuGet, ejecutar `node scripts/runtime.mjs linux-x64` o `node scripts/runtime.mjs win-x64`. El script comprueba la revisión estable y genera una carpeta nueva en `backend/bin/self-contained/<RID>/<runtime>`. Usar la carpeta completa, incluidos catálogos y esquemas. Desde allí ejecutar `./Api` o `./Api.exe` con `--urls http://localhost:5050`. No requiere instalar .NET por separado. El frontend se compila aparte. Este repositorio aún no contiene una aplicación de escritorio ni un instalador.
+Desde la raíz, con Node, curl y acceso a Microsoft y NuGet, ejecutar `node scripts/runtime.mjs linux-x64` o `node scripts/runtime.mjs win-x64`. El script comprueba la revisión estable y genera una carpeta nueva en `backend/bin/self-contained/<RID>/<runtime>`. Usar la carpeta completa, incluidos catálogos y esquemas. Desde allí ejecutar `./Api` o `./Api.exe` con `--urls http://localhost:5050`. No requiere instalar .NET por separado. El frontend se compila aparte. Para la edición instalable, ver [Windows x64, piloto y actualizaciones](docs/remediation/phase-6g/README.md).
 
 El día 15 de cada mes [GitHub Actions](.github/workflows/runtime.yml) ejecuta `node scripts/runtime.mjs`. Ante una actualización de [Microsoft](https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json), revisar el SDK fijado y Microsoft.AspNetCore.Mvc.Testing, aplicar los parches en una rama y repetir compilaciones, pruebas, formato, auditorías y smoke. Regenerar cada paquete y verificarlo en su plataforma antes de distribuirlo. Actualizar el runtime del equipo no parchea una copia autocontenida.
 

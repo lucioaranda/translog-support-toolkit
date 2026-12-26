@@ -1,0 +1,87 @@
+name: Distribución estable
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: ./.github/workflows/windows.yml
+  package:
+    needs: verify
+    runs-on: windows-latest
+    environment: distribution
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Comprobar versión, revisión de privacidad y raíz pública
+        env:
+          APPROVED: ${{ vars.PRIVACY_APPROVED_SHA }}
+        run: |
+          if ($env:GITHUB_REF_NAME -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') { throw 'Tag inválido' }
+          if ($env:APPROVED -ne $env:GITHUB_SHA) { throw 'Falta aprobar la privacidad de este commit' }
+          git merge-base --is-ancestor HEAD origin/main
+          if ($LASTEXITCODE) { throw 'El commit no pertenece a main' }
+          "VERSION=$($env:GITHUB_REF_NAME.Substring(1))" >> $env:GITHUB_ENV
+          "UpdatePublicKey=$((Resolve-Path desktop/updates.pem -ErrorAction Stop).Path)" >> $env:GITHUB_ENV
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: dotnet tool install --global vpk --version 1.2.161
+      - name: Empaquetar y aplicar Authenticode si hay certificado
+        env:
+          PFX: ${{ secrets.WINDOWS_PFX_BASE64 }}
+          PASSWORD: ${{ secrets.WINDOWS_PFX_PASSWORD }}
+        run: |
+          if ($env:PFX) {
+            $pfx = Join-Path $env:RUNNER_TEMP 'sign.pfx'
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX))
+            $password = ConvertTo-SecureString $env:PASSWORD -AsPlainText -Force
+            $cert = Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My -Password $password
+            $tool = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe' | Sort-Object FullName | Select-Object -Last 1
+            if (!$tool -or !$cert.Thumbprint) { throw 'Falta signtool o certificado' }
+            $env:SIGN_TEMPLATE = '"{0}" sign /sha1 {1} /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 "{{{{file}}}}"' -f $tool.FullName,$cert.Thumbprint
+          }
+          $env:PFX = $null
+          $env:PASSWORD = $null
+          node scripts/pack.mjs $env:VERSION
+      - name: Firmar metadatos y sumas obligatoriamente
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: node scripts/sign-release.mjs $env:VERSION
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-signed
+          if-no-files-found: error
+          path: |
+            desktop/bin/releases/*/*-Setup.exe
+            desktop/bin/releases/*/*-full.nupkg
+            desktop/bin/releases/*/releases.win.json*
+            desktop/bin/releases/*/SHA256SUMS*
+            desktop/NOTES.md
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-signed
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="bin/releases/${GITHUB_REF_NAME#v}"
+          (cd "$dir" && sha256sum --check SHA256SUMS && test -s SHA256SUMS.sig && test -s releases.win.json.sig)
+          gh release create "$GITHUB_REF_NAME" "$dir"/* --repo "$GITHUB_REPOSITORY" --verify-tag --notes-file NOTES.md --draft
+          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest

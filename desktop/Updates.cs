@@ -45,6 +45,12 @@ internal sealed class Updates(SignedSource source) : UpdateManager(source, new U
         if (info.TargetFullRelease.Version <= CurrentVersion) throw new InvalidOperationException();
         await DownloadUpdatesAsync(info, cancelToken: token);
         // Velopack puede reutilizar una descarga en caché. Comprobarla también.
-        await VerifyPackageChecksumAsync(info.TargetFullRelease);
+        try { await VerifyPackageChecksumAsync(info.TargetFullRelease); }
+        catch (Velopack.Exceptions.ChecksumFailedException error)
+        {
+            // Solo se descarta la copia de la versión futura. Permitir una descarga limpia al reintentar.
+            File.Delete(error.FilePath);
+            throw;
+        }
     }
 }

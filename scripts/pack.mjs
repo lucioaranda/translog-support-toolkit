@@ -23,6 +23,21 @@ const dirs = readdirSync(root)
   .filter(existsSync);
 assert.equal(dirs.length, 1);
 const id = "TranslogSupportToolkit";
+const assembly = readFileSync(join(dirs[0], id + ".dll"));
+const testing = process.env.DistributionTest === "true";
+assert.equal(assembly.includes("RunProbeAsync"), testing);
+if (testing) assert.ok(["0.0.1", "0.0.2"].includes(version));
+if (process.env.UpdatePublicKey) {
+  const pem = readFileSync(process.env.UpdatePublicKey);
+  assert.match(pem.toString(), /^-----BEGIN PUBLIC KEY-----/);
+  assert.ok(!pem.includes("PRIVATE KEY"));
+  assert.ok(assembly.includes(pem), "Falta la raíz pública en el ejecutable");
+} else {
+  assert.ok(
+    !assembly.includes("updates.pem"),
+    "La edición de prueba no debe distribuir claves",
+  );
+}
 execFileSync(
   "vpk",
   [
